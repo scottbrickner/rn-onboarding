@@ -1,0 +1,875 @@
+{
+ "id": "pacer",
+ "kick": "Temporary pacing primer · ICU",
+ "acc": "#FFCC00",
+ "teams": false,
+ "room": "pacer",
+ "who": "68M · direct admit",
+ "whoSub": "CHB · mock patient",
+ "pts": {
+  "a1": {
+   "t": "D0 14:00",
+   "rh": "CHB · wide escape 34",
+   "map": 58,
+   "pace": "None · pads on",
+   "st": "Dizzy, diaphoretic"
+  },
+  "a2": {
+   "t": "D0 14:06",
+   "rh": "CHB 32",
+   "map": 52,
+   "pace": "ZOLL · demand · 70 · 80 mA*",
+   "st": "Atropine: no response"
+  },
+  "w1": {
+   "t": "D0 15:10",
+   "rh": "V-paced 70",
+   "map": 74,
+   "pace": "5392 · VVI · 70 · 5 mA*",
+   "st": "TVP R IJ · pads on"
+  },
+  "t1": {
+   "t": "D1 08:00",
+   "rh": "V-paced 70 · escape ~50",
+   "map": 72,
+   "pace": "5392 · VVI · 70 · 5 mA",
+   "st": "Thresholds"
+  },
+  "x1": {
+   "t": "D1 11:20",
+   "rh": "Spikes, no capture · 30s",
+   "map": 55,
+   "pace": "5392 · VVI · 70 · 5 mA",
+   "st": "After a boost in bed"
+  },
+  "x2": {
+   "t": "D1 14:00",
+   "rh": "Paced / intrinsic",
+   "map": 70,
+   "pace": "5392 · VVI · 70 · 6 mA",
+   "st": "Sensing problem"
+  },
+  "c1": {
+   "t": "D2 09:00",
+   "rh": "Escape 45–55, intermittent",
+   "map": 68,
+   "pace": "5392 · VVI · 60 · 6 mA",
+   "st": "Still need it?"
+  },
+  "c2": {
+   "t": "D2 09:40",
+   "rh": "Spikes, no capture",
+   "map": 50,
+   "pace": "5392 · VVI · 70 · 20 mA",
+   "st": "At the limit"
+  }
+ },
+ "slides": [
+  {
+   "k": "t0",
+   "t": "title",
+   "sec": "Open",
+   "l": "Keck Critical Care · new-hire primer",
+   "h": "Temporary pacing: keep the heart beating while everyone figures out why.",
+   "s": "45 minutes · one patient · transcutaneous → transvenous<br>Keck NA10-155 · NA10-154A · NASP03 · <b>This is a primer, not a skill validation.</b>"
+  },
+  {
+   "k": "pre",
+   "hold": true,
+   "l": "📱 Pretest · no answer yet",
+   "r": "",
+   "fn": "We’ll come back to this one at the end.",
+   "t": "trivia",
+   "sec": "Open",
+   "conf": true,
+   "q": "Your patient has a transvenous pacer and may not need it anymore. What’s the safe way to find out?",
+   "o": [
+    [
+     "A",
+     "Unplug the bridging cable and watch the monitor"
+    ],
+    [
+     "B",
+     "Turn the generator off for a minute"
+    ],
+    [
+     "C",
+     "Slowly lower the rate (or press Pause briefly), pads on, provider aware"
+    ],
+    [
+     "D",
+     "Turn the mA to zero"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "k": "story",
+   "t": "prompt",
+   "sec": "Arrival",
+   "pt": "a1",
+   "pace": {
+    "rate": 0,
+    "esc": 34,
+    "atr": 80,
+    "label": "CHB · no pacing"
+   },
+   "l": "Your patient · D0 14:00",
+   "q": "68-year-old, direct admit from cardiology clinic. Two days of dizziness, nearly passed out in the waiting room. HR 34, MAP 58, sweaty, a little confused.",
+   "z": "P waves marching at 80, wide escape beats at 34, no relationship between them. Pads go on <i>now</i>, before anyone decides anything."
+  },
+  {
+   "k": "atro",
+   "t": "trivia",
+   "sec": "Arrival",
+   "pt": "a1",
+   "pace": {
+    "rate": 0,
+    "esc": 34,
+    "atr": 80,
+    "label": "CHB · no pacing"
+   },
+   "conf": true,
+   "case": true,
+   "q": "Pads are on. What now?",
+   "o": [
+    [
+     "A",
+     "Atropine 1 mg IV, with pacing ready to go"
+    ],
+    [
+     "B",
+     "Atropine 0.5 mg IV"
+    ],
+    [
+     "C",
+     "Wait for the provider before treating"
+    ],
+    [
+     "D",
+     "Repeat atropine every 3 min to 3 mg before pacing"
+    ]
+   ],
+   "a": 0,
+   "r": "Atropine 1 mg, with your finger on the pacer. A wide escape usually lives below the AV node, where atropine has little to work on. Give it, but don’t run the clock out on it.",
+   "fn": "<b>Policy:</b> NASP03 §8a · atropine 1 mg q3–5 min, max 3 mg; if ineffective, pace ASAP · <b>Best practice:</b> AHA 2025 bradycardia algorithm; consider pacing right away in 3rd-degree block"
+  },
+  {
+   "k": "tcp",
+   "t": "trivia",
+   "sec": "Arrival",
+   "pt": "a2",
+   "pace": {
+    "src": "zoll",
+    "rate": 70,
+    "ma": 80,
+    "thr": 60,
+    "esc": 32,
+    "atr": 80,
+    "label": "ZOLL demand pacing"
+   },
+   "conf": true,
+   "case": true,
+   "q": "ZOLL pacing at 70. Every spike has a wide complex after it. Captured?",
+   "o": [
+    [
+     "A",
+     "Yes, electrical capture is enough"
+    ],
+    [
+     "B",
+     "Confirm mechanical capture: femoral pulse, art line or pleth at the paced rate"
+    ],
+    [
+     "C",
+     "Check the carotid pulse"
+    ],
+    [
+     "D",
+     "Turn the output to max to be sure"
+    ]
+   ],
+   "a": 1,
+   "r": "Electrical capture is a picture. Mechanical capture is a pulse. Muscle twitch from the pads makes a carotid check unreliable, so feel the femoral or watch the art line and pleth. And this hurts: analgesia and sedation per order.",
+   "fn": "<b>Best practice</b> · <b>Policy:</b> Pacing Noninvasive External NA10-104A.1 ⚑ not yet reviewed"
+  },
+  {
+   "k": "call",
+   "t": "list",
+   "sec": "Arrival",
+   "pt": "a2",
+   "h": "TCP is a bridge, not a plan",
+   "rows": [
+    [
+     "Provider floats a transvenous wire, in the patient’s room",
+     "NA10-155 Policy #7"
+    ],
+    [
+     "…or in the cath lab",
+     "Keck practice ⚑"
+    ],
+    [
+     "Consent · CLIP + time-out · full barrier precautions",
+     "Insertion 1d–1j"
+    ],
+    [
+     "Sedation per order · defibrillator at the bedside",
+     "1a · 1h"
+    ],
+    [
+     "New 9-V battery in the generator, dated and timed",
+     "1k"
+    ]
+   ],
+   "z": "Your job during insertion: the patient, the monitor and the pads. The provider has the wire."
+  },
+  {
+   "k": "circ",
+   "t": "circuit",
+   "sec": "Wire in",
+   "pt": "w1",
+   "circ": {
+    "wire": "tv"
+   },
+   "h": "The transvenous circuit",
+   "rows": [
+    [
+     "Wire → extension/bridging cable → 5392 <b>V</b> terminals",
+     ""
+    ],
+    [
+     "<b>Distal → negative (−) · proximal → positive (+)</b>",
+     "NA10-155 1m"
+    ],
+    [
+     "Sutured in place · CHG transparent dressing",
+     "1n"
+    ],
+    [
+     "Every connection secured, always · gloves on to touch it",
+     "Care #3 · #7"
+    ]
+   ],
+   "z": "A loose joint looks like a sick heart. Check the circuit before you crank anything."
+  },
+  {
+   "k": "vvi",
+   "t": "trivia",
+   "sec": "Wire in",
+   "pt": "w1",
+   "pace": {
+    "rate": 70,
+    "ma": 5,
+    "thr": 1.2,
+    "esc": 34,
+    "atr": 80,
+    "label": "VVI 70"
+   },
+   "case": true,
+   "q": "The wire is in, VVI at 70. VVI means the pacer…",
+   "o": [
+    [
+     "A",
+     "Paces and senses the ventricle, and holds off when it senses a beat"
+    ],
+    [
+     "B",
+     "Paces the atrium and the ventricle"
+    ],
+    [
+     "C",
+     "Fires at the set rate no matter what"
+    ],
+    [
+     "D",
+     "Tracks P waves"
+    ]
+   ],
+   "a": 0,
+   "r": "Ventricle paced, ventricle sensed, inhibited by a sensed beat. Firing no matter what is VOO, the asynchronous mode. Tracking P waves takes an atrial lead, which this wire doesn’t have.",
+   "fn": "<b>Policy:</b> NA10-154A definitions (demand vs asynchronous) · <b>Device:</b> 5392 reference guide"
+  },
+  {
+   "k": "pads",
+   "t": "trivia",
+   "sec": "Wire in",
+   "pt": "w1",
+   "pace": {
+    "rate": 70,
+    "ma": 5,
+    "thr": 1.2,
+    "esc": 34,
+    "atr": 80,
+    "label": "VVI 70"
+   },
+   "conf": true,
+   "case": true,
+   "q": "The transvenous wire is capturing. What happens to the TCP pads?",
+   "o": [
+    [
+     "A",
+     "Take them off, the wire is in"
+    ],
+    [
+     "B",
+     "Leave them on as backup, changed every 24 h while indicated"
+    ],
+    [
+     "C",
+     "Keep TCP pacing running too"
+    ],
+    [
+     "D",
+     "Store them at the bedside"
+    ]
+   ],
+   "a": 1,
+   "r": "They stay on. Wires dislodge, usually at the worst moment. Pads already on means you’re pacing in seconds, not minutes.",
+   "fn": "<b>Keck practice ⚑</b> · expected in NA10-104A.1"
+  },
+  {
+   "k": "care",
+   "t": "list",
+   "sec": "Wire in",
+   "pt": "w1",
+   "h": "Living with a transvenous wire",
+   "rows": [
+    [
+     "Bedrest, or bedside chair with an order · no walking · transport by bed or gurney",
+     "Care #5"
+    ],
+    [
+     "Gloves to touch it · terminals insulated · never touch terminals and equipment at once",
+     "#2 · #7–9"
+    ],
+    [
+     "Vitals ≥ q1h in the ICU · check capture and sensing with every set",
+     "#1 · #11–12"
+    ],
+    [
+     "Extra generator on the unit · dressing per central line policy",
+     "Policy #9"
+    ],
+    [
+     "Introducer sideport kept running · meds may go through it",
+     "Policy #6"
+    ]
+   ],
+   "fn": "Policy: NA10-155"
+  },
+  {
+   "k": "who",
+   "t": "trivia",
+   "sec": "Thresholds",
+   "pt": "t1",
+   "pace": {
+    "rate": 70,
+    "ma": 5,
+    "thr": 2.5,
+    "esc": 50,
+    "atr": 80,
+    "label": "VVI 70"
+   },
+   "conf": true,
+   "case": true,
+   "q": "Our patient is pacer-dependent. Who runs the stimulation (capture) threshold?",
+   "o": [
+    [
+     "A",
+     "The RN, any time"
+    ],
+    [
+     "B",
+     "The provider"
+    ],
+    [
+     "C",
+     "The RN, with any order"
+    ],
+    [
+     "D",
+     "Nobody; it’s never done"
+    ]
+   ],
+   "a": 1,
+   "r": "The provider, when the patient is dependent. Losing capture on purpose in someone with no rhythm underneath is a provider-level risk. The RN runs the sensing threshold once there’s an intrinsic rhythm to sense.",
+   "fn": "<b>Policy:</b> NA10-155 Insertion 2b.i · NA10-154A B.9a · no sensing threshold without an intrinsic rhythm (2a.i)"
+  },
+  {
+   "k": "stim",
+   "t": "device",
+   "sec": "Thresholds",
+   "pt": "t1",
+   "pace": {
+    "rate": 70,
+    "ma": 20,
+    "thr": 2.5,
+    "esc": 30,
+    "atr": 80,
+    "label": "Provider runs it"
+   },
+   "dev": {
+    "live": [
+     "ma"
+    ],
+    "read": true,
+    "step": {
+     "ma": 0.5
+    }
+   },
+   "h": "Stimulation threshold (the provider runs it)",
+   "rows": [
+    [
+     "Rate 10 above the intrinsic rate",
+     "2b.ii"
+    ],
+    [
+     "Bring mA down from 20 until capture is lost",
+     "2b.iii"
+    ],
+    [
+     "Back up until 1:1 capture returns: that’s the threshold",
+     "2b.iv"
+    ]
+   ],
+   "z": "Watch the monitor, not the box. The strip tells you when capture goes.",
+   "fn": "Policy: NA10-155 · example threshold 2.5 mA*"
+  },
+  {
+   "k": "out",
+   "t": "trivia",
+   "sec": "Thresholds",
+   "pt": "t1",
+   "pace": {
+    "rate": 70,
+    "ma": 5,
+    "thr": 2.5,
+    "esc": 30,
+    "atr": 80,
+    "label": "VVI 70"
+   },
+   "case": true,
+   "q": "Threshold is 2.5 mA. Set the output to…",
+   "o": [
+    [
+     "A",
+     "2.5 mA"
+    ],
+    [
+     "B",
+     "5 mA"
+    ],
+    [
+     "C",
+     "7.5 mA"
+    ],
+    [
+     "D",
+     "20 mA"
+    ]
+   ],
+   "a": 1,
+   "r": "5 mA: double the threshold. Policy says at least two times. We train to double, not triple: a rising threshold shows up sooner, and the battery lasts longer.",
+   "fn": "<b>Policy:</b> NA10-155 2b.v · <b>Best practice:</b> unit training standard 2× (5392 tip card allows 2–3×)"
+  },
+  {
+   "k": "sens",
+   "t": "device",
+   "sec": "Thresholds",
+   "pt": "t1",
+   "pace": {
+    "rate": 40,
+    "ma": 0.1,
+    "thr": 2.5,
+    "esc": 50,
+    "atr": 80,
+    "sig": 4,
+    "sens": 2,
+    "label": "D1 · escape back at 50"
+   },
+   "dev": {
+    "live": [
+     "sens"
+    ],
+    "read": true,
+    "step": {
+     "sens": 0.5
+    }
+   },
+   "h": "Sensing threshold (RN, with a rhythm to sense)",
+   "rows": [
+    [
+     "Rate 10 below intrinsic · output at its lowest",
+     "2a.ii"
+    ],
+    [
+     "Raise the number until SENSE stops flashing",
+     "2a.iii"
+    ],
+    [
+     "Come back down until SENSE flashes with every beat: that’s the threshold",
+     "2a.iv"
+    ]
+   ],
+   "z": "Higher number = <b>less</b> sensitive. That one sentence prevents most sensing errors.",
+   "fn": "Policy: NA10-155"
+  },
+  {
+   "k": "half",
+   "t": "trivia",
+   "sec": "Thresholds",
+   "pt": "t1",
+   "pace": {
+    "rate": 70,
+    "ma": 5,
+    "thr": 2.5,
+    "esc": 50,
+    "atr": 80,
+    "label": "VVI 70"
+   },
+   "conf": true,
+   "case": true,
+   "q": "Sensing threshold is 4 mV. Set the sensitivity to…",
+   "o": [
+    [
+     "A",
+     "2 mV"
+    ],
+    [
+     "B",
+     "4 mV"
+    ],
+    [
+     "C",
+     "8 mV"
+    ],
+    [
+     "D",
+     "The highest number"
+    ]
+   ],
+   "a": 0,
+   "r": "2 mV: half the threshold, so the pacer is twice as sensitive as it needs to be. 8 mV is the classic direction error. Bigger number, less sensitive, and the pacer stops seeing the patient’s beats.",
+   "fn": "<b>Policy:</b> NA10-155 2a.v"
+  },
+  {
+   "k": "loc",
+   "t": "trivia",
+   "sec": "Trouble",
+   "pt": "x1",
+   "pace": {
+    "rate": 70,
+    "ma": 5,
+    "thr": 9,
+    "esc": 30,
+    "atr": 80,
+    "label": "Spikes · no capture"
+   },
+   "conf": true,
+   "case": true,
+   "q": "Right after a boost up in bed. First move?",
+   "o": [
+    [
+     "A",
+     "Assess the patient, check connections and ECG lead, raise mA toward capture, call the provider"
+    ],
+    [
+     "B",
+     "Unplug and replug the bridging cable"
+    ],
+    [
+     "C",
+     "Turn the sensitivity up"
+    ],
+    [
+     "D",
+     "Switch to VOO"
+    ]
+   ],
+   "a": 0,
+   "r": "Patient first, then the circuit, then output. A transvenous wire that just moved is the usual suspect. That’s why there’s a bedrest rule, and why the pads are still on.",
+   "fn": "<b>Policy:</b> NA10-155 App A §1 · lead dislodgement; change ECG lead; raise mA by 1 to capture; then change the generator"
+  },
+  {
+   "k": "under",
+   "t": "trivia",
+   "sec": "Trouble",
+   "pt": "x2",
+   "pace": {
+    "rate": 70,
+    "ma": 6,
+    "thr": 2.5,
+    "esc": 78,
+    "narrow": true,
+    "atr": 0,
+    "sig": 4,
+    "sens": 8,
+    "label": "Name it"
+   },
+   "case": true,
+   "q": "Spikes landing on and right after the patient’s own beats. Name it.",
+   "o": [
+    [
+     "A",
+     "Undersensing"
+    ],
+    [
+     "B",
+     "Oversensing"
+    ],
+    [
+     "C",
+     "Failure to capture"
+    ],
+    [
+     "D",
+     "Normal pacing"
+    ]
+   ],
+   "a": 0,
+   "r": "Undersensing. The pacer can’t see the patient’s beats, so it fires anyway. A spike on a T wave can start a lethal rhythm. Fix: turn the sensitivity number <b>down</b> (more sensitive).",
+   "fn": "<b>Policy:</b> NA10-155 App A · undersensing"
+  },
+  {
+   "k": "over",
+   "t": "trivia",
+   "sec": "Trouble",
+   "pt": "x2",
+   "pace": {
+    "rate": 70,
+    "ma": 6,
+    "thr": 2.5,
+    "esc": 30,
+    "atr": 80,
+    "over": true,
+    "label": "Pauses with movement"
+   },
+   "conf": true,
+   "case": true,
+   "q": "Pauses whenever he shivers. Changing the sensitivity fixes it. Which way?",
+   "o": [
+    [
+     "A",
+     "Raise the number (less sensitive)"
+    ],
+    [
+     "B",
+     "Lower the number"
+    ],
+    [
+     "C",
+     "Raise the mA"
+    ],
+    [
+     "D",
+     "Change the battery first"
+    ]
+   ],
+   "a": 0,
+   "r": "Raise the number. The pacer is counting muscle noise as heartbeats and holding back. Careful: all the way to the top is asynchronous pacing.",
+   "fn": "<b>Policy:</b> NA10-155 App A · oversensing resembles failure to pace"
+  },
+  {
+   "k": "none",
+   "t": "list",
+   "sec": "Trouble",
+   "pt": "x2",
+   "h": "No spikes at all? Work the list",
+   "rows": [
+    [
+     "Connections: wire to cable, cable to generator",
+     "App A §2"
+    ],
+    [
+     "Battery",
+     "App A §2"
+    ],
+    [
+     "Generator: swap for the spare",
+     "Policy #9"
+    ],
+    [
+     "Then think oversensing",
+     "App A §3"
+    ]
+   ],
+   "z": "NOT CONNECTED on the 5392 means a cable. A silent box means power."
+  },
+  {
+   "k": "epi",
+   "t": "circuit",
+   "sec": "Epicardial",
+   "circ": {
+    "wire": "epi"
+   },
+   "pill": "CT units",
+   "h": "Epicardial wires: you’ll see these on CT units",
+   "rows": [
+    [
+     "A pair and V pair from surgery · often DDD",
+     "NA10-154A"
+    ],
+    [
+     "Insulated in a glove · never disconnected without an order",
+     "Policy #2–3"
+    ],
+    [
+     "RN emergency start: HR <50 and symptomatic · ACLS + Emergency Pacing Skill validation",
+     "#6 · #8"
+    ],
+    [
+     "Thresholds often climb by post-op day 4",
+     "Continuing Care A.3"
+    ],
+    [
+     "Provider/ACNP pulls them · bedrest 1 h · watch for tamponade",
+     "Removal · SPNP2-102"
+    ]
+   ]
+  },
+  {
+   "k": "post",
+   "cmp": "pre",
+   "l": "📱 Revote",
+   "pt": "c1",
+   "pace": {
+    "rate": 60,
+    "ma": 6,
+    "thr": 2.5,
+    "esc": 50,
+    "atr": 80,
+    "label": "D2 · escape 45–55"
+   },
+   "r": "Slowly lower the rate, or a brief Pause, with pads on, the provider aware and eyes on the monitor. Then restore pacing right away. Unplugging the cable strands a dependent patient with nothing to bring pacing back in a hurry.",
+   "fn": "<b>Policy:</b> never disconnected without an order (NA10-154A #3; NA10-155 Care #3) · <b>Best practice:</b> unit pacing standard (step down or Pause, never unplug)",
+   "t": "trivia",
+   "sec": "Capstone",
+   "conf": true,
+   "q": "Your patient has a transvenous pacer and may not need it anymore. What’s the safe way to find out?",
+   "o": [
+    [
+     "A",
+     "Unplug the bridging cable and watch the monitor"
+    ],
+    [
+     "B",
+     "Turn the generator off for a minute"
+    ],
+    [
+     "C",
+     "Slowly lower the rate (or press Pause briefly), pads on, provider aware"
+    ],
+    [
+     "D",
+     "Turn the mA to zero"
+    ]
+   ],
+   "a": 2,
+   "case": false
+  },
+  {
+   "k": "limit",
+   "t": "trivia",
+   "sec": "Capstone",
+   "pt": "c2",
+   "pace": {
+    "rate": 70,
+    "ma": 20,
+    "thr": 21,
+    "esc": 30,
+    "atr": 80,
+    "label": "20 mA · no capture"
+   },
+   "conf": true,
+   "case": true,
+   "q": "Output is up to 20 mA and capture is still gone. MAP 50. Next?",
+   "o": [
+    [
+     "A",
+     "Go to 25 mA and keep adjusting"
+    ],
+    [
+     "B",
+     "Notify the provider, start TCP now as a bridge, expect the wire to be repositioned"
+    ],
+    [
+     "C",
+     "Change the battery and wait"
+    ],
+    [
+     "D",
+     "Switch to VOO"
+    ]
+   ],
+   "a": 1,
+   "r": "Don’t keep cranking. At the device’s limit with the problem unresolved, the answer is a different way to pace: the pads that are already on, and a provider to fix the wire.",
+   "fn": "<b>Best practice:</b> unit pacing standard (escalate at device limits) · <b>Policy:</b> App A ends at ‘change the generator’ (on the policy-owner list)"
+  },
+  {
+   "k": "sd",
+   "t": "trivia",
+   "sec": "Capstone",
+   "case": true,
+   "q": "D3. Stable escape at 55, right IJ wire, order to transfer. Stepdown?",
+   "o": [
+    [
+     "A",
+     "Yes, to a unit trained in TVP care"
+    ],
+    [
+     "B",
+     "No, every TVP stays in the ICU"
+    ],
+    [
+     "C",
+     "Yes, and no order is needed"
+    ],
+    [
+     "D",
+     "Only if the wire is femoral"
+    ]
+   ],
+   "a": 0,
+   "r": "Yes, with an order, to a floor trained in TVP care, because he has an intrinsic rhythm. A pacer-dependent patient, or a femoral wire, stays in critical care.",
+   "fn": "<b>Policy:</b> NA10-155 Policy #5 ⚑ wording to reconcile with unit practice"
+  },
+  {
+   "k": "tally",
+   "t": "tally",
+   "sec": "Close",
+   "h": "How did the room do?"
+  },
+  {
+   "k": "valid",
+   "t": "list",
+   "sec": "Close",
+   "h": "Where validation actually happens",
+   "rows": [
+    [
+     "ACLS",
+     "NASP03"
+    ],
+    [
+     "Transvenous Pacing Skill Validation",
+     "NA10-155 ⚑ where/when"
+    ],
+    [
+     "Emergency Pacing Skill validation (epicardial)",
+     "NA10-154A ⚑"
+    ],
+    [
+     "Practice on your own: 5392 simulator, practice mode",
+     "Not tracked"
+    ]
+   ]
+  },
+  {
+   "k": "end",
+   "t": "title",
+   "sec": "Close",
+   "l": "That’s the primer",
+   "h": "Validation happens at the bedside.",
+   "s": "Policies: NA10-155 · NA10-154A · NASP03 · SPNP2-102 · NA10-104A.1 pending"
+  }
+ ]
+}
