@@ -242,7 +242,7 @@ html,body{background:#fff}
 .pth .pl{font-size:15px;fill:#757575}.pth .pc{font-size:18px;font-weight:900;fill:#000}.pth .pp{font-size:12px;font-weight:700;fill:#333}
 .pth .psg{font-size:16px;font-weight:900;fill:#333}
 .pth .ppin,.pth .pport,.pth .pplug{cursor:pointer}
-.pth .ppin.sel rect:first-child{stroke:#990000;stroke-width:3}
+.pth .ppin.sel rect:nth-child(2),.pth .ppin.sel path{stroke:#990000;stroke-width:3}
 .pth .pport.armed{animation:pblink 1s infinite}
 @keyframes pblink{50%{opacity:.55}}
 .pth .pdim{opacity:.3}
@@ -276,3 +276,5 @@ html,body{background:#fff}
 .gimg .gsvg .gi-hit.gi-dim{fill:#14191d;fill-opacity:.55;cursor:default;pointer-events:none}
 .gimg .gsvg .gi-step text{fill:#fff;font:900 26px 'Source Sans 3','Segoe UI',sans-serif}
 .gimg .gsvg .gi-sb{cursor:pointer}.gimg .gsvg .gi-sb:hover rect{fill:#4d5761}
+
+.pth .pzoom{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#757575}

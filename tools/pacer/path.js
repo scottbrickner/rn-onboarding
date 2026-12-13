@@ -1,4 +1,4 @@
-/* ===== Pacing pathway v3: anatomy + connection builder + current path (PACER.path) =====
+/* ===== Pacing pathway v4 (connection close-up, wires fade out of the heart): anatomy + connection builder + current path (PACER.path) =====
    Fidelity sources (studio Researcher, 2026-12-13):
    - 5392 tip card, Connector Setup: patient cables plug into the connector block on top of the generator
      (one receptacle A, one V; click on insertion; tug to check); leads then go + to + and − to −;
@@ -14,13 +14,14 @@
    Cables: surgical-cable style (insulated spring clips, red + / black −) per Scott's reference photo.
    Interaction: click a pin, then a terminal (click-to-assign); click a plug to seat it. */
 (function(P){
-  var TV={pins:{d:[384,34,'V','distal'],p:[384,62,'V','proximal']},
-    wires:{d:'M384 34 L352 40 C 300 44 210 6 150 6 L104 8 L96 20 L96 130 C 92 172 98 204 118 232 C 142 264 172 306 208 358',
-           p:'M384 62 L352 46 C 300 50 212 12 152 12 L108 14 L100 24 L100 130 C 96 170 102 200 121 228 C 144 258 168 292 198 344'}};
-  var EPI={pins:{a1:[384,108,'A','A wire 1'],a2:[384,136,'A','A wire 2'],v1:[384,300,'V','V wire 1'],v2:[384,328,'V','V wire 2']},
-    wires:{a1:'M384 108 L356 108 C 300 108 170 96 110 120',a2:'M384 136 L356 136 C 300 136 170 126 102 132',
-           v1:'M384 300 L356 300 C 330 340 300 414 204 410',v2:'M384 328 L356 328 C 340 362 300 426 178 404'}};
-  var PORTS={'A-':[470,92],'A+':[470,130],'V-':[470,292],'V+':[470,330]};
+  /* pins live inside the enlarged connection close-up (x 336-800); wire paths run pin -> heart */
+  var TV={pins:{d:[452,92,'V','distal'],p:[452,152,'V','proximal']},
+    wires:{d:'M452 92 L404 92 C 392 92 386 116 372 120 L340 120 C 300 120 240 10 150 6 L104 8 L96 20 L96 130 C 92 172 98 204 118 232 C 142 264 172 306 208 358',
+           p:'M452 152 L404 152 C 392 152 386 126 372 124 L340 124 C 300 124 242 16 152 12 L108 14 L100 24 L100 130 C 96 170 102 200 121 228 C 144 258 168 292 198 344'}};
+  var EPI={pins:{a1:[452,82,'A','A wire 1'],a2:[452,140,'A','A wire 2'],v1:[452,282,'V','V wire 1'],v2:[452,340,'V','V wire 2']},
+    wires:{a1:'M452 82 L340 82 C 300 82 170 96 110 120',a2:'M452 140 L340 140 C 300 140 170 126 102 132',
+           v1:'M452 282 L340 282 C 320 330 300 414 204 410',v2:'M452 340 L340 340 C 330 362 300 426 178 404'}};
+  var PORTS={'A-':[566,84],'A+':[566,144],'V-':[566,284],'V+':[566,344]};
   var SOCK={A:[836,111],V:[836,311]};
   var HEART='__HEART_URI__';
   function defs(){return '<defs>'+
@@ -33,6 +34,8 @@
     '<linearGradient id="pBlkV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde1"/></linearGradient>'+
     '<linearGradient id="pGen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7e9eb"/><stop offset="1" stop-color="#a9afb5"/></linearGradient>'+
     '<linearGradient id="pPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#9aa1a8"/><stop offset="1" stop-color="#d5d9dc"/></linearGradient>'+
+    '<linearGradient id="pFadeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset=".22" stop-color="#fff"/><stop offset=".325" stop-color="#262626"/><stop offset=".333" stop-color="#262626"/><stop offset=".342" stop-color="#fff"/></linearGradient>'+
+    '<mask id="pFade" maskUnits="userSpaceOnUse" x="-50" y="-60" width="1100" height="560"><rect x="-50" y="-60" width="1100" height="560" fill="url(#pFadeG)"/></mask>'+
     '<clipPath id="pClip"><ellipse cx="200" cy="268" rx="160" ry="150" transform="rotate(-22 200 268)"/></clipPath></defs>'}
   function heart(wire){   /* anatomical cutaway supplied by Scott; wires and labels are drawn over it */
     var s='<image href="'+HEART+'" x="0" y="-12" width="389" height="440" preserveAspectRatio="xMidYMid meet"/>';
@@ -41,16 +44,15 @@
     if(wire==='tv')s+=L(86,40,'SVC','end')+L(130,262,'tricuspid')+L(92,392,'IVC','end');
     else s+=L(132,96,'RA appendage')+L(178,436,'RV diaphragmatic surface','middle');
     return s}
-  function catheterExtras(){   /* outside-the-body parts, per Scott's rendering of the unit's TVP: white Y hub, black/red pin leads, clear balloon line with stopcock */
+  function catheterExtras(){   /* outside-the-body parts, per Scott's rendering of the unit's TVP */
     return '<g><rect x="84" y="-16" width="26" height="20" rx="4" fill="#e9ecef" stroke="#7d848b"/>'+   /* introducer hub + valve */
       '<path d="M110 -8 C 124 -8 128 -16 142 -16" fill="none" stroke="#c9d2da" stroke-width="5"/><text x="146" y="-12" class="pp">sideport</text>'+
-      '<path d="M112 8 L150 8" stroke="#d7e3ea" stroke-width="10" opacity=".65"/>'+
-      '<g fill="#1f4d3a">'+[0,1,2,3,4].map(function(i){return '<rect x="'+(170+i*18)+'" y="3" width="2" height="7"/>'}).join('')+'</g><text x="170" y="24" class="pp">depth marks</text>'+
-      '<path d="M352 34 C 346 36 342 40 340 44" fill="none" stroke="#1d1f22" stroke-width="3"/><path d="M352 62 C 346 58 342 52 340 48" fill="none" stroke="#c0392b" stroke-width="3"/>'+   /* pin leads */
-      '<path d="M336 38 C 330 24 318 14 304 12" fill="none" stroke="#d6dde3" stroke-width="4"/><path d="M336 38 C 330 24 318 14 304 12" fill="none" stroke="#f4f7f9" stroke-width="1.5"/>'+   /* balloon line */
-      '<rect x="288" y="4" width="18" height="14" rx="3" fill="#f1f4f6" stroke="#8b949c"/><rect x="294" y="-6" width="6" height="12" rx="2" fill="#f1f4f6" stroke="#8b949c"/>'+   /* stopcock */
-      '<text x="296" y="-12" class="pp" text-anchor="middle">balloon port</text>'+
-      '<path d="M326 36 L344 30 L350 48 L340 54 Z" fill="#f2f4f5" stroke="#9aa2a9" stroke-width="1.2"/><circle cx="341" cy="41" r="1.8" fill="#c9cfd4"/></g>'}   /* Y hub */
+      '<path d="M112 8 L150 8" stroke="#d7e3ea" stroke-width="10" opacity=".65"/></g>'}
+  function hubTV(){   /* white Y hub, clear balloon line + stopcock, inside the close-up */
+    return '<g><path d="M368 116 C 372 80 384 56 396 46" fill="none" stroke="#d6dde3" stroke-width="5"/><path d="M368 116 C 372 80 384 56 396 46" fill="none" stroke="#f4f7f9" stroke-width="2"/>'+
+      '<rect x="388" y="30" width="24" height="18" rx="4" fill="#f1f4f6" stroke="#8b949c"/><rect x="396" y="18" width="8" height="14" rx="2" fill="#f1f4f6" stroke="#8b949c"/>'+
+      '<text x="418" y="36" class="pp">balloon port (locked)</text>'+
+      '<path d="M356 110 L378 104 L384 132 L364 138 Z" fill="#f2f4f5" stroke="#9aa2a9" stroke-width="1.4"/><circle cx="370" cy="121" r="2.2" fill="#c9cfd4"/></g>'}
   function tipDetail(){   /* black distal tip electrode, balloon (deflated once placed) just behind it, black ring 1 cm back */
     return '<g><path d="M200 348 L206 356" stroke="#e8eef2" stroke-width="8" stroke-linecap="round" opacity=".75"/>'+
       '<circle cx="208" cy="358.5" r="4" fill="#222" stroke="#000"/>'+
@@ -79,30 +81,31 @@
         r[X]={st:'ok',rev:(wire==='tv'&&n==='p')}});
       var c=drv.c;c.conn.aGen=plug.A;c.conn.vGen=plug.V;c.conn.aLead=r.A.st==='ok';c.conn.vLead=r.V.st==='ok';c.rev.v=!!(r.V.rev);c.rev.a=false;
       return r}
-    function clipSVG(X,sg,tx,ty){   /* insulated tapered connector boot (per Scott's cable rendering): tip socket at (tx,ty), tail to the right */
+    var CK=1.35;   /* close-up scale for the connector boots */
+    function clipSVG(X,sg,tx,ty){   /* insulated tapered boot with tip socket (per Scott's renderings); tip at (tx,ty) */
       var boot=sg==='-'?'#2a2d31':'#c4302b',hi=sg==='-'?'#565b61':'#e66a5e',lo=sg==='-'?'#16181b':'#8f1f1b',L=62;
-      var body='M'+(tx+2)+' '+(ty-6)+' L'+(tx+L)+' '+(ty-11)+' Q'+(tx+L+8)+' '+ty+' '+(tx+L)+' '+(ty+11)+' L'+(tx+2)+' '+(ty+6)+' Q'+(tx-3)+' '+ty+' '+(tx+2)+' '+(ty-6)+' Z';
-      return '<g class="pport'+(selPin?' armed':'')+'" data-t="'+X+sg+'"><rect x="'+(tx-4)+'" y="'+(ty-16)+'" width="'+(L+28)+'" height="46" fill="#fff" fill-opacity="0"/>'+
+      var body='M2 -6 L'+L+' -11 Q'+(L+8)+' 0 '+L+' 11 L2 6 Q-3 0 2 -6 Z';
+      return '<g class="pport'+(selPin?' armed':'')+'" data-t="'+X+sg+'"><g transform="translate('+tx+' '+ty+') scale('+CK+')"><rect x="-4" y="-16" width="'+(L+28)+'" height="46" fill="#fff" fill-opacity="0"/>'+
         '<path d="'+body+'" fill="'+boot+'" stroke="'+lo+'" stroke-width="1"/>'+
-        '<path d="M'+(tx+6)+' '+(ty-4)+' L'+(tx+L-4)+' '+(ty-8)+'" stroke="'+hi+'" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>'+
-        [0,1,2,3,4].map(function(i){var x=tx+14+i*8;return '<path d="M'+x+' '+(ty-5-i*.6)+' L'+x+' '+(ty+5+i*.6)+'" stroke="'+lo+'" stroke-width="1" opacity=".6"/>'}).join('')+
-        '<rect x="'+(tx+L-14)+'" y="'+(ty-12)+'" width="9" height="24" rx="2" fill="#1d2023"/>'+   /* collar band */
-        '<rect x="'+(tx+L+2)+'" y="'+(ty-6)+'" width="10" height="12" rx="3" fill="'+boot+'" stroke="'+lo+'"/>'+   /* tail */
-        '<circle cx="'+(tx+3)+'" cy="'+ty+'" r="3.2" fill="#c9a24a" stroke="#6b5420"/><circle cx="'+(tx+3)+'" cy="'+ty+'" r="1.4" fill="#2a2418"/>'+   /* tip socket */
-        '<text x="'+(tx+30)+'" y="'+(ty+26)+'" class="psg" text-anchor="middle">'+(sg==='-'?'−':'+')+'</text></g>'}
-    function tipPos(X,sg){var w=W(),pin=map[X+sg];if(pin){var p=w.pins[pin];return [p[0]+34,p[1]]}return PORTS[X+sg]}
+        '<path d="M6 -4 L'+(L-4)+' -8" stroke="'+hi+'" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>'+
+        [0,1,2,3,4].map(function(i){var x=14+i*8;return '<path d="M'+x+' '+(-5-i*.6)+' L'+x+' '+(5+i*.6)+'" stroke="'+lo+'" stroke-width="1" opacity=".6"/>'}).join('')+
+        '<rect x="'+(L-14)+'" y="-12" width="9" height="24" rx="2" fill="#6c7279"/>'+   /* grey collar band */
+        '<rect x="'+(L+2)+'" y="-6" width="10" height="12" rx="3" fill="'+boot+'" stroke="'+lo+'"/>'+
+        '<circle cx="3" cy="0" r="3.2" fill="#c9a24a" stroke="#6b5420"/><circle cx="3" cy="0" r="1.4" fill="#2a2418"/>'+
+        '<text x="30" y="26" class="psg" text-anchor="middle">'+(sg==='-'?'−':'+')+'</text></g></g>'}
+    function tipPos(X,sg){var w=W(),pin=map[X+sg];if(pin){var p=w.pins[pin];return [p[0]+1,p[1]]}return PORTS[X+sg]}
     function cable(X){var y=X==='A'?111:311,sheath=X==='A'?'#3fa7d6':'#6b5f5a',hiC=X==='A'?'#9fd8f0':'#b3a9a4',
-        collar=X==='A'?'#3f8fd9':'#e9ecef',sk=SOCK[X],px=plug[X]?sk[0]-46:720,jx=580,
+        collar=X==='A'?'#3f8fd9':'#e9ecef',sk=SOCK[X],px=plug[X]?sk[0]-46:722,jx=690,
         dim=(wire==='tv'&&X==='A')?' pdim':'',s='<g class="pblk'+dim+'">';
       /* sheath from the Y-junction to the plug */
-      s+='<path d="M'+jx+' '+y+' C 650 '+y+' '+(px-70)+' '+sk[1]+' '+px+' '+sk[1]+'" fill="none" stroke="'+sheath+'" stroke-width="8" stroke-linecap="round"/>';
-      s+='<path d="M'+jx+' '+(y-2)+' C 650 '+(y-2)+' '+(px-70)+' '+(sk[1]-2)+' '+px+' '+(sk[1]-2)+'" fill="none" stroke="'+hiC+'" stroke-width="1.6" opacity=".8"/>';
+      s+='<path d="M'+jx+' '+y+' C 720 '+y+' '+(px-30)+' '+sk[1]+' '+px+' '+sk[1]+'" fill="none" stroke="'+sheath+'" stroke-width="8" stroke-linecap="round"/>';
+      s+='<path d="M'+jx+' '+(y-2)+' C 720 '+(y-2)+' '+(px-30)+' '+(sk[1]-2)+' '+px+' '+(sk[1]-2)+'" fill="none" stroke="'+hiC+'" stroke-width="1.6" opacity=".8"/>';
       s+='<rect x="'+(jx-10)+'" y="'+(y-7)+'" width="20" height="14" rx="6" fill="#2b2f33"/>';   /* split boot */
-      s+='<text x="'+(jx+40)+'" y="'+(y-14)+'" class="pl">'+(X==='A'?'atrial':'ventricular')+' cable</text>';
+      s+='<text x="'+(jx-6)+'" y="'+(y+30)+'" class="pl" text-anchor="end">'+(X==='A'?'atrial':'ventricular')+' cable</text>';
       ['-','+'].forEach(function(sg){var t=tipPos(X,sg);
-        s+='<path d="M'+(jx-8)+' '+(y+(sg==='-'?-3:3))+' C '+(jx-50)+' '+(y+(sg==='-'?-3:3))+' '+(t[0]+120)+' '+t[1]+' '+(t[0]+74)+' '+t[1]+'" fill="none" stroke="#8f8580" stroke-width="3.2"/>';
+        s+='<path d="M'+(jx-8)+' '+(y+(sg==='-'?-3:3))+' C '+(jx-40)+' '+(y+(sg==='-'?-3:3))+' '+(t[0]+140)+' '+t[1]+' '+(t[0]+100)+' '+t[1]+'" fill="none" stroke="'+(sg==='-'?'#e6dfcf':'#5e4033')+'" stroke-width="4.5"/>';
         s+=clipSVG(X,sg,t[0],t[1])});
-      if(!map[X+'-']&&!map[X+'+']){var p1=PORTS[X+'-'],p2=PORTS[X+'+'];s+='<rect x="'+(p1[0]+40)+'" y="'+(p1[1]+8)+'" width="12" height="'+(p2[1]-p1[1]-16)+'" rx="2" fill="#b9bec3" stroke="#7d848b"/><circle cx="'+(p1[0]+46)+'" cy="'+((p1[1]+p2[1])/2)+'" r="2.5" fill="#e9ecef" stroke="#7d848b"/>'}
+      if(!map[X+'-']&&!map[X+'+']){var p1=PORTS[X+'-'],p2=PORTS[X+'+'];s+='<rect x="'+(p1[0]+64)+'" y="'+(p1[1]+12)+'" width="16" height="'+(p2[1]-p1[1]-24)+'" rx="3" fill="#b9bec3" stroke="#7d848b"/><circle cx="'+(p1[0]+72)+'" cy="'+((p1[1]+p2[1])/2)+'" r="3.5" fill="#e9ecef" stroke="#7d848b"/>'}
       /* inline connector plug: ribbed black body, coloured collar */
       s+='<g class="pplug" data-g="'+X+'"><rect x="'+(px-4)+'" y="'+(sk[1]-28)+'" width="56" height="62" fill="#fff" fill-opacity="0"/>'+
         '<path d="M'+px+' '+(sk[1]-8)+' L'+(px+8)+' '+(sk[1]-11)+' L'+(px+32)+' '+(sk[1]-11)+' L'+(px+32)+' '+(sk[1]+11)+' L'+(px+8)+' '+(sk[1]+11)+' L'+px+' '+(sk[1]+8)+' Z" fill="#202326" stroke="#0e1012"/>'+
@@ -114,23 +117,31 @@
       return s+'</g>'}
     function draw(){var w=W(),r=eval_(),s='<svg class="psvg pth" viewBox="0 -22 1000 462" font-family="Source Sans 3,Segoe UI,sans-serif">'+defs();
       s+=heart(wire);
-      if(wire==='epi')s+='<line x1="40" y1="398" x2="392" y2="398" stroke="#DDBC68" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>';
-      /* wires: TV catheter (off-white, 5 Fr) or unipolar heart wires (fine, insulated, coil electrode at the heart) */
+      /* enlarged connection close-up */
+      s+='<rect x="336" y="-14" width="470" height="446" rx="14" fill="#f5f6f7" stroke="#cfd4d9"/><text x="350" y="6" class="pzoom">CONNECTION CLOSE-UP</text>';
+      s+='<path d="M232 -6 L336 -14 M232 420 L336 432" stroke="#cfd4d9" stroke-dasharray="4 4"/>';
+      /* wires (masked so they fade as they leave the heart, then re-appear in the close-up) */
+      s+='<g mask="url(#pFade)">';
       Object.keys(w.wires).forEach(function(k){var ch=w.pins[k][2];
-        if(wire==='tv'&&k==='d'){var cath=w.wires[k].replace(/^M384 34 L352 40/,'M340 44');   /* green catheter body from the hub inward */
+        if(wire==='tv'){if(k!=='d')return;var cath='M372 120'+w.wires.d.split('L372 120')[1];
           s+='<path d="'+cath+'" fill="none" stroke="#2f6b52" stroke-width="6.5" stroke-linecap="round"/><path d="'+cath+'" fill="none" stroke="#5aa883" stroke-width="4" stroke-linecap="round"/><path d="'+cath+'" fill="none" stroke="#9fd3b8" stroke-width="1.2" opacity=".7"/>'}
-        else s+='<path d="'+w.wires[k]+'" fill="none" stroke="'+(ch==='A'?'#2f6fb0':'#3a3a3a')+'" stroke-width="2.6"/>'});
-      if(wire==='tv'){s+=catheterExtras()+tipDetail()}
-      else{
-        [[118,118],[110,130],[212,409],[186,404]].forEach(function(c){s+='<path d="M'+(c[0]-10)+' '+c[1]+' q2.5 -6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="#c9ced3" stroke-width="3"/>'});   /* coil electrodes */
-        s+='<line x1="356" y1="84" x2="356" y2="350" stroke="#DDBC68" stroke-width="2" stroke-dasharray="6 5"/><text x="352" y="362" class="pl" fill="#9A7B00" text-anchor="end">skin</text>';
-      }
-      /* pins: broken-needle pin ends (epi) or connector pins on the catheter (TV) */
-      Object.keys(w.pins).forEach(function(k){var p=w.pins[k],used=Object.keys(map).some(function(q){return map[q]===k});
-        s+='<g class="ppin'+(selPin===k?' sel':'')+(used?' used':'')+'" data-p="'+k+'">'+
-          '<rect x="'+(p[0]-6)+'" y="'+(p[1]-7)+'" width="22" height="14" rx="3" fill="'+(wire==='tv'?(k==='d'?'#1f2124':'#c0392b'):(p[2]==='A'?'#cfe4f7':'#f4f5f6'))+'" stroke="'+(wire==='tv'?'#111':'#555')+'"/>'+
-          '<rect x="'+(p[0]+16)+'" y="'+(p[1]-2.5)+'" width="18" height="5" rx="2" fill="url(#pPin)" stroke="#6b7177" stroke-width=".8"/>'+
-          '<text x="'+(p[0]+5)+'" y="'+(p[1]-11)+'" text-anchor="middle" class="pp">'+p[3]+'</text></g>'});
+        else s+='<path d="'+w.wires[k]+'" fill="none" stroke="'+(ch==='A'?'#4a7fc4':'#3a3a3a')+'" stroke-width="2.4"/>'});
+      if(wire==='tv')s+=catheterExtras();
+      else s+='<line x1="300" y1="60" x2="300" y2="372" stroke="#DDBC68" stroke-width="2" stroke-dasharray="6 5"/><text x="296" y="384" class="pl" fill="#9A7B00" text-anchor="end">skin</text>';
+      s+='</g>';
+      if(wire==='tv'){s+=tipDetail();
+        s+='<path d="M452 92 L404 92 C 392 92 386 116 372 120" fill="none" stroke="#1d1f22" stroke-width="4"/><path d="M452 152 L404 152 C 392 152 386 126 372 124" fill="none" stroke="#c0392b" stroke-width="4"/>'+hubTV()}
+      else{[[118,118],[110,130],[212,409],[186,404]].forEach(function(c){s+='<path d="M'+(c[0]-10)+' '+c[1]+' q2.5 -6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="#c9ced3" stroke-width="3"/>'});
+        s+='<text x="350" y="40" class="pl">from the RA</text><text x="350" y="240" class="pl">from the RV</text>'}
+      /* pins, enlarged: TV = insulated pin with yellow lock fitting; epicardial = fine wire with needle-stub pin */
+      Object.keys(w.pins).forEach(function(k){var p=w.pins[k],x=p[0],y=p[1],used=Object.keys(map).some(function(q){return map[q]===k}),g='';
+        if(wire==='tv'){var sl=k==='d'?'#1f2124':'#c0392b';
+          g='<rect x="'+(x-52)+'" y="'+(y-6)+'" width="34" height="12" rx="5" fill="'+sl+'" stroke="#111"/>'+
+            '<rect x="'+(x-20)+'" y="'+(y-7)+'" width="12" height="14" rx="2" fill="#f2c200" stroke="#9a7b00"/><circle cx="'+(x-14)+'" cy="'+(y+11)+'" r="4.5" fill="#f2c200" stroke="#9a7b00"/><circle cx="'+(x-14)+'" cy="'+(y+11)+'" r="1.6" fill="#333"/>'+
+            '<rect x="'+(x-8)+'" y="'+(y-2.5)+'" width="10" height="5" rx="2" fill="url(#pPin)" stroke="#6b7177" stroke-width=".8"/>';}
+        else g='<path d="M'+(x-60)+' '+y+' L'+(x-10)+' '+y+'" stroke="'+(p[2]==='A'?'#4a7fc4':'#3a3a3a')+'" stroke-width="3"/><rect x="'+(x-10)+'" y="'+(y-2)+'" width="12" height="4" rx="1.5" fill="url(#pPin)" stroke="#6b7177" stroke-width=".8"/>';
+        s+='<g class="ppin'+(selPin===k?' sel':'')+(used?' used':'')+'" data-p="'+k+'"><rect x="'+(x-62)+'" y="'+(y-20)+'" width="66" height="40" fill="#fff" fill-opacity="0"/>'+g+
+          '<text x="'+(x-30)+'" y="'+(y-12)+'" text-anchor="middle" class="pp">'+p[3]+(wire==='tv'?(k==='d'?' (−)':' (+)'):'')+'</text></g>'});
       s+=cable('A')+cable('V');
       /* generator: connector block on top, shown edge-on */
       s+='<rect x="860" y="36" width="122" height="350" rx="20" fill="url(#pGen)" stroke="#8b9197"/><rect x="842" y="70" width="34" height="280" rx="6" fill="#33393f"/>';
@@ -167,11 +178,11 @@
       var st=c.ma<1?.1:(c.ma<5?.5:1);c.ma=P.clamp(Math.round((c.ma+st*d)*10)/10,0,25);status(eval_());b.blur()}});
     /* ---- current path animation (slowed for teaching) ---- */
     var NSV='http://www.w3.org/2000/svg';
-    function route(X){var sk=SOCK[X],y=X==='A'?111:311,w=W(),d='M'+(sk[0]+19)+' '+sk[1],jx=580;
+    function route(X){var sk=SOCK[X],y=X==='A'?111:311,w=W(),d='M'+(sk[0]+19)+' '+sk[1],jx=690;
       if(!plug[X])return {d:d+' L'+(sk[0]-4)+' '+sk[1],end:'spark'};
-      d+=' L'+(sk[0]-46)+' '+sk[1]+' C '+(sk[0]-116)+' '+sk[1]+' 650 '+y+' '+jx+' '+y;
+      d+=' L'+(sk[0]-46)+' '+sk[1]+' C '+(sk[0]-90)+' '+sk[1]+' 720 '+y+' '+jx+' '+y;
       var t=tipPos(X,'-'),pin=map[X+'-'];
-      d+=' L'+(jx-8)+' '+(y-3)+' C '+(jx-60)+' '+(y-3)+' '+(t[0]+90)+' '+t[1]+' '+(t[0]+48)+' '+t[1]+' L'+t[0]+' '+t[1];
+      d+=' L'+(jx-8)+' '+(y-3)+' C '+(jx-40)+' '+(y-3)+' '+(t[0]+140)+' '+t[1]+' '+(t[0]+100)+' '+t[1]+' L'+t[0]+' '+t[1];
       if(!pin)return {d:d,end:'spark'};
       var pp=w.pins[pin];d+=' L'+pp[0]+' '+pp[1]+' '+w.wires[pin].replace(/^M[\d.]+ [\d.]+/,'');
       var rr=eval_()[X];return {d:d,end:rr.st==='ok'?'tip':(rr.st==='cross'?'wrong':'spark')}}
