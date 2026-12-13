@@ -16,7 +16,9 @@ if '--offline' in sys.argv and deck.get('sim'):
     deck['sim']['off'] = True   # previews can't frame another site; show the generic face
 out = sys.argv[3]
 offline = '--offline' in sys.argv
-rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read()
+import base64
+_HEART = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'pacer', 'heart.webp'), 'rb').read()).decode()
+rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read().replace('__HEART_URI__', _HEART)
 s = src
 def rep(a, b, n=1):
     global s

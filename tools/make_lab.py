@@ -7,7 +7,9 @@ Don't hand-edit lab.html; edit these files and regenerate.
 """
 import os, sys, json
 here = os.path.dirname(os.path.abspath(__file__))
-rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read()
+import base64
+_HEART = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'pacer', 'heart.webp'), 'rb').read()).decode()
+rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read().replace('__HEART_URI__', _HEART)
 css = rd('pacer.css')
 keep = [l for l in css.split('\n') if l.startswith((':root', '.mcard', '.meyb', '.scr', '.mnum', '.nhr', '.nnote', '.nsrc', '.ptog', '.psvgw', '.gwrap', '.gcard', '.gsvg', '.gread', '.pcard', '.pth', '.pctl', '.pstat', '.ps', '@keyframes', '@media (prefers'))]
 SCN = [
