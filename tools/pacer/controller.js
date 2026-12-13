@@ -38,7 +38,12 @@
       var cfg=Object.assign({mode:'VVI',rate:70,ma:5,thr:1,esc:0,atr:0,sig:6,sens:2},D.pace||{},s.pace||{},(s.circ&&s.circ.cfg)||{});
       var drv=new PACER.Driver(cfg),parts=[];
       if(s.t==='circuit')parts.push(PACER.path(host,drv,s.circ||{}));
+      else if(s.t==='device'&&D.sim&&D.sim.url&&!D.sim.off){drv.destroy();
+        var fr=document.createElement('div');fr.className='simwrap';
+        fr.innerHTML='<div class="meyb"><span>5392 simulator · learner view</span><span class="mstate">'+((s.pace&&s.pace.label)||'')+'</span></div><iframe title="5392 temporary pacemaker simulator" src="'+D.sim.url+(D.sim.url.indexOf('?')<0?'?':'&')+'role='+(D.sim.role||'learner')+'"></iframe>';
+        host.appendChild(fr);VIZ={destroy:function(){host.innerHTML=''}};return}
       else if(s.t==='device'){var row=document.createElement('div');row.className='devrow';host.appendChild(row);
+        if(D.sim&&D.sim.off){var nt=document.createElement('div');nt.className='simnote';nt.textContent='Live deck: your 5392 simulator (learner view) loads here. Preview shows the generic teaching face.';host.insertBefore(nt,row)}
         var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);parts.push(PACER.gen(gw,drv,s.dev||{}));
         parts.push(PACER.strip(row,drv,{state:(s.pace&&s.pace.label)||''}))}
       else parts.push(PACER.strip(host,drv,{state:s.pace.label||''}));

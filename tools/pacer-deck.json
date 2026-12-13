@@ -890,5 +890,9 @@
    "h": "Validation happens at the bedside.",
    "s": "Policies: NA10-155 · NA10-154A · NASP03 · SPNP2-102 · NA10-104A.1 pending"
   }
- ]
+ ],
+ "sim": {
+  "url": "https://scottbrickner.github.io/pacemaker-sim/5392-pacemaker-simulator.html",
+  "role": "learner"
+ }
 }

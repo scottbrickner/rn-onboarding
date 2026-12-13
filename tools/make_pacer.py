@@ -12,6 +12,8 @@ import json, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(sys.argv[1], encoding='utf-8').read()
 deck = json.load(open(sys.argv[2], encoding='utf-8'))
+if '--offline' in sys.argv and deck.get('sim'):
+    deck['sim']['off'] = True   # previews can't frame another site; show the generic face
 out = sys.argv[3]
 offline = '--offline' in sys.argv
 rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read()
