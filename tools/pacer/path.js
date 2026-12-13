@@ -36,6 +36,8 @@
     '<linearGradient id="pPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#9aa1a8"/><stop offset="1" stop-color="#d5d9dc"/></linearGradient>'+
     '<linearGradient id="pFadeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset=".22" stop-color="#fff"/><stop offset=".325" stop-color="#262626"/><stop offset=".333" stop-color="#262626"/><stop offset=".342" stop-color="#fff"/></linearGradient>'+
     '<mask id="pFade" maskUnits="userSpaceOnUse" x="-50" y="-60" width="1100" height="560"><rect x="-50" y="-60" width="1100" height="560" fill="url(#pFadeG)"/></mask>'+
+    '<linearGradient id="pFadeTG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset=".11" stop-color="#fff"/><stop offset=".2" stop-color="#1a1a1a"/><stop offset=".334" stop-color="#1a1a1a"/><stop offset=".342" stop-color="#fff"/></linearGradient>'+
+    '<mask id="pFadeT" maskUnits="userSpaceOnUse" x="-50" y="-60" width="1100" height="560"><rect x="-50" y="-60" width="1100" height="560" fill="url(#pFadeTG)"/></mask>'+
     '<clipPath id="pClip"><ellipse cx="200" cy="268" rx="160" ry="150" transform="rotate(-22 200 268)"/></clipPath></defs>'}
   function heart(wire){   /* anatomical cutaway supplied by Scott; wires and labels are drawn over it */
     var s='<image href="'+HEART+'" x="0" y="-12" width="389" height="440" preserveAspectRatio="xMidYMid meet"/>';
@@ -46,8 +48,7 @@
     return s}
   function catheterExtras(){   /* outside-the-body parts, per Scott's rendering of the unit's TVP */
     return '<g><rect x="84" y="-16" width="26" height="20" rx="4" fill="#e9ecef" stroke="#7d848b"/>'+   /* introducer hub + valve */
-      '<path d="M110 -8 C 124 -8 128 -16 142 -16" fill="none" stroke="#c9d2da" stroke-width="5"/><text x="146" y="-12" class="pp">sideport</text>'+
-      '<path d="M112 8 L150 8" stroke="#d7e3ea" stroke-width="10" opacity=".65"/></g>'}
+      '<text x="114" y="-2" class="pp">introducer</text></g>'}
   function hubTV(){   /* white Y hub, clear balloon line + stopcock, inside the close-up */
     return '<g><path d="M368 116 C 372 80 384 56 396 46" fill="none" stroke="#d6dde3" stroke-width="5"/><path d="M368 116 C 372 80 384 56 396 46" fill="none" stroke="#f4f7f9" stroke-width="2"/>'+
       '<rect x="388" y="30" width="24" height="18" rx="4" fill="#f1f4f6" stroke="#8b949c"/><rect x="396" y="18" width="8" height="14" rx="2" fill="#f1f4f6" stroke="#8b949c"/>'+
@@ -123,13 +124,14 @@
       /* wires (masked so they fade as they leave the heart, then re-appear in the close-up) */
       s+='<g mask="url(#pFade)">';
       Object.keys(w.wires).forEach(function(k){var ch=w.pins[k][2];
-        if(wire==='tv'){if(k!=='d')return;var cath='M372 120'+w.wires.d.split('L372 120')[1];
-          s+='<path d="'+cath+'" fill="none" stroke="#2f6b52" stroke-width="6.5" stroke-linecap="round"/><path d="'+cath+'" fill="none" stroke="#5aa883" stroke-width="4" stroke-linecap="round"/><path d="'+cath+'" fill="none" stroke="#9fd3b8" stroke-width="1.2" opacity=".7"/>'}
+        if(wire==='tv')return;
         else s+='<path d="'+w.wires[k]+'" fill="none" stroke="'+(ch==='A'?'#4a7fc4':'#3a3a3a')+'" stroke-width="2.4"/>'});
-      if(wire==='tv')s+=catheterExtras();
-      else s+='<line x1="300" y1="60" x2="300" y2="372" stroke="#DDBC68" stroke-width="2" stroke-dasharray="6 5"/><text x="296" y="384" class="pl" fill="#9A7B00" text-anchor="end">skin</text>';
+      if(wire!=='tv')s+='<line x1="300" y1="60" x2="300" y2="372" stroke="#DDBC68" stroke-width="2" stroke-dasharray="6 5"/><text x="296" y="384" class="pl" fill="#9A7B00" text-anchor="end">skin</text>';
       s+='</g>';
-      if(wire==='tv'){s+=tipDetail();
+      if(wire==='tv'){
+        var d=w.wires.d,outer='M372 120 '+d.substring(d.indexOf('L340 120'),d.indexOf('L96 20')+6),inner='M96 20 '+d.substring(d.indexOf('L96 20')+6);
+        var tube=function(p){return '<path d="'+p+'" fill="none" stroke="#2f6b52" stroke-width="6.5" stroke-linecap="round"/><path d="'+p+'" fill="none" stroke="#5aa883" stroke-width="4" stroke-linecap="round"/><path d="'+p+'" fill="none" stroke="#9fd3b8" stroke-width="1.2" opacity=".7"/>'};
+        s+='<g mask="url(#pFadeT)">'+tube(outer)+'</g>'+catheterExtras()+tube(inner)+tipDetail();
         s+='<path d="M452 92 L404 92 C 392 92 386 116 372 120" fill="none" stroke="#1d1f22" stroke-width="4"/><path d="M452 152 L404 152 C 392 152 386 126 372 124" fill="none" stroke="#c0392b" stroke-width="4"/>'+hubTV()}
       else{[[118,118],[110,130],[212,409],[186,404]].forEach(function(c){s+='<path d="M'+(c[0]-10)+' '+c[1]+' q2.5 -6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="#c9ced3" stroke-width="3"/>'});
         s+='<text x="350" y="40" class="pl">from the RA</text><text x="350" y="240" class="pl">from the RV</text>'}
