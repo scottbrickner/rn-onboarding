@@ -214,3 +214,43 @@ html,body{background:#fff}
 .dk.doo{background:#5a1a1a;color:#f2b0b0}
 .dread{font-size:13px;font-weight:700;margin-top:6px;min-height:18px;color:var(--dim)}
 .dread .ok{color:var(--good)}.dread .bad{color:var(--dang)}
+/* ===== interactive illustrations v2: generator face, pathway ===== */
+.split.dev .viz{flex-basis:640px}
+.devrow{flex:1;display:flex;gap:10px;min-height:0}
+.devrow>.mcard{flex:1 1 0;min-width:0}
+.gwrap{flex:0 0 250px;height:100%;display:flex;flex-direction:column;min-height:0}
+.gcard{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
+.gsvg{width:100%;height:auto;max-height:100%;flex:0 1 auto;min-height:0;display:block;user-select:none}
+.gread{font:700 13px 'Source Sans 3','Segoe UI',sans-serif;min-height:18px;margin-top:4px;color:var(--dim)}
+.gread .ok{color:var(--good)}.gread .bad{color:var(--dang)}
+.gsvg .gl{font-size:11px;font-weight:700;letter-spacing:.06em;fill:#d6dade}
+.gsvg .gt{font-size:15px;font-weight:900}
+.gsvg .gs{font-size:9px;font-weight:700;letter-spacing:.05em;fill:#aeb5bb}
+.gsvg .gs2{font-size:7.5px;font-weight:700;letter-spacing:.04em;fill:#ffd6d6}
+.gsvg .glcd{fill:#7fe28a;font-weight:700}.gsvg .glcd.s{font-size:10px;letter-spacing:.05em;fill:#5fae6a}
+.gsvg .glcd.b{font-size:28px;font-weight:900}.gsvg .glcd.m{font-size:14px;font-weight:900}
+.gsvg .glcd2{fill:#e9ecef;font-size:13px;font-weight:900}
+.gsvg .gbtn{cursor:pointer}.gsvg .gbtn rect{fill:#4a525a;stroke:#1d2226}.gsvg .gbtn text{fill:#fff;font-size:15px;font-weight:900}
+.gsvg .gbtn:hover rect{fill:#5d6770}
+.gsvg .gpause rect{fill:#5d5320}.gsvg .gpause text{font-size:13px;letter-spacing:.06em}
+.gsvg .gemerg rect{fill:#7a1414;stroke:#3b0606}.gsvg .gemerg text{font-size:11px;letter-spacing:.06em}
+.gsvg .grow{cursor:pointer}.gsvg .grow rect{fill:transparent}.gsvg .grow.gsel rect{fill:#1d3a22;stroke:#7fe28a}
+.gsvg .gdim{opacity:.28;pointer-events:none}
+.gsvg .gk.gdim .gpm{display:none}
+.pcard .psvgw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.pcard .psvg.pth{width:100%;height:100%;max-height:100%}
+.pth .pl{font-size:15px;fill:#757575}.pth .pc{font-size:18px;font-weight:900;fill:#000}.pth .pp{font-size:12px;font-weight:700;fill:#333}
+.pth .psg{font-size:16px;font-weight:900;fill:#333}
+.pth .ppin,.pth .pport,.pth .pplug{cursor:pointer}
+.pth .ppin.sel rect:first-child{stroke:#990000;stroke-width:3}
+.pth .pport.armed circle{animation:pblink 1s infinite}
+@keyframes pblink{50%{fill:#FFF4CC}}
+.pth .pdim{opacity:.3}
+.pth .pzap{font-size:13px;font-weight:900;fill:#990000}
+.pctl{display:flex;align-items:center;gap:8px;font:700 13px 'Source Sans 3','Segoe UI',sans-serif;margin:0 0 4px}
+.pctl button{width:30px;height:26px;border:1px solid var(--rule);background:#fff;border-radius:3px;cursor:pointer}
+.pctl b{min-width:58px;text-align:center}.pctl .pthr{color:var(--dim);font-weight:400}
+.pstat{display:flex;flex-direction:column;gap:3px;margin-top:4px;min-height:24px}
+.ps{font:15px/1.3 'Source Sans 3','Segoe UI',sans-serif;padding:4px 10px;border-left:4px solid var(--rule);background:#F7F7F7}
+.ps.ok{border-color:var(--good);background:var(--goodf)}.ps.warn{border-color:var(--caut);background:var(--cautf)}.ps.bad{border-color:var(--dang);background:var(--dangf)}
+@media (prefers-reduced-motion:reduce){.pth .pport.armed circle{animation:none}}

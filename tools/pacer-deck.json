@@ -229,21 +229,32 @@
    "sec": "Wire in",
    "pt": "w1",
    "circ": {
-    "wire": "tv"
+    "wire": "tv",
+    "empty": true,
+    "ctl": true,
+    "title": "Build the circuit",
+    "cfg": {
+     "mode": "VVI",
+     "rate": 70,
+     "ma": 5,
+     "thr": 1.5,
+     "esc": 30,
+     "atr": 80
+    }
    },
    "h": "The transvenous circuit",
    "rows": [
     [
-     "Wire → extension/bridging cable → 5392 <b>V</b> terminals",
-     ""
-    ],
-    [
-     "<b>Distal → negative (−) · proximal → positive (+)</b>",
+     "Click a wire pin, then its terminal: <b>distal → (−) · proximal → (+)</b>",
      "NA10-155 1m"
     ],
     [
-     "Sutured in place · CHG transparent dressing",
-     "1n"
+     "Seat the V cable in the generator’s V socket",
+     ""
+    ],
+    [
+     "Watch the pulse: it stops at any break",
+     "Teaching view"
     ],
     [
      "Every connection secured, always · gloves on to touch it",
@@ -412,10 +423,7 @@
     "live": [
      "ma"
     ],
-    "read": true,
-    "step": {
-     "ma": 0.5
-    }
+    "read": true
    },
    "h": "Stimulation threshold (the provider runs it)",
    "rows": [
@@ -491,10 +499,7 @@
     "live": [
      "sens"
     ],
-    "read": true,
-    "step": {
-     "sens": 0.5
-    }
+    "read": true
    },
    "h": "Sensing threshold (RN, with a rhythm to sense)",
    "rows": [
@@ -700,7 +705,21 @@
    "t": "circuit",
    "sec": "Epicardial",
    "circ": {
-    "wire": "epi"
+    "wire": "epi",
+    "ctl": false,
+    "title": "Epicardial wires",
+    "cfg": {
+     "mode": "DDD",
+     "rate": 80,
+     "ama": 5,
+     "athr": 2,
+     "ma": 5,
+     "thr": 3,
+     "atr": 50,
+     "conduct": "normal",
+     "asig": 2,
+     "asens": 0.5
+    }
    },
    "pill": "CT units",
    "h": "Epicardial wires: you’ll see these on CT units",

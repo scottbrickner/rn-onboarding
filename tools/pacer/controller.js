@@ -34,12 +34,15 @@
   function mountViz(s){
     killViz();
     var host=card.querySelector('.viz');if(!host)return;
-    if(s.t==='circuit'){VIZ=PACER.circuit(host,s.circ||{});return}
-    if(s.pace){
-      var cfg=Object.assign({sig:6,sens:2,thr:1,ma:5,rate:70,atr:0,esc:0,mode:'VVI'},D.pace||{},s.pace);
-      var mon=PACER.mount(host,cfg,{state:s.pace.label||''}),dv=null;
-      if(s.t==='device')dv=PACER.device(host,mon,s.dev||{});
-      VIZ={destroy:function(){mon.destroy();dv&&dv.destroy()},mon:mon};return}
+    if(s.t==='circuit'||s.pace){
+      var cfg=Object.assign({mode:'VVI',rate:70,ma:5,thr:1,esc:0,atr:0,sig:6,sens:2},D.pace||{},s.pace||{},(s.circ&&s.circ.cfg)||{});
+      var drv=new PACER.Driver(cfg),parts=[];
+      if(s.t==='circuit')parts.push(PACER.path(host,drv,s.circ||{}));
+      else if(s.t==='device'){var row=document.createElement('div');row.className='devrow';host.appendChild(row);
+        var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);parts.push(PACER.gen(gw,drv,s.dev||{}));
+        parts.push(PACER.strip(row,drv,{state:(s.pace&&s.pace.label)||''}))}
+      else parts.push(PACER.strip(host,drv,{state:s.pace.label||''}));
+      VIZ={destroy:function(){drv.destroy();parts.forEach(function(p){p.destroy()});host.innerHTML=''},drv:drv};return}
     if(s.mon){
       var m=Object.assign({},D.mon||{},s.mon);
       if(s.t==='level'){m.mode=m.mode||'pa';m.off=+(0.74*(m.cm||0)).toFixed(1)}
@@ -132,7 +135,7 @@
       h+='</div>';
       if(s.fn)h+='<div class="fn">'+s.fn+'</div>';
     }
-    if(panel)h='<div class="split'+(s.panel==='ports'?' wide':'')+(s.t==='device'?' dev':'')+'"><div class="viz"></div><div class="side">'+h+'</div></div>';
+    if(panel)h='<div class="split'+(s.panel==='ports'?' wide':'')+(s.t==='device'||s.t==='circuit'?' dev':'')+'"><div class="viz"></div><div class="side">'+h+'</div></div>';
     card.innerHTML=h;furniture(s);strip(s);mountViz(s);
     if(s.t==='tally')tally();
     card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');

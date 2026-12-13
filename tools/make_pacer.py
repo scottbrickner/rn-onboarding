@@ -35,7 +35,7 @@ rep('</style></head>', rd('pacer.css') + '</style></head>')
 
 start = s.index('<script>window.DECK=')
 end = s.index('</script>', start)
-s = s[:start] + '<script>' + rd('engine.js') + '</script><script>window.DECK=' + json.dumps(deck, ensure_ascii=False) + ';' + s[end:]
+s = s[:start] + '<script>' + rd('engine.js') + rd('gen.js') + rd('path.js') + '</script><script>window.DECK=' + json.dumps(deck, ensure_ascii=False) + ';' + s[end:]
 
 a = s.index('  function max(s){'); b = s.index('  function go(k,toEnd)')
 s = s[:a] + rd('controller.js') + s[b:]
