@@ -77,16 +77,19 @@
         r[X]={st:'ok',rev:(wire==='tv'&&n==='p')}});
       var c=drv.c;c.conn.aGen=plug.A;c.conn.vGen=plug.V;c.conn.aLead=r.A.st==='ok';c.conn.vLead=r.V.st==='ok';c.rev.v=!!(r.V.rev);c.rev.a=false;
       return r}
-    function clipSVG(X,sg,tx,ty){   /* insulated spring clip, jaws pointing left at (tx,ty) */
-      var boot=sg==='-'?'#1f1f1f':'#c0392b',hi=sg==='-'?'#4a4a4a':'#e0675a';
-      return '<g class="pport'+(selPin?' armed':'')+'" data-t="'+X+sg+'"><rect x="'+(tx-4)+'" y="'+(ty-14)+'" width="56" height="44" fill="#fff" fill-opacity="0"/>'+
-        '<path d="M'+tx+' '+(ty-2.5)+' l10 -3 l0 11 l-10 -3 z" fill="#b9bec3" stroke="#6b7177" stroke-width=".8"/>'+
-        '<path d="M'+(tx+10)+' '+(ty-8)+' l30 -3 c6 0 8 4 8 11 c0 7 -2 11 -8 11 l-30 -3 z" fill="'+boot+'"/>'+
-        '<path d="M'+(tx+14)+' '+(ty-6)+' l24 -2" stroke="'+hi+'" stroke-width="2.5" stroke-linecap="round"/>'+
-        '<g fill="'+hi+'">'+[0,1,2].map(function(i){return '<rect x="'+(tx+22+i*7)+'" y="'+(ty-9)+'" width="2" height="18" rx="1"/>'}).join('')+'</g>'+
-        '<text x="'+(tx+30)+'" y="'+(ty+24)+'" class="psg" text-anchor="middle">'+(sg==='-'?'−':'+')+'</text></g>'}
+    function clipSVG(X,sg,tx,ty){   /* insulated tapered connector boot (per Scott's cable rendering): tip socket at (tx,ty), tail to the right */
+      var boot=sg==='-'?'#2a2d31':'#c4302b',hi=sg==='-'?'#565b61':'#e66a5e',lo=sg==='-'?'#16181b':'#8f1f1b',L=62;
+      var body='M'+(tx+2)+' '+(ty-6)+' L'+(tx+L)+' '+(ty-11)+' Q'+(tx+L+8)+' '+ty+' '+(tx+L)+' '+(ty+11)+' L'+(tx+2)+' '+(ty+6)+' Q'+(tx-3)+' '+ty+' '+(tx+2)+' '+(ty-6)+' Z';
+      return '<g class="pport'+(selPin?' armed':'')+'" data-t="'+X+sg+'"><rect x="'+(tx-4)+'" y="'+(ty-16)+'" width="'+(L+28)+'" height="46" fill="#fff" fill-opacity="0"/>'+
+        '<path d="'+body+'" fill="'+boot+'" stroke="'+lo+'" stroke-width="1"/>'+
+        '<path d="M'+(tx+6)+' '+(ty-4)+' L'+(tx+L-4)+' '+(ty-8)+'" stroke="'+hi+'" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>'+
+        [0,1,2,3,4].map(function(i){var x=tx+14+i*8;return '<path d="M'+x+' '+(ty-5-i*.6)+' L'+x+' '+(ty+5+i*.6)+'" stroke="'+lo+'" stroke-width="1" opacity=".6"/>'}).join('')+
+        '<rect x="'+(tx+L-14)+'" y="'+(ty-12)+'" width="9" height="24" rx="2" fill="#1d2023"/>'+   /* collar band */
+        '<rect x="'+(tx+L+2)+'" y="'+(ty-6)+'" width="10" height="12" rx="3" fill="'+boot+'" stroke="'+lo+'"/>'+   /* tail */
+        '<circle cx="'+(tx+3)+'" cy="'+ty+'" r="3.2" fill="#c9a24a" stroke="#6b5420"/><circle cx="'+(tx+3)+'" cy="'+ty+'" r="1.4" fill="#2a2418"/>'+   /* tip socket */
+        '<text x="'+(tx+30)+'" y="'+(ty+26)+'" class="psg" text-anchor="middle">'+(sg==='-'?'−':'+')+'</text></g>'}
     function tipPos(X,sg){var w=W(),pin=map[X+sg];if(pin){var p=w.pins[pin];return [p[0]+34,p[1]]}return PORTS[X+sg]}
-    function cable(X){var y=X==='A'?111:311,sheath=X==='A'?'#3fa7d6':'#6e5f55',hiC=X==='A'?'#9fd8f0':'#a8998e',
+    function cable(X){var y=X==='A'?111:311,sheath=X==='A'?'#3fa7d6':'#6b5f5a',hiC=X==='A'?'#9fd8f0':'#b3a9a4',
         collar=X==='A'?'#3f8fd9':'#e9ecef',sk=SOCK[X],px=plug[X]?sk[0]-46:720,jx=580,
         dim=(wire==='tv'&&X==='A')?' pdim':'',s='<g class="pblk'+dim+'">';
       /* sheath from the Y-junction to the plug */
@@ -95,13 +98,16 @@
       s+='<rect x="'+(jx-10)+'" y="'+(y-7)+'" width="20" height="14" rx="6" fill="#2b2f33"/>';   /* split boot */
       s+='<text x="'+(jx+40)+'" y="'+(y-14)+'" class="pl">'+(X==='A'?'atrial':'ventricular')+' cable</text>';
       ['-','+'].forEach(function(sg){var t=tipPos(X,sg);
-        s+='<path d="M'+(jx-8)+' '+(y+(sg==='-'?-3:3))+' C '+(jx-60)+' '+(y+(sg==='-'?-3:3))+' '+(t[0]+90)+' '+t[1]+' '+(t[0]+48)+' '+t[1]+'" fill="none" stroke="'+(sg==='-'?'#2b2b2b':'#b03a2e')+'" stroke-width="3.2"/>';
+        s+='<path d="M'+(jx-8)+' '+(y+(sg==='-'?-3:3))+' C '+(jx-50)+' '+(y+(sg==='-'?-3:3))+' '+(t[0]+120)+' '+t[1]+' '+(t[0]+74)+' '+t[1]+'" fill="none" stroke="#8f8580" stroke-width="3.2"/>';
         s+=clipSVG(X,sg,t[0],t[1])});
+      if(!map[X+'-']&&!map[X+'+']){var p1=PORTS[X+'-'],p2=PORTS[X+'+'];s+='<rect x="'+(p1[0]+40)+'" y="'+(p1[1]+8)+'" width="12" height="'+(p2[1]-p1[1]-16)+'" rx="2" fill="#b9bec3" stroke="#7d848b"/><circle cx="'+(p1[0]+46)+'" cy="'+((p1[1]+p2[1])/2)+'" r="2.5" fill="#e9ecef" stroke="#7d848b"/>'}
       /* inline connector plug: ribbed black body, coloured collar */
-      s+='<g class="pplug" data-g="'+X+'"><rect x="'+(px-4)+'" y="'+(sk[1]-28)+'" width="56" height="62" fill="#fff" fill-opacity="0"/><rect x="'+px+'" y="'+(sk[1]-9)+'" width="30" height="18" rx="5" fill="#25292d"/>'+
-        [0,1,2,3].map(function(i){return '<rect x="'+(px+5+i*6)+'" y="'+(sk[1]-9)+'" width="2" height="18" fill="#3c4248"/>'}).join('')+
-        '<rect x="'+(px+30)+'" y="'+(sk[1]-10)+'" width="8" height="20" rx="2" fill="'+collar+'" stroke="#7d848b"/>'+
-        '<rect x="'+(px+38)+'" y="'+(sk[1]-6)+'" width="10" height="12" fill="#9aa0a6"/>'+
+      s+='<g class="pplug" data-g="'+X+'"><rect x="'+(px-4)+'" y="'+(sk[1]-28)+'" width="56" height="62" fill="#fff" fill-opacity="0"/>'+
+        '<path d="M'+px+' '+(sk[1]-8)+' L'+(px+8)+' '+(sk[1]-11)+' L'+(px+32)+' '+(sk[1]-11)+' L'+(px+32)+' '+(sk[1]+11)+' L'+(px+8)+' '+(sk[1]+11)+' L'+px+' '+(sk[1]+8)+' Z" fill="#202326" stroke="#0e1012"/>'+
+        '<rect x="'+(px+12)+'" y="'+(sk[1]-15)+'" width="14" height="7" rx="2" fill="#2c3035" stroke="#0e1012"/>'+
+        [0,1,2,3].map(function(i){return '<rect x="'+(px+14+i*3)+'" y="'+(sk[1]-14)+'" width="1.2" height="5" fill="#5b6168"/>'}).join('')+
+        '<rect x="'+(px+32)+'" y="'+(sk[1]-9)+'" width="8" height="18" rx="2" fill="'+collar+'" stroke="#7d848b"/>'+
+        '<rect x="'+(px+40)+'" y="'+(sk[1]-7)+'" width="9" height="14" rx="2" fill="#16181b"/>'+
         (plug[X]?'<text x="'+(px+20)+'" y="'+(sk[1]-16)+'" class="pp" text-anchor="middle">click ✓</text>':'<text x="'+(px+20)+'" y="'+(sk[1]+26)+'" class="pp" text-anchor="middle">click to seat</text>')+'</g>';
       return s+'</g>'}
     function draw(){var w=W(),r=eval_(),s='<svg class="psvg pth" viewBox="0 -22 1000 462" font-family="Source Sans 3,Segoe UI,sans-serif">'+defs();
