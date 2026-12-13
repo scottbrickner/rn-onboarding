@@ -41,20 +41,22 @@
     if(wire==='tv')s+=L(86,40,'SVC','end')+L(130,262,'tricuspid')+L(92,392,'IVC','end');
     else s+=L(132,96,'RA appendage')+L(178,436,'RV diaphragmatic surface','middle');
     return s}
-  function catheterExtras(){   /* outside-the-body parts of the transvenous system */
+  function catheterExtras(){   /* outside-the-body parts, per Scott's rendering of the unit's TVP: white Y hub, black/red pin leads, clear balloon line with stopcock */
     return '<g><rect x="84" y="-16" width="26" height="20" rx="4" fill="#e9ecef" stroke="#7d848b"/>'+   /* introducer hub + valve */
       '<path d="M110 -8 C 124 -8 128 -16 142 -16" fill="none" stroke="#c9d2da" stroke-width="5"/><text x="146" y="-12" class="pp">sideport</text>'+
       '<path d="M112 8 L150 8" stroke="#d7e3ea" stroke-width="10" opacity=".65"/>'+
-      '<g fill="#555">'+[0,1,2,3,4].map(function(i){return '<rect x="'+(170+i*18)+'" y="2" width="2" height="7"/>'}).join('')+'</g><text x="170" y="24" class="pp">depth marks</text>'+
-      '<rect x="340" y="30" width="16" height="36" rx="4" fill="#dfe3e7" stroke="#7d848b"/>'+   /* bifurcation hub */
-      '<path d="M344 30 C 342 18 334 12 322 10" fill="none" stroke="#e0b44a" stroke-width="3"/><rect x="300" y="4" width="22" height="12" rx="3" fill="#e0b44a" stroke="#8a6a1c"/>'+
-      '<text x="311" y="-6" class="pp" text-anchor="middle">balloon port</text></g>'}
-  function tipDetail(){   /* distal tip electrode, ring 1 cm back, deflated balloon */
-    return '<g><ellipse cx="203" cy="351" rx="7" ry="4" transform="rotate(52 203 351)" fill="#f4e3b5" opacity=".85" stroke="#c9a85b"/>'+
-      '<circle cx="209" cy="360" r="4.5" fill="#d5d9dc" stroke="#333"/>'+
-      '<path d="M195 341 L201 349" stroke="#d5d9dc" stroke-width="7"/><path d="M195 341 L201 349" stroke="#333" stroke-width="7" stroke-dasharray="1 5"/>'+
-      '<path d="M213 366 L240 414" stroke="#555" stroke-width="1"/><text x="242" y="426" class="plab sm">distal tip (−) · RV apex</text>'+
-      '<path d="M193 343 L150 404" stroke="#555" stroke-width="1"/><text x="148" y="418" class="plab sm" text-anchor="end">proximal ring (+) · 1 cm back</text></g>'}
+      '<g fill="#1f4d3a">'+[0,1,2,3,4].map(function(i){return '<rect x="'+(170+i*18)+'" y="3" width="2" height="7"/>'}).join('')+'</g><text x="170" y="24" class="pp">depth marks</text>'+
+      '<path d="M352 34 C 346 36 342 40 340 44" fill="none" stroke="#1d1f22" stroke-width="3"/><path d="M352 62 C 346 58 342 52 340 48" fill="none" stroke="#c0392b" stroke-width="3"/>'+   /* pin leads */
+      '<path d="M336 38 C 330 24 318 14 304 12" fill="none" stroke="#d6dde3" stroke-width="4"/><path d="M336 38 C 330 24 318 14 304 12" fill="none" stroke="#f4f7f9" stroke-width="1.5"/>'+   /* balloon line */
+      '<rect x="288" y="4" width="18" height="14" rx="3" fill="#f1f4f6" stroke="#8b949c"/><rect x="294" y="-6" width="6" height="12" rx="2" fill="#f1f4f6" stroke="#8b949c"/>'+   /* stopcock */
+      '<text x="296" y="-12" class="pp" text-anchor="middle">balloon port</text>'+
+      '<path d="M326 36 L344 30 L350 48 L340 54 Z" fill="#f2f4f5" stroke="#9aa2a9" stroke-width="1.2"/><circle cx="341" cy="41" r="1.8" fill="#c9cfd4"/></g>'}   /* Y hub */
+  function tipDetail(){   /* black distal tip electrode, balloon (deflated once placed) just behind it, black ring 1 cm back */
+    return '<g><path d="M200 348 L206 356" stroke="#e8eef2" stroke-width="8" stroke-linecap="round" opacity=".75"/>'+
+      '<circle cx="208" cy="358.5" r="4" fill="#222" stroke="#000"/>'+
+      '<path d="M193 338 L198 345" stroke="#222" stroke-width="7"/>'+
+      '<path d="M212 364 L240 414" stroke="#555" stroke-width="1"/><text x="242" y="426" class="plab sm">distal tip (−) · RV apex</text>'+
+      '<path d="M192 341 L150 404" stroke="#555" stroke-width="1"/><text x="148" y="418" class="plab sm" text-anchor="end">proximal ring (+) · 1 cm back</text></g>'}
   P.path=function(host,drv,opt){opt=opt||{};
     var wire=opt.wire||'tv',map={},plug={A:false,V:false},selPin=null,G=null;
     var el=document.createElement('div');el.className='mcard light pcard';
@@ -115,7 +117,8 @@
       if(wire==='epi')s+='<line x1="40" y1="398" x2="392" y2="398" stroke="#DDBC68" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>';
       /* wires: TV catheter (off-white, 5 Fr) or unipolar heart wires (fine, insulated, coil electrode at the heart) */
       Object.keys(w.wires).forEach(function(k){var ch=w.pins[k][2];
-        if(wire==='tv')s+='<path d="'+w.wires[k]+'" fill="none" stroke="#f1ece2" stroke-width="'+(k==='d'?5:0)+'"/><path d="'+w.wires[k]+'" fill="none" stroke="#8c8578" stroke-width="'+(k==='d'?1.2:0)+'" stroke-dasharray="0"/>';
+        if(wire==='tv'&&k==='d'){var cath=w.wires[k].replace(/^M384 34 L352 40/,'M340 44');   /* green catheter body from the hub inward */
+          s+='<path d="'+cath+'" fill="none" stroke="#2f6b52" stroke-width="6.5" stroke-linecap="round"/><path d="'+cath+'" fill="none" stroke="#5aa883" stroke-width="4" stroke-linecap="round"/><path d="'+cath+'" fill="none" stroke="#9fd3b8" stroke-width="1.2" opacity=".7"/>'}
         else s+='<path d="'+w.wires[k]+'" fill="none" stroke="'+(ch==='A'?'#2f6fb0':'#3a3a3a')+'" stroke-width="2.6"/>'});
       if(wire==='tv'){s+=catheterExtras()+tipDetail()}
       else{
@@ -125,7 +128,7 @@
       /* pins: broken-needle pin ends (epi) or connector pins on the catheter (TV) */
       Object.keys(w.pins).forEach(function(k){var p=w.pins[k],used=Object.keys(map).some(function(q){return map[q]===k});
         s+='<g class="ppin'+(selPin===k?' sel':'')+(used?' used':'')+'" data-p="'+k+'">'+
-          '<rect x="'+(p[0]-6)+'" y="'+(p[1]-7)+'" width="22" height="14" rx="3" fill="'+(p[2]==='A'?'#cfe4f7':'#f4f5f6')+'" stroke="#555"/>'+
+          '<rect x="'+(p[0]-6)+'" y="'+(p[1]-7)+'" width="22" height="14" rx="3" fill="'+(wire==='tv'?(k==='d'?'#1f2124':'#c0392b'):(p[2]==='A'?'#cfe4f7':'#f4f5f6'))+'" stroke="'+(wire==='tv'?'#111':'#555')+'"/>'+
           '<rect x="'+(p[0]+16)+'" y="'+(p[1]-2.5)+'" width="18" height="5" rx="2" fill="url(#pPin)" stroke="#6b7177" stroke-width=".8"/>'+
           '<text x="'+(p[0]+5)+'" y="'+(p[1]-11)+'" text-anchor="middle" class="pp">'+p[3]+'</text></g>'});
       s+=cable('A')+cable('V');
