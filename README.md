@@ -3,6 +3,7 @@
 Live onboarding presentations for new-hire RNs (NSS / PCO), served from GitHub Pages.
 
 - **Temporary pacing primer** (`pacer.html`): built from `tools/pacer-deck.json` by `tools/make_pacer.py`. Don't hand-edit the HTML; edit the deck JSON or `tools/pacer/*` and regenerate.
-- Coming over from `crowd-warmup`: PA catheter primer, PCO emergency response, NO1 glycemic.
+- **PA catheter primer** (`pac.html`): built from `tools/pac-deck.json` by `tools/make_pac.py` (`python3 tools/make_pac.py <crowd-warmup.html shell> tools/pac-deck.json pac.html`). Moved from `crowd-warmup` 2026-12-13; room `pac`, no teams. Tests: `tools/pac/test_pac.py`.
+- Coming over from `crowd-warmup`: PCO emergency response, NO1 glycemic.
 
 Live voting uses the crowd-work live layer (`live.js` / `join.html`) via an absolute `CW_JOIN`, room `pacer`, no teams.
