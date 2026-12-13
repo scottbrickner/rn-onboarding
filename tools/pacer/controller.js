@@ -44,7 +44,7 @@
         host.appendChild(fr);VIZ={destroy:function(){host.innerHTML=''}};return}
       else if(s.t==='device'){var row=document.createElement('div');row.className='devrow';host.appendChild(row);
         if(D.sim&&D.sim.off){var nt=document.createElement('div');nt.className='simnote';nt.textContent='Live deck: your 5392 simulator (learner view) loads here. Preview shows the generic teaching face.';host.insertBefore(nt,row)}
-        var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);parts.push(PACER.gen(gw,drv,s.dev||{}));
+        var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);parts.push((PACER.genImg||PACER.gen)(gw,drv,s.dev||{}));
         parts.push(PACER.strip(row,drv,{state:(s.pace&&s.pace.label)||''}))}
       else parts.push(PACER.strip(host,drv,{state:s.pace.label||''}));
       VIZ={destroy:function(){drv.destroy();parts.forEach(function(p){p.destroy()});host.innerHTML=''},drv:drv};return}

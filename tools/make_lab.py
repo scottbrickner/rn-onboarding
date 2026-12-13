@@ -9,9 +9,10 @@ import os, sys, json
 here = os.path.dirname(os.path.abspath(__file__))
 import base64
 _HEART = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'pacer', 'heart.webp'), 'rb').read()).decode()
-rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read().replace('__HEART_URI__', _HEART)
+_DEVICE = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'pacer', 'device.webp'), 'rb').read()).decode()
+rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read().replace('__HEART_URI__', _HEART).replace('__DEVICE_URI__', _DEVICE)
 css = rd('pacer.css')
-keep = [l for l in css.split('\n') if l.startswith((':root', '.mcard', '.meyb', '.scr', '.mnum', '.nhr', '.nnote', '.nsrc', '.ptog', '.psvgw', '.gwrap', '.gcard', '.gsvg', '.gread', '.pcard', '.pth', '.pctl', '.pstat', '.ps', '@keyframes', '@media (prefers'))]
+keep = [l for l in css.split('\n') if l.startswith((':root', '.mcard', '.meyb', '.scr', '.mnum', '.nhr', '.nnote', '.nsrc', '.ptog', '.psvgw', '.gwrap', '.gcard', '.gsvg', '.gread', '.pcard', '.pth', '.pctl', '.pstat', '.ps', '.gimg', '@keyframes', '@media (prefers'))]
 SCN = [
  ("chb", "Complete heart block · transvenous VVI", "tv", dict(mode='VVI', rate=70, ma=5, thr=1.5, esc=30, atr=80, sig=6, sens=2)),
  ("epi", "Post-op · epicardial DDD", "epi", dict(mode='DDD', rate=80, ama=5, athr=2, ma=5, thr=3, atr=50, conduct='normal', asig=2, asens=.5, sig=6, sens=2)),
@@ -46,9 +47,9 @@ footer{padding:0 24px 20px;font-size:12px;color:var(--dim)}
 <header><div><h1>Temporary pacing lab</h1><p>Click the controls. Connect the wires. Watch what reaches the heart. Teaching illustration with simulated rhythms; not a skill validation.</p></div>
 <label class="pick" for="scn">Scenario <select id="scn"></select></label></header>
 <main><div class="gcol" id="g"></div><div class="rcol"><div id="s"></div><div id="p"></div></div>
-<div class="coach" id="coach">Pick a scenario, then try a control. Output knobs set the mA; the sensitivity rows use ▲ ▼ (higher number = less sensitive). Pause holds pacing for 4 seconds.</div></main>
-<footer>Keck Medicine of USC · Critical Care Education · Generic dual-chamber temporary pacemaker, drawn for teaching: not a manufacturer's device. Pacing logic matches the unit's 5392 simulator. Thresholds and values are examples.</footer>
-<script>''' + rd('engine.js') + rd('gen.js') + rd('path.js') + '''</script>
+<div class="coach" id="coach">Pick a scenario, then try a control. Output knobs set the mA; the sensitivity rows use ▲ ▼ (higher number = less sensitive). Knobs open a ▲▼ stepper; ▲▼ keys pick a lower-screen row and the lower dial changes it. Pause holds pacing for 4 seconds.</div></main>
+<footer>Keck Medicine of USC · Critical Care Education · Generic dual-chamber temporary pacemaker, drawn for teaching: not a manufacturer's device. Device and heart drawings generated with ChatGPT; teaching illustrations. Pacing logic matches the unit's 5392 simulator. Thresholds and values are examples.</footer>
+<script>''' + rd('engine.js') + rd('gen.js') + rd('genimg.js') + rd('path.js') + '''</script>
 <script>{
 const SCN=''' + json.dumps(SCN) + ''';
 const COACH={chb:'Dependent on the wire with a slow escape underneath. Lower V output until capture is lost, then bring it back and set it at 2x.',
@@ -63,7 +64,7 @@ sel.innerHTML=SCN.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join('');
 function load(k){const s=SCN.find(x=>x[0]===k);if(cur){cur.forEach(p=>p.destroy());}
  ['g','s','p'].forEach(id=>document.getElementById(id).innerHTML='');
  const drv=new PACER.Driver(Object.assign({},s[3]));
- cur=[PACER.gen(document.getElementById('g'),drv,{live:'all',read:'all'}),PACER.strip(document.getElementById('s'),drv,{state:s[1]}),
+ cur=[PACER.genImg(document.getElementById('g'),drv,{live:'all',read:'all'}),PACER.strip(document.getElementById('s'),drv,{state:s[1]}),
   PACER.path(document.getElementById('p'),drv,{wire:s[2],toggle:true,empty:k==='build',ctl:false})];
  cur.push(drv);document.getElementById('coach').textContent=COACH[k];
  try{localStorage.setItem('pacerLabScn',k)}catch(e){}}

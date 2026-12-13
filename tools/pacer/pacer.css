@@ -262,3 +262,17 @@ html,body{background:#fff}
 .viz{flex-direction:column}
 .pth .plab{font-size:15px;font-weight:900;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .pth .plab.sm{font-size:12px;font-weight:700}
+
+/* device face on Scott's drawing */
+.gimg .gsvg .gi-big{font:900 62px 'Source Sans 3','Segoe UI',sans-serif;fill:#1f2a24;letter-spacing:-1px}
+.gimg .gsvg .gi-sm{font:900 15px 'Source Sans 3','Segoe UI',sans-serif;fill:#1f2a24}
+.gimg .gsvg .gi-pz{fill:#9A7B00}
+.gimg .gsvg .gi-row rect{fill:transparent}.gimg .gsvg .gi-row.sel rect{fill:#1f2a24}
+.gimg .gsvg .gi-rl{font:700 20px 'Source Sans 3','Segoe UI',sans-serif;fill:#1f2a24}.gimg .gsvg .gi-rv{font:900 22px 'Source Sans 3','Segoe UI',sans-serif;fill:#1f2a24}
+.gimg .gsvg .gi-row.sel .gi-rl,.gimg .gsvg .gi-row.sel .gi-rv{fill:#d3dfd0}
+.gimg .gsvg .gi-hint{font:600 13px 'Source Sans 3','Segoe UI',sans-serif;fill:#55665c}
+.gimg .gsvg .gi-hit{fill:#fff;fill-opacity:0;stroke:#7fe28a;stroke-opacity:0;stroke-width:4;cursor:pointer}
+.gimg .gsvg .gi-hit:hover{stroke-opacity:.9}
+.gimg .gsvg .gi-hit.gi-dim{fill:#14191d;fill-opacity:.55;cursor:default;pointer-events:none}
+.gimg .gsvg .gi-step text{fill:#fff;font:900 26px 'Source Sans 3','Segoe UI',sans-serif}
+.gimg .gsvg .gi-sb{cursor:pointer}.gimg .gsvg .gi-sb:hover rect{fill:#4d5761}

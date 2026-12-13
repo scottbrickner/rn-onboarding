@@ -68,7 +68,7 @@ var PACER=(function(){
     else{this.tV=this.T;this.av=false;
       if(out&&this.vOk()){this.spk=c.src==='zoll'?3:2;this.emit('vp');if(c.src==='zoll')this.wave('Z',this.T);if(this.capV())this.vDep(true)}}};
   D.device=function(){var c=this.c,f=this.f();
-    if(c.paused||!c.rate)return;
+    if(c.off||c.paused||!c.rate)return;
     var LRI=60000/c.rate,VA=Math.max(120,LRI-c.avi),URI=60000/c.upper;
     for(var i=0;i<this.dep.length;i++){var ch=this.dep[i];
       if(ch==='A'&&f.sA&&this.aOk()&&this.senseA()){this.emit('as');this.tA=this.T;if(f.track&&this.T-this.tV>c.pvarp){this.av=true;this.avT=this.T}}
@@ -114,7 +114,7 @@ var PACER=(function(){
         cx.moveTo(x0,mid-px*(sp===3?2:1.55));cx.lineTo(x0,mid+px*(sp===3?1.1:.25));cx.stroke()}
       if(++fr%6===0)label()}
     function label(){var c=drv.c,hr=drv.hr();el.querySelector('.nhr b').textContent=hr?hr:'--';
-      el.querySelector('.nsrc small').textContent=c.src==='zoll'?'TCP':(c.paused?'PAUSED':(c.rate&&c.mode!=='OOO'?c.mode:'NOT PACED'));
+      el.querySelector('.nsrc small').textContent=c.off?'GENERATOR OFF':c.src==='zoll'?'TCP':(c.paused?'PAUSED':(c.rate&&c.mode!=='OOO'?c.mode:'NOT PACED'));
       el.querySelector('.nsrc b').innerHTML=c.rate&&c.mode!=='OOO'?c.rate+'<span class="nm"> ppm</span><br>'+(+c.ma).toFixed(c.ma<10?1:0)+'<span class="nm"> mA</span>':'—'}
     drv.on('tick',draw);var ro=new ResizeObserver(size);ro.observe(cw);size();
     return {el:el,state:function(s){el.querySelector('.mstate').textContent=s},destroy:function(){ro.disconnect();el.remove()}};

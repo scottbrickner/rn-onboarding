@@ -18,7 +18,8 @@ out = sys.argv[3]
 offline = '--offline' in sys.argv
 import base64
 _HEART = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'pacer', 'heart.webp'), 'rb').read()).decode()
-rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read().replace('__HEART_URI__', _HEART)
+_DEVICE = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'pacer', 'device.webp'), 'rb').read()).decode()
+rd = lambda n: open(os.path.join(here, 'pacer', n), encoding='utf-8').read().replace('__HEART_URI__', _HEART).replace('__DEVICE_URI__', _DEVICE)
 s = src
 def rep(a, b, n=1):
     global s
@@ -39,7 +40,7 @@ rep('</style></head>', rd('pacer.css') + '</style></head>')
 
 start = s.index('<script>window.DECK=')
 end = s.index('</script>', start)
-s = s[:start] + '<script>' + rd('engine.js') + rd('gen.js') + rd('path.js') + '</script><script>window.DECK=' + json.dumps(deck, ensure_ascii=False) + ';' + s[end:]
+s = s[:start] + '<script>' + rd('engine.js') + rd('gen.js') + rd('genimg.js') + rd('path.js') + '</script><script>window.DECK=' + json.dumps(deck, ensure_ascii=False) + ';' + s[end:]
 
 a = s.index('  function max(s){'); b = s.index('  function go(k,toEnd)')
 s = s[:a] + rd('controller.js') + s[b:]
