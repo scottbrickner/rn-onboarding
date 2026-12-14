@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RN Onboarding · Facilitator hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#990000;--secondary:#FFCC00;--ink:#000;--body:#333;--dim:#6b6b6b;--hairline:#E7E7E7;--rule:#CCC;--bg:#fff;
+  --cau-fill:#FFF4CC;--cau-text:#7a6100;--good-fill:#DFF1F1;--good-text:#00695C;--neu-fill:#EFEFEF;
+  --f:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;--h:'Montserrat',var(--f)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);color:var(--body);background:var(--bg);font-size:17px;line-height:1.45}
+a{color:var(--primary)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* top bar */
+.top{border-bottom:1px solid var(--hairline);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:5}
+.top .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.brand{font-family:var(--h);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.brand b{color:var(--primary)}
+.nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--body);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{color:var(--primary)}
+/* hero */
+.hero{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:44px 0 30px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+.idx{font-family:var(--h);font-weight:800;font-size:96px;line-height:.9;color:var(--primary)}
+h1{font-family:var(--h);font-weight:800;font-size:44px;line-height:1.05;color:var(--ink);margin:6px 0 12px}
+.thesis{font-size:20px;max-width:720px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:24px;border-top:1px solid var(--hairline)}
+.steps div{padding:14px 18px 0 0;font-size:16px}
+.steps b{display:block;font-family:var(--h);color:var(--ink);font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+/* sections */
+section{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:34px 0;border-bottom:1px solid var(--rule)}
+section>*,.hero>*{min-width:0}
+.nav{min-width:0}
+.rail .num{font-family:var(--h);font-weight:800;font-size:56px;line-height:1;color:var(--primary)}
+.rail .lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:6px}
+.rail p{font-size:15px;color:var(--dim);margin:8px 0 0}
+h2{font-family:var(--h);font-weight:800;font-size:26px;color:var(--ink);margin:0 0 4px}
+.sub{color:var(--dim);margin:0 0 18px}
+.topic{margin-bottom:26px}
+.topic:last-child{margin-bottom:0}
+.topic h3{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--hairline)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+/* cards */
+.card{border:1px solid var(--hairline);border-top:5px solid var(--primary);padding:18px 20px 16px;display:flex;flex-direction:column;gap:9px;background:#fff}
+.card.soon{border-top-color:var(--rule);background:#FAFAFA}
+.card h4{font-family:var(--h);font-weight:800;font-size:20px;line-height:1.15;color:var(--ink);margin:0}
+.card.soon h4{color:#555}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--neu-fill);color:#444;white-space:nowrap}
+.tag.nss{background:var(--primary);color:#fff}
+.tag.pco{background:var(--ink);color:#fff}
+.tag.cau{background:var(--cau-fill);color:var(--cau-text)}
+.tag.good{background:var(--good-fill);color:var(--good-text)}
+.blurb{margin:0;font-size:16px}
+.facts{margin:0;font-size:14px;color:var(--dim)}
+.facts b{color:var(--body);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{font-family:var(--f);font-weight:700;font-size:16px;border-radius:6px;padding:9px 16px;cursor:pointer;border:1px solid var(--primary);background:var(--primary);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#7a0000}
+.btn.ghost{background:#fff;color:var(--primary)}
+.btn.ghost:hover{background:#F7E4E4}
+.btn.sm{font-size:14px;padding:6px 12px}
+details{border-top:1px solid var(--hairline);padding-top:8px;margin-top:2px}
+summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸ ';color:var(--primary)}
+details[open] summary::before{content:'▾ '}
+details ul{margin:8px 0 4px;padding-left:20px;font-size:15px}
+details li{margin-bottom:4px}
+.warm{border-top:1px solid var(--hairline);padding-top:10px;margin-top:2px;font-size:14px}
+.warm .wl{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
+.warm .wrow{display:flex;gap:6px;align-items:center}
+.warm select{font-family:var(--f);font-size:14px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;min-width:0;background:#fff}
+.warm select:first-child{flex:1;width:0}
+.kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+.card.soon .kick{color:var(--dim)}
+.seg{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:8px 0 4px;font-size:14px;align-items:center}
+.seg a{text-decoration:none}
+/* guide */
+.guide{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}
+.gblock{padding:4px 0 18px}
+.gblock h4{font-family:var(--h);font-weight:800;font-size:16px;letter-spacing:.03em;color:var(--ink);margin:0 0 6px;text-transform:uppercase}
+.gblock ol,.gblock ul{margin:0;padding-left:20px;font-size:16px}
+.gblock li{margin-bottom:5px}
+table.keys{border-collapse:collapse;width:100%;font-size:15px}
+table.keys td{padding:6px 8px 6px 0;border-bottom:1px solid var(--hairline);vertical-align:top}
+kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:1px 7px;background:#fff;color:var(--ink);white-space:nowrap}
+.trow{display:grid;grid-template-columns:240px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--hairline);font-size:15px}
+.trow b{color:var(--ink)}
+/* warm-ups */
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.witem{border:1px solid var(--hairline);border-left:4px solid var(--primary);padding:10px 12px;font-size:15px}
+.witem b{display:block;color:var(--ink)}
+.witem span{color:var(--dim);font-size:13px}
+.foot{padding:26px 0 40px;font-size:13px;color:var(--dim)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:6px;font-size:15px;display:none;z-index:9}
+.toast.on{display:block}
+@media (max-width:820px){
+  .wrap{padding:0 18px}
+  .hero,section{grid-template-columns:1fr;gap:10px}
+  .idx{font-size:64px}.rail .num{font-size:40px}
+  h1{font-size:32px}.thesis{font-size:18px}
+  .steps,.guide{grid-template-columns:1fr}
+  .trow{grid-template-columns:1fr;gap:2px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><b>Keck</b> <span>Critical Care ·</span> RN Onboarding</div>
+  <nav class="nav">
+    <a href="#sessions">Sessions</a><a href="#guide">Facilitator guide</a><a href="#trouble">Troubleshooting</a><a href="#warmups">Warm-ups</a><a href="#coming">Coming</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<div class="hero">
+  <div><div class="eyebrow">Facilitator hub</div><div class="idx">RN</div></div>
+  <div>
+    <h1>Onboarding sessions</h1>
+    <p class="thesis">Live, projector-driven sessions for new-hire RNs. Pick the session, open it on the presenting laptop, press <kbd>P</kbd> so phones can join.</p>
+    <div class="steps">
+      <div><b>1 · Warm up</b>Optional. Run a crowd-work warm-up in the session's room while people settle.</div>
+      <div><b>2 · Run</b>Same laptop, same browser. Phones that joined the warm-up stay in.</div>
+      <div><b>3 · Close</b>Revote and the room tally. Results are room-level only.</div>
+    </div>
+  </div>
+</div>
+
+<section id="sessions">
+  <div class="rail"><div class="num">01</div><div class="lbl">Sessions</div><p>Sorted by topic. Red tag NSS, black tag PCO.</p></div>
+  <div id="topics"></div>
+</section>
+
+<section id="guide">
+  <div class="rail"><div class="num">02</div><div class="lbl">Facilitator guide</div><p>Same for every live session.</p></div>
+  <div>
+    <h2>Running a session</h2>
+    <p class="sub">The decks are web pages. Nothing to install, but the room setup matters.</p>
+    <div class="guide">
+      <div class="gblock"><h4>Before the room fills</h4><ol>
+        <li>Open this hub on the <b>presenting laptop</b>, in Chrome or Edge, not on your phone.</li>
+        <li>Projector at 16:9 and browser zoom at 100%. Go full screen with <kbd>F11</kbd> (Windows) or <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd> (Mac).</li>
+        <li>Hard-refresh once (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) so you get today's version.</li>
+        <li>Press <kbd>P</kbd> on the first slide and leave the QR up while people sit down.</li>
+        <li>Have a no-phones plan: every vote works as a show of hands for A–D.</li>
+      </ol></div>
+      <div class="gblock"><h4>Deck controls</h4>
+        <table class="keys">
+          <tr><td><kbd>Space</kbd> <kbd>→</kbd> <kbd>Enter</kbd></td><td>Next step or reveal. A presentation clicker works too.</td></tr>
+          <tr><td><kbd>←</kbd></td><td>Back one step</td></tr>
+          <tr><td><kbd>M</kbd></td><td>Slide menu: jump anywhere, skip a section</td></tr>
+          <tr><td><kbd>A</kbd></td><td>Show everything on the current slide</td></tr>
+          <tr><td><kbd>P</kbd></td><td>Show or hide the QR code and join link</td></tr>
+          <tr><td><kbd>S</kbd></td><td>Room scoreboard</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close the menu</td></tr>
+        </table>
+      </div>
+      <div class="gblock"><h4>Live voting</h4><ul>
+        <li>Each session has its own <b>room</b>. Phones scan the QR once and follow the deck.</li>
+        <li>The room belongs to the browser that opened it. Switch laptops or browsers and phones need a new code.</li>
+        <li>Votes are anonymous. The deck shows room totals, never names or individual scores.</li>
+        <li>Held questions come back at the end as a revote, so don't give the answer away early.</li>
+      </ul></div>
+      <div class="gblock"><h4>Pacing a 45-minute session</h4><ul>
+        <li>Give each vote about 20 seconds, then reveal. Read the room, not the clock.</li>
+        <li>Running long? Use <kbd>M</kbd> to skip a list slide, never the revote or tally.</li>
+        <li>Discussion prompts are where the learning happens; cut trivia before you cut those.</li>
+        <li>Mock patient data only on screen. Don't add real cases from the floor to the slides.</li>
+      </ul></div>
+    </div>
+
+    <h2 id="trouble" style="margin-top:14px">Troubleshooting</h2>
+    <p class="sub">The fix that works most of the time is listed first.</p>
+    <div class="trow"><b>Phones joined but don't move with the deck</b><span>Have them refresh the join page. If several are stuck, press <kbd>P</kbd> twice and let them rescan.</span></div>
+    <div class="trow"><b>No QR code when I press P</b><span>Check the laptop is online. The live layer loads from the crowd-work site, so a blocked network means hands-only voting today.</span></div>
+    <div class="trow"><b>Monitor panels are blank or tiny</b><span>Set browser zoom to 100% and hard-refresh.</span></div>
+    <div class="trow"><b>Slide looks like an old version</b><span>Hard-refresh: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac).</span></div>
+    <div class="trow"><b>Warm-up phones had to rescan</b><span>The warm-up ran in a different room or browser. Start warm-ups from the session card below so the room matches.</span></div>
+    <div class="trow"><b>Phones won't load at all</b><span>Guest Wi-Fi sometimes blocks it. Ask them to switch to cellular, or go to hands.</span></div>
+  </div>
+</section>
+
+<section id="warmups">
+  <div class="rail"><div class="num">03</div><div class="lbl">Warm-ups</div><p>Fillers for before, between or after sessions.</p></div>
+  <div>
+    <h2>Crowd-work warm-ups</h2>
+    <p class="sub">5- or 10-minute icebreakers, trivia and pop culture. To keep phones in for the session, start the warm-up from the session's card above; the hub below runs them standalone.</p>
+    <div class="act"><a class="btn" href="https://scottbrickner.github.io/crowd-work/" target="_blank" rel="noopener">Open the warm-up hub ↗</a></div>
+    <div class="wlist" id="wlist"></div>
+  </div>
+</section>
+
+<section id="coming">
+  <div class="rail"><div class="num">04</div><div class="lbl">Coming</div><p>Planned for this hub.</p></div>
+  <div><div class="grid" id="soon"></div></div>
+</section>
+
+<div class="foot">Keck Medicine of USC · Critical Care NPD · Mock patient data only · Votes are anonymous; results are room-level only</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var CW = 'https://scottbrickner.github.io/crowd-work/';
+  var OLD = 'https://scottbrickner.github.io/crowd-warmup/';
+
+  /* Sessions, grouped by topic. To add one: add an object to a topic's list.
+     room: the live-voting room the deck uses (warm-ups started from the card join it).
+     segs: Genially embed links for decks that run inside Genially. */
+  var TOPICS = [
+    { name: 'Hemodynamics', items: [
+      { title: 'PA catheter primer', href: 'pac.html', tags: ['NSS', 'ICU + stepdown'], len: '45 min', room: 'pac',
+        blurb: 'Floating, waveforms, leveling and zeroing, wedge safety, thermodilution and Fick cardiac output on a sepsis-with-cardiomyopathy case.',
+        facts: '31 slides · 13 votes · held pretest and revote · IntelliVue-style monitor, C.O. and Hemo Calc run-through',
+        notes: ['Audience: experienced new-hire RNs with limited PA catheter time. Deeper for 5W, 5S, 4S, 7E and 6EW.',
+                'CCO and SvO₂ are a callout only (HemoSphere units). Core methods are bolus thermodilution and Fick.',
+                'Leveling and balloon slides are interactive: click the controls on screen, or invite someone up.',
+                'The C.O. slide walks the IntelliVue Right Heart C.O. screens: run trials, reject the outlier, Save, Hemo Calc.',
+                'Close on the tally: room catch rate and the confidently-wrong rate on confidence-rated questions.'] }
+    ]},
+    { name: 'Cardiac devices', items: [
+      { title: 'Temporary pacing primer', href: 'pacer.html', tags: ['NSS', 'ICU'], len: '45 min', room: 'pacer',
+        blurb: 'Symptomatic complete heart block: atropine with pads ready, transcutaneous bridge, transvenous VVI. Connections, thresholds and the two-lead strip.',
+        facts: '26 slides · 14 votes · held pretest and revote · live device face and strip',
+        notes: ['Learners are competent ICU RNs and advanced beginners on pacers. It is a primer, not a skill validation.',
+                'Device slides are interactive: run the stimulation and sensing threshold steps live.',
+                'Markers are off on trivia strips; toggle them on when you want the room to see the timing.',
+                'Send learners to the pacing lab afterwards for the troubleshooting cases.'] },
+      { title: 'Temporary pacing lab', href: 'lab.html', tags: ['NSS', 'Self-paced', 'No phones'], len: 'Open',
+        blurb: 'Hands-on practice: transvenous and epicardial setups, guided threshold tasks and no-hint troubleshooting cases.',
+        facts: 'Ventricular tasks by default, atrial behind a toggle · cases: loss of capture, under/oversensing, loose connection, low battery',
+        notes: ['Use as a station after the primer, or share the link for practice on their own time.',
+                'Works on a laptop or tablet. No room, no phones, nothing saved.'] },
+      { title: 'ZOLL R Series + X Series primer', tags: ['NSS', 'PCO', 'In build'], len: '45 or 60 min', soon: true,
+        blurb: 'Readiness check, transcutaneous pacing, synchronized cardioversion and defibrillation as a Team R vs Team X race on one patient.',
+        facts: 'Needs two See-Thru CPR Simulators and manikins · being built in this repo now' }
+    ]},
+    { name: 'Emergency response', items: [
+      { title: 'PCO emergency response', tags: ['PCO', 'Day 1', 'Teams on', 'Genially'], len: 'Inside the deck', room: 'pco', genially: true,
+        blurb: 'Crowd-work embeds for the PCO code primer in Genially: warm-up, vibe check, team picks, ZOLL patrol and the CPR-confidence wrap.',
+        facts: 'Still served from crowd-warmup until it moves here · copy a segment link into its Genially embed',
+        base: OLD + 'crowd-warmup.html',
+        segs: [['#warmup', '1 · Warm-up (slide 1)'], ['#vibe', '2 · Vibe check (slides 5–7)'], ['#teams', '3 · Who you gonna call (9–11)'],
+               ['#equipment', '4 · ZOLL patrol (13–15, 19–20)'], ['#wrap', '5 · Wrap + CPR confidence'], ['#all', 'Rehearse everything']] }
+    ]},
+    { name: 'Glycemic management', items: [
+      { title: 'NO1 glycemic management', tags: ['PCO', 'Genially'], len: 'Inside the deck', room: 'glycemic', genially: true,
+        blurb: 'Crowd-work embeds for the inpatient glycemic deck: pretest, targets, NPO holds, the 0200 low, callback and day-2 pre-op.',
+        facts: 'Still served from crowd-warmup until it moves here · copy a segment link into its Genially embed',
+        base: OLD + 'glycemic.html',
+        segs: [['#pretest', '1 · Meet your patient + pretest'], ['#targets', '2 · Targets round'], ['#insulin', '3 · NPO: what do you hold?'],
+               ['#escalate', '4 · Revote + new orders'], ['#hypo', '5 · 0200 low'], ['#route', '6 · Treatment route'],
+               ['#callback', '7 · 0215 callback'], ['#preop', '8 · Day 2 NPO pre-op'], ['#wrap', '9 · Wrap'], ['#all', 'Rehearse everything']] }
+    ]}
+  ];
+
+  var SOON = [
+    ['EVD / lumbar drain', 'Leveling, clamping, drainage and when to call.', 'Neuro'],
+    ['Rapid infusers', 'Belmont and Level One setup, alarms and troubleshooting.', 'Massive transfusion'],
+    ['Alarm management', 'Parameters, alarm fatigue and what to customize.', 'Monitoring']
+  ];
+
+  /* Fallback warm-up list; replaced by the live crowd-work catalog when it loads. */
+  var WARM = [
+    { file: 'this-or-that.html', title: 'This or That: Shift Edition', cat: 'icebreaker', phones: false },
+    { file: 'two-truths-and-a-lie.html', title: 'Two Truths and a Lie', cat: 'icebreaker', phones: false },
+    { file: 'new-hire-warmup.html', title: 'New hires: getting to know you', cat: 'icebreaker', phones: false },
+    { file: 'have-you-ever.html', title: 'Have You Ever… (Shift Edition)', cat: 'handsup', phones: false },
+    { file: 'rank-the-chaos.html', title: 'Rank the Chaos', cat: 'handsup', phones: false },
+    { file: 'body-by-the-numbers.html', title: 'Body by the Numbers', cat: 'trivia', phones: false },
+    { file: 'medical-history-oddities.html', title: 'Medical History Oddities', cat: 'trivia', phones: false },
+    { file: 'hottest-music-hit.html', title: 'Music — Hits & the Questionable', cat: 'popculture', phones: false },
+    { file: 'movies-in-theaters.html', title: 'Movies — Hits & Flops', cat: 'popculture', phones: false },
+    { file: 'trending-tv-series.html', title: 'TV — Hits & Guilty Pleasures', cat: 'popculture', phones: false }
+  ];
+  var CATN = { icebreaker: 'Icebreaker', handsup: 'Hands up', trivia: 'Trivia', popculture: 'Pop culture' };
+
+  function $(s) { return document.querySelector(s); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function abs(h) { return new URL(h, location.href).href; }
+  function tagClass(t) { return t === 'NSS' ? 'nss' : t === 'PCO' ? 'pco' : t === 'In build' ? 'cau' : /min$/.test(t) ? 'good' : ''; }
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+  function copy(text, msg) {
+    var done = function () { toast(msg); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { prompt('Copy this link:', text); });
+    else prompt('Copy this link:', text);
+  }
+
+  function warmSelect(room) {
+    return '<div class="warm"><span class="wl">Warm-up in this room first</span><div class="wrow"><select data-room="' + room + '">' +
+      WARM.map(function (w) { return '<option value="' + esc(w.file) + '">' + esc(w.title) + '</option>'; }).join('') +
+      '</select><select class="len" aria-label="Length"><option value="10">10 min</option><option value="5">5 min</option></select>' +
+      '<button class="btn sm ghost wrun">Run ▶</button></div></div>';
+  }
+
+  function card(m) {
+    var tags = m.tags.concat(m.len ? [m.len] : []).map(function (t) { return '<span class="tag ' + tagClass(t) + '">' + esc(t) + '</span>'; }).join('');
+    var h = '<article class="card' + (m.soon ? ' soon' : '') + '">' + (m.topic ? '<div class="kick">' + esc(m.topic) + '</div>' : '') + '<h4>' + esc(m.title) + '</h4><div class="tags">' + tags + '</div>' +
+      '<p class="blurb">' + esc(m.blurb) + '</p><p class="facts">' + esc(m.facts) + '</p>';
+    if (m.href) {
+      h += '<div class="act"><a class="btn" href="' + esc(m.href) + '">Run ▶</a>' +
+        '<button class="btn ghost cpy" data-link="' + esc(abs(m.href)) + '">Copy link</button></div>';
+    }
+    if (m.segs) {
+      h += '<details><summary>Genially embed links</summary><div class="seg">' + m.segs.map(function (s) {
+        var u = m.base + s[0];
+        return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s[1]) + '</a><button class="btn sm ghost cpy" data-link="' + esc(u) + '">Copy</button>';
+      }).join('') + '</div></details>';
+    }
+    if (m.room && !m.soon) h += warmSelect(m.room);
+    if (m.notes) h += '<details><summary>Facilitator notes</summary><ul>' + m.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></details>';
+    if (m.room) h += '<p class="facts">Live room: <b>' + esc(m.room) + '</b></p>';
+    return h + '</article>';
+  }
+
+  function paint() {
+    $('#topics').innerHTML = '<div class="grid">' + TOPICS.map(function (t) {
+      return t.items.map(function (m) { m.topic = t.name; return card(m); }).join('');
+    }).join('') + '</div>';
+    $('#soon').innerHTML = SOON.map(function (s) {
+      return card({ title: s[0], blurb: s[1], facts: 'Not started', tags: ['Planned'], soon: true, topic: s[2] });
+    }).join('');
+    $('#wlist').innerHTML = WARM.map(function (w) {
+      return '<a class="witem" style="text-decoration:none;color:inherit" href="' + CW + esc(w.file) + '" target="_blank" rel="noopener"><b>' + esc(w.title) + '</b><span>' +
+        esc(CATN[w.cat] || w.cat) + (w.phones ? ' · needs phones' : ' · phones or hands') + '</span></a>';
+    }).join('');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.cpy');
+    if (b) { copy(b.dataset.link, 'Link copied.'); return; }
+    var r = e.target.closest('.wrun');
+    if (r) {
+      var box = r.closest('.warm'), sel = box.querySelector('select[data-room]'), len = box.querySelector('.len').value;
+      var room = sel.dataset.room;
+      location.href = CW + sel.value + '#room=' + room + (len === '5' ? '&len=5' : '');
+    }
+  });
+
+  paint();
+
+  /* Pull the current warm-up list from the crowd-work hub (same site), so new warm-ups show up here. */
+  fetch(CW + 'index.html', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (s) {
+    var m = s && s.match(/\/\*CATALOG\*\/([\s\S]*?)\/\*END\*\//);
+    if (!m) return;
+    var cat = JSON.parse(m[1]);
+    if (!cat.length) return;
+    WARM = cat.map(function (w) { return { file: w.file, title: w.title, cat: w.cat, phones: !!w.needsPhones }; });
+    var open = [].map.call(document.querySelectorAll('details'), function (d) { return d.open; });
+    paint();
+    [].forEach.call(document.querySelectorAll('details'), function (d, i) { d.open = !!open[i]; });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
