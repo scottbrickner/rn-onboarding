@@ -441,7 +441,8 @@
     ]
    ],
    "z": "Watch the monitor, not the box. The strip tells you when capture goes.",
-   "fn": "Policy: NA10-155 · example threshold 2.5 mA*"
+   "fn": "One chamber at a time: V first. A only on dual-chamber wires (epicardial). Policy: NA10-155 · example threshold 2.5 mA*",
+   "task": "stim"
   },
   {
    "k": "out",
@@ -517,7 +518,8 @@
     ]
    ],
    "z": "Higher number = <b>less</b> sensitive. That one sentence prevents most sensing errors.",
-   "fn": "Policy: NA10-155"
+   "fn": "One chamber at a time. Can’t sense what isn’t there: flip Underlying to Dependent to see why. Policy: NA10-155",
+   "task": "sens"
   },
   {
    "k": "half",

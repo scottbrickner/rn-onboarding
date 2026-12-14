@@ -48,7 +48,7 @@
     function paint(){var c=drv.c,off=!!c.off;
       q('[data-t=rate]').textContent=off?'':c.rate;q('[data-t=ama]').textContent=off?'':fmt(c.ama);q('[data-t=ma]').textContent=off?'':fmt(c.ma);
       q('[data-t=mode]').textContent=off?'':c.mode;q('.gi-lockcover').style.display=locked&&!off?'none':'';
-      q('.gi-pz').textContent=c.paused?'PAUSED':'';q('.gi-off').setAttribute('opacity',off?.85:0);
+      q('.gi-pz').textContent=c.paused?'PAUSED':(c.batt==='low'?'\u26a0 LOW BATTERY':(c.batt==='depleted'?'BATTERY DEPLETED':''));q('.gi-pz').classList.toggle('gi-blink',c.batt==='low');q('.gi-off').setAttribute('opacity',off?.85:0);
       q('.gi-lo').style.display=off?'none':'';
       sv.querySelectorAll('.gi-row').forEach(function(g){var i=+g.getAttribute('data-i');g.classList.toggle('sel',i===sel);g.querySelector('.gi-rv').textContent=rowVal(rows[i][0])});
       if(step)q('.gi-sv').textContent=step==='menu'?(rows[sel]?rowVal(rows[sel][0]):''):(step==='rate'?c.rate:fmt(c[step])+' mA');
@@ -80,7 +80,9 @@
       paint();drv.emit('tick')})});
     el.addEventListener('click',function(){closeStep()});
     function blink(k){var l=q('.gi-led[data-l='+k+']');l.setAttribute('opacity',.95);clearTimeout(l._t);l._t=setTimeout(function(){l.setAttribute('opacity',0)},130)}
-    ['ap','as','vp','vs'].forEach(function(k){drv.on(k,function(){if(!drv.c.off)blink(k)})});
+    /* PACE lights follow the generator firing (af/vf), so a loose connection still flashes PACE with no spike on the monitor */
+    drv.on('af',function(){if(!drv.c.off&&drv.c.batt!=='depleted')blink('ap')});drv.on('vf',function(){if(!drv.c.off&&drv.c.batt!=='depleted')blink('vp')});
+    ['as','vs'].forEach(function(k){drv.on(k,function(){if(!drv.c.off)blink(k)})});
     var fr=0;drv.on('tick',function(){if(++fr%10===0){paint();if(step&&Date.now()-stepT>6000)closeStep()}});paint();
     return {el:el,paint:paint,destroy:function(){el.remove()}};
   };

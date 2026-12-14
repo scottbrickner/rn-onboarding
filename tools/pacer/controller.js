@@ -6,6 +6,7 @@
     if(s.t==='prompt')return s.z?1:0;
     if(s.hold)return 0;
     if(s.t==='poll'||s.t==='trivia')return 1;
+    if(s.task)return s.z?1:0;
     if(s.t==='list'||s.t==='level'||s.t==='balloon'||s.t==='co'||s.t==='device'||s.t==='circuit')return s.rows.length+(s.z?1:0);
     if(s.t==='wave')return s.steps.length;
     return 0;
@@ -38,15 +39,8 @@
       var cfg=Object.assign({mode:'VVI',rate:70,ma:5,thr:1,esc:0,atr:0,sig:6,sens:2},D.pace||{},s.pace||{},(s.circ&&s.circ.cfg)||{});
       var drv=new PACER.Driver(cfg),parts=[];
       if(s.t==='circuit')parts.push(PACER.path(host,drv,s.circ||{}));
-      else if(s.t==='device'&&D.sim&&D.sim.url&&!D.sim.off){drv.destroy();
-        var fr=document.createElement('div');fr.className='simwrap';
-        fr.innerHTML='<div class="meyb"><span>5392 simulator · learner view</span><span class="mstate">'+((s.pace&&s.pace.label)||'')+'</span></div><iframe title="5392 temporary pacemaker simulator" src="'+D.sim.url+(D.sim.url.indexOf('?')<0?'?':'&')+'role='+(D.sim.role||'learner')+'"></iframe>';
-        host.appendChild(fr);VIZ={destroy:function(){host.innerHTML=''}};return}
-      else if(s.t==='device'){var row=document.createElement('div');row.className='devrow';host.appendChild(row);
-        if(D.sim&&D.sim.off){var nt=document.createElement('div');nt.className='simnote';nt.textContent='Live deck: your 5392 simulator (learner view) loads here. Preview shows the generic teaching face.';host.insertBefore(nt,row)}
-        var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);parts.push((PACER.genImg||PACER.gen)(gw,drv,s.dev||{}));
-        parts.push(PACER.strip(row,drv,{state:(s.pace&&s.pace.label)||''}))}
-      else parts.push(PACER.strip(host,drv,{state:s.pace.label||''}));
+      else if(s.t==='device'){drv.destroy();mountDev(s,host);return}
+      else parts.push(PACER.strip(host,drv,{state:s.pace.label||'',markers:false,mkToggle:true}));
       VIZ={destroy:function(){drv.destroy();parts.forEach(function(p){p.destroy()});host.innerHTML=''},drv:drv};return}
     if(s.mon){
       var m=Object.assign({},D.mon||{},s.mon);
@@ -57,6 +51,32 @@
       if(s.t==='level')levelUI(s,m);
       if(s.t==='balloon')balloonUI(s);
     }
+  }
+  /* Device slides: the lab's device face + two-lead strip + a guided task that ticks the slide's rows.
+     Facilitator toggles: chamber (V default, A for dual-chamber wires), underlying rhythm (sensing),
+     markers. The full 5392 simulator opens in its own tab for hands-on time. */
+  var DEV={ch:'V',dep:false};
+  function mountDev(s,host){
+    var parts=[],tk=s.task&&PACER.TASKS[s.task],key=DEV.ch==='A'?'A':(s.task==='sens'&&DEV.dep?'Vdep':'V');
+    var spec=tk&&(tk[key]||tk.V),cfg=spec?Object.assign({},spec.cfg):Object.assign({mode:'VVI',rate:70,ma:5,thr:1,esc:0,atr:0,sig:6,sens:2},D.pace||{},s.pace||{});
+    var drv=new PACER.Driver(cfg);
+    var tb=document.createElement('div');tb.className='dtools';
+    var h='';
+    if(tk&&(s.atrial!==false)){h+='<span class="dtg">Chamber <button type="button" data-ch="V"'+(DEV.ch==='V'?' class="on"':'')+'>V</button><button type="button" data-ch="A"'+(DEV.ch==='A'?' class="on"':'')+'>A</button></span>'}
+    if(s.task==='sens'&&DEV.ch==='V'){h+='<span class="dtg">Underlying <button type="button" data-dep="0"'+(!DEV.dep?' class="on"':'')+'>Escape 50</button><button type="button" data-dep="1"'+(DEV.dep?' class="on"':'')+'>Dependent</button></span>'}
+    if(D.sim&&D.sim.url)h+='<a class="dsim" href="'+D.sim.url+'" target="_blank" rel="noopener">Open the full 5392 sim \u2197</a>';
+    tb.innerHTML=h;host.appendChild(tb);
+    var row=document.createElement('div');row.className='devrow';host.appendChild(row);
+    var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);
+    parts.push(PACER.genImg(gw,drv,{live:spec?spec.live:(s.dev&&s.dev.live)||[],read:true}));
+    parts.push(PACER.strip(row,drv,{state:spec?'':((s.pace&&s.pace.label)||''),markers:true,mkToggle:true}));
+    var rows=card.querySelector('.trows'),nt=card.querySelector('.tnote');
+    if(spec&&rows){parts.push(PACER.task(rows,drv,spec,{deck:true}));if(nt)nt.textContent=spec.note||''}
+    tb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+      if(b.hasAttribute('data-ch'))DEV.ch=b.getAttribute('data-ch');if(b.hasAttribute('data-dep'))DEV.dep=b.getAttribute('data-dep')==='1';
+      killViz();host.innerHTML='';mountDev(s,host)})});
+    tb.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.stopPropagation()})});
+    VIZ={destroy:function(){drv.destroy();parts.forEach(function(p){p.destroy()});host.innerHTML=''},drv:drv};
   }
   /* Level: presenter clicks move the transducer; numbers follow. Clicks only, no dragging. */
   function levelUI(s,m){
@@ -110,7 +130,7 @@
     });
   }
   function build(s){
-    killViz();
+    killViz();if(!s.task)DEV={ch:'V',dep:false};
     var h='',panel=!!(s.mon||s.curves||s.panel||s.t==='co'||s.pace||s.t==='circuit');
     if(s.t==='score'||s.t==='tally'){
       h='<div class="tally"><div class="lh">'+s.h+'</div><div class="tsplit"><div><div class="tbig">—</div><div class="hl">Room catch rate · case decisions</div><div class="tsw"></div></div><div class="tbars"></div></div></div>';
@@ -129,10 +149,11 @@
     }else if(s.t==='list'||s.t==='level'||s.t==='balloon'||s.t==='co'||s.t==='device'||s.t==='circuit'){
       h='<div class="lh">'+s.h+'</div>';
       if(s.t==='level'||s.t==='balloon'||s.t==='co')h+='<div class="ctl"></div>';
+      if(s.task){h+='<div class="tnote"></div><div class="rows trows"></div>'}else{
       h+='<div class="rows">';
       s.rows.forEach(function(r,k){h+='<div class="row" data-st="'+(k+1)+'"'+(r[2]?' data-port="'+r[2]+'"':'')+'><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
-      h+='</div>';
-      if(s.z)h+='<div class="zing" data-st="'+(s.rows.length+1)+'"><b class="ml">So what</b>'+s.z+'</div>';
+      h+='</div>'}
+      if(s.z)h+='<div class="zing" data-st="'+(s.task?1:s.rows.length+1)+'"><b class="ml">So what</b>'+s.z+'</div>';
       if(s.fn)h+='<div class="fn">'+s.fn+'</div>';
     }else if(s.t==='wave'){
       h='<div class="lh">'+s.h+'</div><div class="rows steps">';

@@ -205,9 +205,9 @@ html,body{background:#fff}
 .scr{flex:1;display:flex;background:#000;position:relative;min-height:0}
 .scr .cw{flex:1;min-width:0;position:relative}
 .scr canvas,.cbox canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.mnum{flex:0 0 132px;border-left:1px solid #222;padding:8px 10px;display:flex;flex-direction:column;gap:10px;font-family:'Source Sans 3','Segoe UI',sans-serif}
+.mnum{flex:0 0 100px;border-left:1px solid #222;padding:8px 10px;display:flex;flex-direction:column;gap:10px;font-family:'Source Sans 3','Segoe UI',sans-serif}
 .mnum small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em}
-.nhr{color:#3BE03B}.nhr b{font-size:40px;font-weight:900;line-height:1}
+.nhr{color:#3BE03B}.nhr b{font-size:34px;font-weight:900;line-height:1}
 .npap b{display:block;font-size:30px;font-weight:900;line-height:1.05}
 .npap .nm{font-size:20px;font-weight:700}
 .nnote{margin-top:auto;font-size:10px;color:#6f7a70}
@@ -296,7 +296,7 @@ html,body{background:#fff}
 .psvgw .psvg{width:100%;max-height:100%}
 
 /* ===== Temp pacer primer additions (opt-in slide types: pacer strip, device, circuit) ===== */
-.nsrc{color:#F2D600}.nsrc b{display:block;font-size:24px;font-weight:900;line-height:1.1}.nsrc .nm{font-size:14px;font-weight:700}
+.nsrc{color:#F2D600}.nsrc b{display:block;font-size:20px;font-weight:900;line-height:1.1}.nsrc .nm{font-size:14px;font-weight:700}
 .split.dev .viz{gap:8px}
 .split.dev .viz>.mcard{flex:1 1 0}
 .dcard{flex:0 0 auto;border:1px solid var(--hair);border-top:4px solid var(--pri);background:#fff;padding:8px}
@@ -327,7 +327,7 @@ html,body{background:#fff}
 .split.dev .viz{flex-basis:640px}
 .devrow{flex:1;display:flex;gap:10px;min-height:0}
 .devrow>.mcard{flex:1 1 0;min-width:0}
-.gwrap{flex:0 0 250px;height:100%;display:flex;flex-direction:column;min-height:0}
+.gwrap{flex:0 0 215px;height:100%;display:flex;flex-direction:column;min-height:0}
 .gcard{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
 .gsvg{width:100%;height:auto;max-height:100%;flex:0 1 auto;min-height:0;display:block;user-select:none}
 .gread{font:700 13px 'Source Sans 3','Segoe UI',sans-serif;min-height:18px;margin-top:4px;color:var(--dim)}
@@ -387,6 +387,37 @@ html,body{background:#fff}
 .gimg .gsvg .gi-sb{cursor:pointer}.gimg .gsvg .gi-sb:hover rect{fill:#4d5761}
 
 .pth .pzoom{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#757575}
+
+/* ---- two-lead strip tools, device-slide toolbar, guided task rows, challenge cases ---- */
+.mtools{flex:1;display:flex;justify-content:center}
+.mkbtn{font:700 11px 'Source Sans 3','Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:#fff;color:var(--dim);padding:2px 8px;cursor:pointer;min-height:24px}
+.mkbtn.on{border-color:var(--pri);color:var(--pri)}
+.dtools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:700 12px 'Source Sans 3','Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:6px;min-height:30px}
+.dtg button{font:700 13px 'Source Sans 3','Segoe UI',sans-serif;padding:4px 12px;border:1px solid var(--rule);background:#fff;color:var(--ink);margin-left:4px;cursor:pointer;min-height:32px;text-transform:none;letter-spacing:0}
+.dtg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.dsim{margin-left:auto;color:var(--pri);text-decoration:none;text-transform:none;letter-spacing:0;font-size:14px}
+.dsim:hover{text-decoration:underline}
+.tkrow:before{background:var(--hair)}
+.tkrow.now:before{background:var(--pri)}
+.tkrow.now>span:first-child{color:var(--ink);font-weight:700}
+.tkrow.done{color:var(--dim)}
+.tkrow.done:before{content:'\2713';background:none;color:var(--good);font-weight:900;width:auto;height:auto;top:7px;left:0;font-size:16px}
+.tres{font-size:19px;margin:8px 0 0;min-height:26px;color:var(--body)}
+.tres .warn{color:var(--dang);font-weight:700}
+.tnote{font-size:15px;color:var(--dim);margin-top:6px}
+.gimg .gsvg .gi-blink{animation:giblink 1s steps(2,start) infinite}
+@keyframes giblink{to{visibility:hidden}}
+.cchal{display:flex;flex-direction:column;gap:6px}
+.cscn{font:800 20px Montserrat,'Segoe UI',sans-serif;color:#000}
+.cq{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.cq .hl{font:700 13px 'Source Sans 3','Segoe UI',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+.copt{text-align:left;font:600 17px 'Source Sans 3','Segoe UI',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--hair);border-left:5px solid var(--pri);padding:9px 12px;cursor:pointer;min-height:44px}
+.copt:hover{background:#faf6f6}
+.copt.picked.right{border-color:var(--good);border-left-color:var(--good);background:#eef8f0}
+.copt.picked.wrong{border-color:var(--dang);border-left-color:var(--dang);background:#fbeeee}
+.cfb{font-size:15px;padding:6px 12px 8px 17px;margin-top:-6px;border-left:5px solid var(--hair)}
+.cfb.ok{border-left-color:var(--good);color:#1d5a2a}.cfb.no{border-left-color:var(--dang);color:#7a1a1a}
+.cdone{font-weight:700;color:var(--good);margin-top:4px}
 </style></head><body>
 <div class="stage"><div class="glow"></div>
 <div class="top"><div class="kick">Temporary pacing primer · ICU</div><div class="pills"><span class="pill sec"></span><span class="pill tpill">CORE</span><span class="pill votes" style="display:none"></span><span class="pill livepill" style="display:none;cursor:pointer"></span><span class="pill count"></span></div></div>
@@ -427,6 +458,16 @@ var PACER=(function(){
     case 'Tw':return t<0||t>185?0:-.27*Math.sin(Math.PI*t/185);
     case 'Z':return t<0||t>160?0:-.9*Math.exp(-t/30);
     case 'X':return t<0||t>420?0:.16*Math.sin(t*.19)*Math.sin(t*.037)+.09*Math.sin(t*.41);}return 0}
+  /* V1 morphology: sinus P biphasic, conducted QRS rS, wide (RV apical paced / ventricular escape) QS with
+     discordant upright T. Same timing as lead II; only the shape differs. */
+  function shape1(k,t){switch(k){
+    case 'P':case 'Pp':if(t<0||t>100)return 0;return t<50?.09*Math.sin(Math.PI*t/50):-.07*Math.sin(Math.PI*(t-50)/50);
+    case 'Qn':if(t<0||t>74)return 0;if(t<14)return .28*Math.sin(Math.PI*t/14);if(t<44)return -1.05*Math.sin(Math.PI*(t-14)/30);return 0;
+    case 'Qw':if(t<0||t>140)return 0;var v=-1.0*Math.sin(Math.PI*t/136);if(t>18&&t<40)v+=.12*Math.sin(Math.PI*(t-18)/22);return v;
+    case 'Tn':return t<0||t>170?0:.07*Math.sin(Math.PI*t/170);
+    case 'Tw':return t<0||t>185?0:.3*Math.sin(Math.PI*t/185);
+    case 'Z':return t<0||t>160?0:-.7*Math.exp(-t/30);
+    case 'X':return t<0||t>420?0:.13*Math.sin(t*.23)*Math.sin(t*.031)+.08*Math.sin(t*.37);}return 0}
   var DUR={P:102,Pp:102,Qn:76,Qw:142,Tn:172,Tw:187,Z:162,X:422};
 
   /* cfg keys (all optional): mode rate ma(V mA) ama thr(V thr) athr sens(V mV) asens sig(V mV) asig
@@ -437,7 +478,7 @@ var PACER=(function(){
       esc:0,narrow:false,over:false,overA:false,avi:170,upper:110,pvarp:300,src:'gen',batt:'ok',paused:false},cfg||{});
     d.c.conn=Object.assign({aGen:true,aLead:true,vGen:true,vLead:true},cfg&&cfg.conn);d.c.rev=Object.assign({a:false,v:false},cfg&&cfg.rev);
     d.T=0;d.lastA=-9e9;d.lastV=-9e9;d.tA=-9e9;d.tV=-9e9;d.av=false;d.avT=0;d.pend=[];d.waves=[];d.lastOv=0;d.lastOa=0;d.dep=[];
-    d.ys=new Float32Array(NS);d.sp=new Int8Array(NS);d.k=0;d.beats=[];d.subs={ap:[],as:[],vp:[],vs:[],af:[],vf:[],tick:[]};d.raf=0;d.last=0;d.alive=true;
+    d.ys=new Float32Array(NS);d.y1=new Float32Array(NS);d.mk=new Int8Array(NS);d.mkc=0;d.sp=new Int8Array(NS);d.k=0;d.beats=[];d.subs={ap:[],as:[],vp:[],vs:[],af:[],vf:[],tick:[]};d.raf=0;d.last=0;d.alive=true;
     d.resetTimers();
     for(var i=0;i<NS;i++)d.step();          /* pre-fill one window so a fresh screen is never blank */
     var loop=function(ts){if(!d.alive)return;if(!d.last)d.last=ts;var n=Math.min(40,Math.floor((ts-d.last)/DT));d.last+=n*DT;
@@ -476,17 +517,17 @@ var PACER=(function(){
     if(c.off||c.paused||!c.rate)return;
     var LRI=60000/c.rate,VA=Math.max(120,LRI-c.avi),URI=60000/c.upper;
     for(var i=0;i<this.dep.length;i++){var ch=this.dep[i];
-      if(ch==='A'&&f.sA&&this.aOk()&&this.senseA()){this.emit('as');this.tA=this.T;if(f.track&&this.T-this.tV>c.pvarp){this.av=true;this.avT=this.T}}
-      if(ch==='V'&&f.sV&&this.vOk()&&this.senseV()){this.emit('vs');this.tV=this.T;this.av=false}}
-    if(f.sV&&c.over&&this.vOk()&&this.T-this.lastOv>=340){this.lastOv=this.T;this.emit('vs');this.tV=this.T;this.av=false}
-    if(f.sA&&c.overA&&this.aOk()&&this.T-this.lastOa>=300){this.lastOa=this.T;this.emit('as');this.tA=this.T;if(f.track){this.av=true;this.avT=this.T}}
+      if(ch==='A'&&f.sA&&this.aOk()&&this.senseA()){this.emit('as');this.mkc=this.mkc||2;this.tA=this.T;if(f.track&&this.T-this.tV>c.pvarp){this.av=true;this.avT=this.T}}
+      if(ch==='V'&&f.sV&&this.vOk()&&this.senseV()){this.emit('vs');this.mkc=1;this.tV=this.T;this.av=false}}
+    if(f.sV&&c.over&&this.vOk()&&this.T-this.lastOv>=340){this.lastOv=this.T;this.emit('vs');this.mkc=1;this.tV=this.T;this.av=false}
+    if(f.sA&&c.overA&&this.aOk()&&this.T-this.lastOa>=300){this.lastOa=this.T;this.emit('as');this.mkc=this.mkc||2;this.tA=this.T;if(f.track){this.av=true;this.avT=this.T}}
     if(f.pA&&c.ama>0){var due=f.pV?(!this.av&&this.T>=this.tV+VA&&this.T>=this.tA+VA):(this.T>=this.tA+LRI);if(due)this.pace('A')}
     if(f.pV&&c.ma>0){var dv=f.pA?((this.av&&this.T>=this.avT+c.avi&&this.T>=this.tV+URI)||this.T>=this.tV+LRI):(this.T>=this.tV+LRI);if(dv)this.pace('V')}};
-  D.step=function(){var c=this.c;this.T+=DT;this.spk=0;this.dep.length=0;this.intrinsic();this.device();
+  D.step=function(){var c=this.c;this.T+=DT;this.spk=0;this.mkc=0;this.dep.length=0;this.intrinsic();this.device();
     if(c.over&&this.T-this.lastOv<4)this.wave('X',this.T);
-    var v=.012*Math.sin(this.T*.0013);
-    for(var i=this.waves.length-1;i>=0;i--){var w=this.waves[i],t=this.T-w.t;v+=shape(w.k,t);if(t>DUR[w.k])this.waves.splice(i,1)}
-    this.ys[this.k%NS]=v;this.sp[this.k%NS]=this.spk;this.k++;
+    var v=.012*Math.sin(this.T*.0013),v1=.01*Math.sin(this.T*.0011+1);
+    for(var i=this.waves.length-1;i>=0;i--){var w=this.waves[i],t=this.T-w.t;v+=shape(w.k,t);v1+=shape1(w.k,t);if(t>DUR[w.k])this.waves.splice(i,1)}
+    this.ys[this.k%NS]=v;this.y1[this.k%NS]=v1;this.mk[this.k%NS]=this.mkc;this.sp[this.k%NS]=this.spk;this.k++;
     while(this.beats.length&&this.beats[0]<this.T-6000)this.beats.shift()};
   D.hr=function(){var b=this.beats;if(b.length<2)return b.length?Math.round(60000/Math.max(1,this.T-b[0])):0;
     var n=b.length-1;return Math.round(60000/((b[n]-b[0])/n))};
@@ -494,35 +535,50 @@ var PACER=(function(){
   D.pause=function(ms){var d=this;d.c.paused=true;clearTimeout(d.pt);d.pt=setTimeout(function(){d.c.paused=false;d.resetTimers();d.emit('tick')},ms||4000)};
   D.emergency=function(){var c=this.c;c.mode='DOO';c.rate=Math.max(c.rate,80);c.ama=20;c.ma=25;this.resetTimers()};
 
-  /* ---- strip monitor (Pattern G card, black screen), sweep-drawn from the driver's sample ring ---- */
-  function strip(host,drv,opt){opt=opt||{};
+  /* ---- strip monitor (black screen), two leads (II over V1), sweep-drawn from the driver's sample rings.
+     Optional marker channel between the leads: VP / AP yellow at delivered spikes, VS / AS blue at sensed
+     events (including oversensed noise). opt.markers sets the start state; .markers(bool) toggles it. ---- */
+  function strip(host,drv,opt){opt=opt||{};var mk=opt.markers!==false;
     var el=document.createElement('div');el.className='mcard';
-    el.innerHTML='<div class="meyb"><span class="mlab">'+(opt.title||'Lead II')+'</span><span class="mstate">'+(opt.state||'')+'</span></div>'+
+    el.innerHTML='<div class="meyb"><span class="mlab">'+(opt.title||'II · V1')+'</span><span class="mtools"></span><span class="mstate">'+(opt.state||'')+'</span></div>'+
       '<div class="scr"><div class="cw"><canvas></canvas></div><div class="mnum">'+
       '<div class="nhr"><small>HR</small><b>--</b></div><div class="nsrc"><small></small><b></b></div>'+
-      '<div class="nnote">Simulated rhythm · teaching only</div></div></div>';
+      '<div class="nnote">Simulated · teaching only</div></div></div>';
     host.appendChild(el);
     var cw=el.querySelector('.cw'),cv=el.querySelector('canvas'),cx=cv.getContext('2d'),W=1,H=1,fr=0;
     function size(){var r=cw.getBoundingClientRect(),dpr=window.devicePixelRatio||1;W=Math.max(10,r.width);H=Math.max(10,r.height);
       cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);draw()}
+    /* Fixed sweep speed (~PXS px per second, monitor-style): a narrow strip shows fewer seconds instead of squeezing beats. */
+    var PXS=opt.pxs||115;function nw(){return Math.max(250,Math.min(NS,Math.round(W/PXS*1000/DT)))}
+    function trace(arr,mid,px,top,bot){var i,k,x0,pen=false,head=drv.k,N=nw(),gap=Math.round(N/150);cx.beginPath();
+      for(i=gap;i<N;i++){k=head-N+i;if(k<0)continue;var s=k%N,q=k%NS;x0=s/N*W;var y=clamp(mid-arr[q]*px,top,bot);
+        if(s===0||!pen){cx.moveTo(x0,y);pen=true}else cx.lineTo(x0,y)}cx.stroke()}
     function draw(){
       cx.fillStyle='#000';cx.fillRect(0,0,W,H);
-      var g=W/30;cx.strokeStyle='#0c2412';cx.lineWidth=1;cx.beginPath();
+      var g=PXS/5;cx.strokeStyle='#0c2412';cx.lineWidth=1;cx.beginPath();
       for(var x=0;x<W;x+=g){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(var y=H%g;y<H;y+=g){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke();
-      var mid=H*.58,px=H*.24,head=drv.k,gap=40,i,k,x0;
-      cx.strokeStyle='#3BE03B';cx.lineWidth=2;cx.lineJoin='round';cx.beginPath();var pen=false;
-      for(i=gap;i<NS;i++){k=head-NS+i;if(k<0)continue;var s=k%NS;x0=s/NS*W;
-        if(s===0||!pen){cx.moveTo(x0,clamp(mid-drv.ys[s]*px,4,H-4));pen=true}else cx.lineTo(x0,clamp(mid-drv.ys[s]*px,4,H-4))}
-      cx.stroke();
-      for(i=gap;i<NS;i++){k=head-NS+i;if(k<0)continue;var q=k%NS,sp=drv.sp[q];if(!sp)continue;x0=q/NS*W;
-        cx.strokeStyle=sp===1?'#5db4ff':'#F2D600';cx.lineWidth=sp===3?3:1.8;cx.beginPath();
-        cx.moveTo(x0,mid-px*(sp===3?2:1.55));cx.lineTo(x0,mid+px*(sp===3?1.1:.25));cx.stroke()}
+      var h2=H/2,m1=h2*.6,m2=h2+h2*.52,px=Math.min(h2*.42,PXS*.75),head=drv.k,N=nw(),gap=Math.round(N/150),i,k,x0;
+      cx.strokeStyle='#3BE03B';cx.lineWidth=2;cx.lineJoin='round';
+      trace(drv.ys,m1,px,3,h2-3);trace(drv.y1,m2,px*.85,h2+3,H-3);
+      cx.fillStyle='#8fd18f';cx.font='700 12px "Source Sans 3",sans-serif';cx.fillText('II',6,14);cx.fillText('V1',6,h2+14);
+      cx.strokeStyle='#1d3a22';cx.beginPath();cx.moveTo(0,h2+.5);cx.lineTo(W,h2+.5);cx.stroke();
+      for(i=gap;i<N;i++){k=head-N+i;if(k<0)continue;var q=k%NS,sp=drv.sp[q],m=drv.mk[q];if(!sp&&!(mk&&m))continue;x0=(k%N)/N*W;
+        if(sp){cx.strokeStyle=sp===1?'#5db4ff':'#F2D600';cx.lineWidth=sp===3?3:1.8;cx.beginPath();
+          cx.moveTo(x0,m1-px*(sp===3?1.6:1.3));cx.lineTo(x0,m1+px*(sp===3?.9:.2));
+          cx.moveTo(x0,m2-px*(sp===3?1:.75));cx.lineTo(x0,m2+px*.2);cx.stroke();
+          if(mk){cx.fillStyle='#F2D600';cx.font='700 11px "Source Sans 3",sans-serif';cx.fillText(sp===1?'AP':'VP',x0-7,h2-4)}}
+        if(mk&&m){cx.fillStyle='#5db4ff';cx.font='700 11px "Source Sans 3",sans-serif';cx.fillText(m===1?'VS':'AS',x0-7,h2+12)}}
       if(++fr%6===0)label()}
     function label(){var c=drv.c,hr=drv.hr();el.querySelector('.nhr b').textContent=hr?hr:'--';
       el.querySelector('.nsrc small').textContent=c.off?'GENERATOR OFF':c.src==='zoll'?'TCP':(c.paused?'PAUSED':(c.rate&&c.mode!=='OOO'?c.mode:'NOT PACED'));
-      el.querySelector('.nsrc b').innerHTML=c.rate&&c.mode!=='OOO'?c.rate+'<span class="nm"> ppm</span><br>'+(+c.ma).toFixed(c.ma<10?1:0)+'<span class="nm"> mA</span>':'—'}
-    drv.on('tick',draw);var ro=new ResizeObserver(size);ro.observe(cw);size();
-    return {el:el,state:function(s){el.querySelector('.mstate').textContent=s},destroy:function(){ro.disconnect();el.remove()}};
+      var f=MODES[c.mode]||MODES.OOO,o=f.pA&&!f.pV?c.ama:c.ma;el.querySelector('.nsrc b').innerHTML=c.rate&&c.mode!=='OOO'?c.rate+'<span class="nm"> ppm</span><br>'+(+o).toFixed(o<10?1:0)+'<span class="nm"> mA</span>':'—'}
+    var api={el:el,state:function(s){el.querySelector('.mstate').textContent=s},
+      markers:function(b){mk=!!b;var t=el.querySelector('.mkbtn');if(t){t.classList.toggle('on',mk);t.textContent='Markers '+(mk?'on':'off')}draw()},
+      destroy:function(){ro.disconnect();el.remove()}};
+    if(opt.mkToggle){var b=document.createElement('button');b.type='button';b.className='mkbtn';el.querySelector('.mtools').appendChild(b);
+      b.addEventListener('click',function(e){e.stopPropagation();api.markers(!mk);b.blur()})}
+    drv.on('tick',draw);var ro=new ResizeObserver(size);ro.observe(cw);size();api.markers(mk);
+    return api;
   }
   return {Driver:Driver,strip:strip,MODES:MODES,MODE_LIST:MODE_LIST,A_SENS:A_SENS,V_SENS:V_SENS,clamp:clamp};
 })();
@@ -674,7 +730,7 @@ var PACER=(function(){
     function paint(){var c=drv.c,off=!!c.off;
       q('[data-t=rate]').textContent=off?'':c.rate;q('[data-t=ama]').textContent=off?'':fmt(c.ama);q('[data-t=ma]').textContent=off?'':fmt(c.ma);
       q('[data-t=mode]').textContent=off?'':c.mode;q('.gi-lockcover').style.display=locked&&!off?'none':'';
-      q('.gi-pz').textContent=c.paused?'PAUSED':'';q('.gi-off').setAttribute('opacity',off?.85:0);
+      q('.gi-pz').textContent=c.paused?'PAUSED':(c.batt==='low'?'\u26a0 LOW BATTERY':(c.batt==='depleted'?'BATTERY DEPLETED':''));q('.gi-pz').classList.toggle('gi-blink',c.batt==='low');q('.gi-off').setAttribute('opacity',off?.85:0);
       q('.gi-lo').style.display=off?'none':'';
       sv.querySelectorAll('.gi-row').forEach(function(g){var i=+g.getAttribute('data-i');g.classList.toggle('sel',i===sel);g.querySelector('.gi-rv').textContent=rowVal(rows[i][0])});
       if(step)q('.gi-sv').textContent=step==='menu'?(rows[sel]?rowVal(rows[sel][0]):''):(step==='rate'?c.rate:fmt(c[step])+' mA');
@@ -706,7 +762,9 @@ var PACER=(function(){
       paint();drv.emit('tick')})});
     el.addEventListener('click',function(){closeStep()});
     function blink(k){var l=q('.gi-led[data-l='+k+']');l.setAttribute('opacity',.95);clearTimeout(l._t);l._t=setTimeout(function(){l.setAttribute('opacity',0)},130)}
-    ['ap','as','vp','vs'].forEach(function(k){drv.on(k,function(){if(!drv.c.off)blink(k)})});
+    /* PACE lights follow the generator firing (af/vf), so a loose connection still flashes PACE with no spike on the monitor */
+    drv.on('af',function(){if(!drv.c.off&&drv.c.batt!=='depleted')blink('ap')});drv.on('vf',function(){if(!drv.c.off&&drv.c.batt!=='depleted')blink('vp')});
+    ['as','vs'].forEach(function(k){drv.on(k,function(){if(!drv.c.off)blink(k)})});
     var fr=0;drv.on('tick',function(){if(++fr%10===0){paint();if(step&&Date.now()-stepT>6000)closeStep()}});paint();
     return {el:el,paint:paint,destroy:function(){el.remove()}};
   };
@@ -919,7 +977,119 @@ var PACER=(function(){
     return {el:el,destroy:function(){G=null;el.remove()},set:function(w){wire=w;preset();draw()}};
   };
 })(PACER);
-</script><script>window.DECK={"id": "pacer", "kick": "Temporary pacing primer · ICU", "acc": "#FFCC00", "teams": false, "room": "pacer", "who": "68M · direct admit", "whoSub": "CHB · mock patient", "pts": {"a1": {"t": "D0 14:00", "rh": "CHB · wide escape 34", "map": 58, "pace": "None · pads on", "st": "Dizzy, diaphoretic"}, "a2": {"t": "D0 14:06", "rh": "CHB 32", "map": 52, "pace": "ZOLL · demand · 70 · 80 mA*", "st": "Atropine: no response"}, "w1": {"t": "D0 15:10", "rh": "V-paced 70", "map": 74, "pace": "5392 · VVI · 70 · 5 mA*", "st": "TVP R IJ · pads on"}, "t1": {"t": "D1 08:00", "rh": "V-paced 70 · escape ~50", "map": 72, "pace": "5392 · VVI · 70 · 5 mA", "st": "Thresholds"}, "x1": {"t": "D1 11:20", "rh": "Spikes, no capture · 30s", "map": 55, "pace": "5392 · VVI · 70 · 5 mA", "st": "After a boost in bed"}, "x2": {"t": "D1 14:00", "rh": "Paced / intrinsic", "map": 70, "pace": "5392 · VVI · 70 · 6 mA", "st": "Sensing problem"}, "c1": {"t": "D2 09:00", "rh": "Escape 45–55, intermittent", "map": 68, "pace": "5392 · VVI · 60 · 6 mA", "st": "Still need it?"}, "c2": {"t": "D2 09:40", "rh": "Spikes, no capture", "map": 50, "pace": "5392 · VVI · 70 · 20 mA", "st": "At the limit"}}, "slides": [{"k": "t0", "t": "title", "sec": "Open", "l": "Keck Critical Care · new-hire primer", "h": "Temporary pacing: keep the heart beating while everyone figures out why.", "s": "45 minutes · one patient · transcutaneous → transvenous<br>Keck NA10-155 · NA10-154A · NASP03 · <b>This is a primer, not a skill validation.</b>"}, {"k": "pre", "hold": true, "l": "📱 Pretest · no answer yet", "r": "", "fn": "We’ll come back to this one at the end.", "t": "trivia", "sec": "Open", "conf": true, "q": "Your patient has a transvenous pacer and may not need it anymore. What’s the safe way to find out?", "o": [["A", "Unplug the bridging cable and watch the monitor"], ["B", "Turn the generator off for a minute"], ["C", "Slowly lower the rate (or press Pause briefly), pads on, provider aware"], ["D", "Turn the mA to zero"]], "a": 2}, {"k": "story", "t": "prompt", "sec": "Arrival", "pt": "a1", "pace": {"rate": 0, "esc": 34, "atr": 80, "label": "CHB · no pacing"}, "l": "Your patient · D0 14:00", "q": "68-year-old, direct admit from cardiology clinic. Two days of dizziness, nearly passed out in the waiting room. HR 34, MAP 58, sweaty, a little confused.", "z": "P waves marching at 80, wide escape beats at 34, no relationship between them. Pads go on <i>now</i>, before anyone decides anything."}, {"k": "atro", "t": "trivia", "sec": "Arrival", "pt": "a1", "pace": {"rate": 0, "esc": 34, "atr": 80, "label": "CHB · no pacing"}, "conf": true, "case": true, "q": "Pads are on. What now?", "o": [["A", "Atropine 1 mg IV, with pacing ready to go"], ["B", "Atropine 0.5 mg IV"], ["C", "Wait for the provider before treating"], ["D", "Repeat atropine every 3 min to 3 mg before pacing"]], "a": 0, "r": "Atropine 1 mg, with your finger on the pacer. A wide escape usually lives below the AV node, where atropine has little to work on. Give it, but don’t run the clock out on it.", "fn": "<b>Policy:</b> NASP03 §8a · atropine 1 mg q3–5 min, max 3 mg; if ineffective, pace ASAP · <b>Best practice:</b> AHA 2025 bradycardia algorithm; consider pacing right away in 3rd-degree block"}, {"k": "tcp", "t": "trivia", "sec": "Arrival", "pt": "a2", "pace": {"src": "zoll", "rate": 70, "ma": 80, "thr": 60, "esc": 32, "atr": 80, "label": "ZOLL demand pacing"}, "conf": true, "case": true, "q": "ZOLL pacing at 70. Every spike has a wide complex after it. Captured?", "o": [["A", "Yes, electrical capture is enough"], ["B", "Confirm mechanical capture: femoral pulse, art line or pleth at the paced rate"], ["C", "Check the carotid pulse"], ["D", "Turn the output to max to be sure"]], "a": 1, "r": "Electrical capture is a picture. Mechanical capture is a pulse. Muscle twitch from the pads makes a carotid check unreliable, so feel the femoral or watch the art line and pleth. And this hurts: analgesia and sedation per order.", "fn": "<b>Best practice</b> · <b>Policy:</b> Pacing Noninvasive External NA10-104A.1 ⚑ not yet reviewed"}, {"k": "call", "t": "list", "sec": "Arrival", "pt": "a2", "h": "TCP is a bridge, not a plan", "rows": [["Provider floats a transvenous wire, in the patient’s room", "NA10-155 Policy #7"], ["…or in the cath lab", "Keck practice ⚑"], ["Consent · CLIP + time-out · full barrier precautions", "Insertion 1d–1j"], ["Sedation per order · defibrillator at the bedside", "1a · 1h"], ["New 9-V battery in the generator, dated and timed", "1k"]], "z": "Your job during insertion: the patient, the monitor and the pads. The provider has the wire."}, {"k": "circ", "t": "circuit", "sec": "Wire in", "pt": "w1", "circ": {"wire": "tv", "empty": true, "ctl": true, "title": "Build the circuit", "cfg": {"mode": "VVI", "rate": 70, "ma": 5, "thr": 1.5, "esc": 30, "atr": 80}}, "h": "The transvenous circuit", "rows": [["Click a wire pin, then its terminal: <b>distal → (−) · proximal → (+)</b>", "NA10-155 1m"], ["Seat the V cable in the generator’s V socket", ""], ["Watch the pulse: it stops at any break", "Teaching view"], ["Every connection secured, always · gloves on to touch it", "Care #3 · #7"]], "z": "A loose joint looks like a sick heart. Check the circuit before you crank anything."}, {"k": "vvi", "t": "trivia", "sec": "Wire in", "pt": "w1", "pace": {"rate": 70, "ma": 5, "thr": 1.2, "esc": 34, "atr": 80, "label": "VVI 70"}, "case": true, "q": "The wire is in, VVI at 70. VVI means the pacer…", "o": [["A", "Paces and senses the ventricle, and holds off when it senses a beat"], ["B", "Paces the atrium and the ventricle"], ["C", "Fires at the set rate no matter what"], ["D", "Tracks P waves"]], "a": 0, "r": "Ventricle paced, ventricle sensed, inhibited by a sensed beat. Firing no matter what is VOO, the asynchronous mode. Tracking P waves takes an atrial lead, which this wire doesn’t have.", "fn": "<b>Policy:</b> NA10-154A definitions (demand vs asynchronous) · <b>Device:</b> 5392 reference guide"}, {"k": "pads", "t": "trivia", "sec": "Wire in", "pt": "w1", "pace": {"rate": 70, "ma": 5, "thr": 1.2, "esc": 34, "atr": 80, "label": "VVI 70"}, "conf": true, "case": true, "q": "The transvenous wire is capturing. What happens to the TCP pads?", "o": [["A", "Take them off, the wire is in"], ["B", "Leave them on as backup, changed every 24 h while indicated"], ["C", "Keep TCP pacing running too"], ["D", "Store them at the bedside"]], "a": 1, "r": "They stay on. Wires dislodge, usually at the worst moment. Pads already on means you’re pacing in seconds, not minutes.", "fn": "<b>Keck practice ⚑</b> · expected in NA10-104A.1"}, {"k": "care", "t": "list", "sec": "Wire in", "pt": "w1", "h": "Living with a transvenous wire", "rows": [["Bedrest, or bedside chair with an order · no walking · transport by bed or gurney", "Care #5"], ["Gloves to touch it · terminals insulated · never touch terminals and equipment at once", "#2 · #7–9"], ["Vitals ≥ q1h in the ICU · check capture and sensing with every set", "#1 · #11–12"], ["Extra generator on the unit · dressing per central line policy", "Policy #9"], ["Introducer sideport kept running · meds may go through it", "Policy #6"]], "fn": "Policy: NA10-155"}, {"k": "who", "t": "trivia", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 5, "thr": 2.5, "esc": 50, "atr": 80, "label": "VVI 70"}, "conf": true, "case": true, "q": "Our patient is pacer-dependent. Who runs the stimulation (capture) threshold?", "o": [["A", "The RN, any time"], ["B", "The provider"], ["C", "The RN, with any order"], ["D", "Nobody; it’s never done"]], "a": 1, "r": "The provider, when the patient is dependent. Losing capture on purpose in someone with no rhythm underneath is a provider-level risk. The RN runs the sensing threshold once there’s an intrinsic rhythm to sense.", "fn": "<b>Policy:</b> NA10-155 Insertion 2b.i · NA10-154A B.9a · no sensing threshold without an intrinsic rhythm (2a.i)"}, {"k": "stim", "t": "device", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 20, "thr": 2.5, "esc": 30, "atr": 80, "label": "Provider runs it"}, "dev": {"live": ["ma"], "read": true}, "h": "Stimulation threshold (the provider runs it)", "rows": [["Rate 10 above the intrinsic rate", "2b.ii"], ["Bring mA down from 20 until capture is lost", "2b.iii"], ["Back up until 1:1 capture returns: that’s the threshold", "2b.iv"]], "z": "Watch the monitor, not the box. The strip tells you when capture goes.", "fn": "Policy: NA10-155 · example threshold 2.5 mA*"}, {"k": "out", "t": "trivia", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 5, "thr": 2.5, "esc": 30, "atr": 80, "label": "VVI 70"}, "case": true, "q": "Threshold is 2.5 mA. Set the output to…", "o": [["A", "2.5 mA"], ["B", "5 mA"], ["C", "7.5 mA"], ["D", "20 mA"]], "a": 1, "r": "5 mA: double the threshold. Policy says at least two times. We train to double, not triple: a rising threshold shows up sooner, and the battery lasts longer.", "fn": "<b>Policy:</b> NA10-155 2b.v · <b>Best practice:</b> unit training standard 2× (5392 tip card allows 2–3×)"}, {"k": "sens", "t": "device", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 40, "ma": 0.1, "thr": 2.5, "esc": 50, "atr": 80, "sig": 4, "sens": 2, "label": "D1 · escape back at 50"}, "dev": {"live": ["sens"], "read": true}, "h": "Sensing threshold (RN, with a rhythm to sense)", "rows": [["Rate 10 below intrinsic · output at its lowest", "2a.ii"], ["Raise the number until SENSE stops flashing", "2a.iii"], ["Come back down until SENSE flashes with every beat: that’s the threshold", "2a.iv"]], "z": "Higher number = <b>less</b> sensitive. That one sentence prevents most sensing errors.", "fn": "Policy: NA10-155"}, {"k": "half", "t": "trivia", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 5, "thr": 2.5, "esc": 50, "atr": 80, "label": "VVI 70"}, "conf": true, "case": true, "q": "Sensing threshold is 4 mV. Set the sensitivity to…", "o": [["A", "2 mV"], ["B", "4 mV"], ["C", "8 mV"], ["D", "The highest number"]], "a": 0, "r": "2 mV: half the threshold, so the pacer is twice as sensitive as it needs to be. 8 mV is the classic direction error. Bigger number, less sensitive, and the pacer stops seeing the patient’s beats.", "fn": "<b>Policy:</b> NA10-155 2a.v"}, {"k": "loc", "t": "trivia", "sec": "Trouble", "pt": "x1", "pace": {"rate": 70, "ma": 5, "thr": 9, "esc": 30, "atr": 80, "label": "Spikes · no capture"}, "conf": true, "case": true, "q": "Right after a boost up in bed. First move?", "o": [["A", "Assess the patient, check connections and ECG lead, raise mA toward capture, call the provider"], ["B", "Unplug and replug the bridging cable"], ["C", "Turn the sensitivity up"], ["D", "Switch to VOO"]], "a": 0, "r": "Patient first, then the circuit, then output. A transvenous wire that just moved is the usual suspect. That’s why there’s a bedrest rule, and why the pads are still on.", "fn": "<b>Policy:</b> NA10-155 App A §1 · lead dislodgement; change ECG lead; raise mA by 1 to capture; then change the generator"}, {"k": "under", "t": "trivia", "sec": "Trouble", "pt": "x2", "pace": {"rate": 70, "ma": 6, "thr": 2.5, "esc": 78, "narrow": true, "atr": 0, "sig": 4, "sens": 8, "label": "Name it"}, "case": true, "q": "Spikes landing on and right after the patient’s own beats. Name it.", "o": [["A", "Undersensing"], ["B", "Oversensing"], ["C", "Failure to capture"], ["D", "Normal pacing"]], "a": 0, "r": "Undersensing. The pacer can’t see the patient’s beats, so it fires anyway. A spike on a T wave can start a lethal rhythm. Fix: turn the sensitivity number <b>down</b> (more sensitive).", "fn": "<b>Policy:</b> NA10-155 App A · undersensing"}, {"k": "over", "t": "trivia", "sec": "Trouble", "pt": "x2", "pace": {"rate": 70, "ma": 6, "thr": 2.5, "esc": 30, "atr": 80, "over": true, "label": "Pauses with movement"}, "conf": true, "case": true, "q": "Pauses whenever he shivers. Changing the sensitivity fixes it. Which way?", "o": [["A", "Raise the number (less sensitive)"], ["B", "Lower the number"], ["C", "Raise the mA"], ["D", "Change the battery first"]], "a": 0, "r": "Raise the number. The pacer is counting muscle noise as heartbeats and holding back. Careful: all the way to the top is asynchronous pacing.", "fn": "<b>Policy:</b> NA10-155 App A · oversensing resembles failure to pace"}, {"k": "none", "t": "list", "sec": "Trouble", "pt": "x2", "h": "No spikes at all? Work the list", "rows": [["Connections: wire to cable, cable to generator", "App A §2"], ["Battery", "App A §2"], ["Generator: swap for the spare", "Policy #9"], ["Then think oversensing", "App A §3"]], "z": "NOT CONNECTED on the 5392 means a cable. A silent box means power."}, {"k": "epi", "t": "circuit", "sec": "Epicardial", "circ": {"wire": "epi", "ctl": false, "title": "Epicardial wires", "cfg": {"mode": "DDD", "rate": 80, "ama": 5, "athr": 2, "ma": 5, "thr": 3, "atr": 50, "conduct": "normal", "asig": 2, "asens": 0.5}}, "pill": "CT units", "h": "Epicardial wires: you’ll see these on CT units", "rows": [["A pair and V pair from surgery · often DDD", "NA10-154A"], ["Insulated in a glove · never disconnected without an order", "Policy #2–3"], ["RN emergency start: HR <50 and symptomatic · ACLS + Emergency Pacing Skill validation", "#6 · #8"], ["Thresholds often climb by post-op day 4", "Continuing Care A.3"], ["Provider/ACNP pulls them · bedrest 1 h · watch for tamponade", "Removal · SPNP2-102"]]}, {"k": "post", "cmp": "pre", "l": "📱 Revote", "pt": "c1", "pace": {"rate": 60, "ma": 6, "thr": 2.5, "esc": 50, "atr": 80, "label": "D2 · escape 45–55"}, "r": "Slowly lower the rate, or a brief Pause, with pads on, the provider aware and eyes on the monitor. Then restore pacing right away. Unplugging the cable strands a dependent patient with nothing to bring pacing back in a hurry.", "fn": "<b>Policy:</b> never disconnected without an order (NA10-154A #3; NA10-155 Care #3) · <b>Best practice:</b> unit pacing standard (step down or Pause, never unplug)", "t": "trivia", "sec": "Capstone", "conf": true, "q": "Your patient has a transvenous pacer and may not need it anymore. What’s the safe way to find out?", "o": [["A", "Unplug the bridging cable and watch the monitor"], ["B", "Turn the generator off for a minute"], ["C", "Slowly lower the rate (or press Pause briefly), pads on, provider aware"], ["D", "Turn the mA to zero"]], "a": 2, "case": false}, {"k": "limit", "t": "trivia", "sec": "Capstone", "pt": "c2", "pace": {"rate": 70, "ma": 20, "thr": 21, "esc": 30, "atr": 80, "label": "20 mA · no capture"}, "conf": true, "case": true, "q": "Output is up to 20 mA and capture is still gone. MAP 50. Next?", "o": [["A", "Go to 25 mA and keep adjusting"], ["B", "Notify the provider, start TCP now as a bridge, expect the wire to be repositioned"], ["C", "Change the battery and wait"], ["D", "Switch to VOO"]], "a": 1, "r": "Don’t keep cranking. At the device’s limit with the problem unresolved, the answer is a different way to pace: the pads that are already on, and a provider to fix the wire.", "fn": "<b>Best practice:</b> unit pacing standard (escalate at device limits) · <b>Policy:</b> App A ends at ‘change the generator’ (on the policy-owner list)"}, {"k": "sd", "t": "trivia", "sec": "Capstone", "case": true, "q": "D3. Stable escape at 55, right IJ wire, order to transfer. Stepdown?", "o": [["A", "Yes, to a unit trained in TVP care"], ["B", "No, every TVP stays in the ICU"], ["C", "Yes, and no order is needed"], ["D", "Only if the wire is femoral"]], "a": 0, "r": "Yes, with an order, to a floor trained in TVP care, because he has an intrinsic rhythm. A pacer-dependent patient, or a femoral wire, stays in critical care.", "fn": "<b>Policy:</b> NA10-155 Policy #5 ⚑ wording to reconcile with unit practice"}, {"k": "tally", "t": "tally", "sec": "Close", "h": "How did the room do?"}, {"k": "valid", "t": "list", "sec": "Close", "h": "Where validation actually happens", "rows": [["ACLS", "NASP03"], ["Transvenous Pacing Skill Validation", "NA10-155 ⚑ where/when"], ["Emergency Pacing Skill validation (epicardial)", "NA10-154A ⚑"], ["Practice on your own: 5392 simulator, practice mode", "Not tracked"]]}, {"k": "end", "t": "title", "sec": "Close", "l": "That’s the primer", "h": "Validation happens at the bedside.", "s": "Policies: NA10-155 · NA10-154A · NASP03 · SPNP2-102 · NA10-104A.1 pending"}], "sim": {"url": "https://scottbrickner.github.io/pacemaker-sim/5392-pacemaker-simulator.html", "role": "learner"}};</script><script>
+/* ===== Guided threshold tasks + troubleshooting challenges (PACER.TASKS, PACER.task, PACER.CASES, PACER.challenge) =====
+   Tasks watch the driver and tick steps as the learner (or facilitator) does them on the device face.
+   Steps marked lab:true show only in the standalone lab (the deck asks those as vote questions).
+   Values marked ⚑ need clinical sign-off. One chamber at a time: V by default, A behind a toggle. */
+(function(P){
+
+  /* ---- stimulation threshold ---- */
+  function stim(ch){var A=ch==='A',out=A?'ama':'ma',cap=A?'capA':'capV',intr=A?'atr':'esc';
+    return {ch:ch,
+      cfg:A?{mode:'AAI',rate:80,ama:10,athr:2,ma:0,thr:3,atr:60,conduct:'normal',asig:2,asens:.5,sig:6,sens:2}
+           :{mode:'VVI',rate:70,ma:20,thr:2.5,esc:30,atr:80,sig:6,sens:2},
+      live:A?['rate','ama']:['rate','ma'],
+      title:A?'Atrial stimulation threshold':'Ventricular stimulation threshold',
+      note:A?'AAI shown for clarity; your provider may run it in DDD ⚑. Watch for a P wave after every A spike.':'Watch the monitor, not the box: every spike should pull a wide QRS.',
+      steps:[
+        {t:'Rate at least 10 above the intrinsic '+(A?'atrial ':'')+'rate',r:'2b.ii',ok:function(d,s){return d.c.rate>=(d.c[intr]||0)+10}},
+        {t:'Bring '+(A?'A':'V')+' output down until capture is lost',r:'2b.iii',ok:function(d,s){if(s.done[0]&&!d[cap]())s.lost=true;return !!s.lost}},
+        {t:'Back up until 1:1 capture returns: that’s the threshold',r:'2b.iv',ok:function(d,s){if(s.lost&&d[cap]()&&s.thr==null)s.thr=d.c[out];return s.thr!=null}},
+        {t:'Set output at the ordered safety margin (often 2–3× ⚑)',r:'per order',lab:true,ok:function(d,s){return s.thr!=null&&d.c[out]>=2*s.thr-1e-9}}],
+      result:function(d,s){return s.thr!=null?'Threshold: <b>'+(+s.thr).toFixed(1)+' mA</b>':''}}}
+
+  /* ---- sensing threshold ---- */
+  function sens(ch,dep){var A=ch==='A',key=A?'asens':'sens',sig=A?'asig':'sig',arr=A?P.A_SENS:P.V_SENS,senses=A?'senseA':'senseV',intr=A?'atr':'esc';
+    var cfg=A?{mode:'AAI',rate:90,ama:5,athr:2,ma:0,thr:3,atr:80,conduct:'normal',asig:2,asens:.5,sig:6,sens:2}
+             :{mode:'VVI',rate:70,ma:5,thr:2.5,esc:dep?30:50,atr:80,sig:4,sens:2};
+    var t={ch:ch,dep:!!dep,cfg:cfg,live:A?['rate','ama','asens']:['rate','ma','sens'],
+      title:(A?'Atrial':'Ventricular')+' sensing threshold'+(dep?' · pacer-dependent':''),
+      note:'Higher mV number = less sensitive. Watch the SENSE light and the '+(A?'AS':'VS')+' markers.'};
+    if(dep){t.note='No escape rhythm above 30. This is what an attempt looks like when there’s nothing to sense.';
+      t.steps=[
+        {t:'Lower the rate slowly, watching the monitor',r:'2a',ok:function(d,s){if(d.c.rate<cfg.rate)s.tried=true;return !!s.tried}},
+        {t:'Nothing comes through: the heart rate just follows the pacer down. Stop.',r:'',ok:function(d,s){return s.tried&&d.c.rate<=cfg.rate-15}},
+        {t:'Return the rate to the order',r:'',ok:function(d,s){if(s.done[1]&&d.c.rate>=cfg.rate)s.back=true;return !!s.back}},
+        {t:'Document “unable: pacer-dependent” and tell the provider',r:'NA10-155',ok:function(d,s){return !!s.back}}];
+      t.result=function(d,s){return s.back?'Result: <b>not testable</b> — dependent':(s.tried?'<span class="warn">Patient is following the pacer down. Don’t keep going.</span>':'')};
+      return t}
+    var out=A?'ama':'ma';
+    t.steps=[
+      {t:'Rate 10 below intrinsic \u00b7 output at its lowest',r:'2a.ii',ok:function(d,s){return d.c.rate<=(d.c[intr]||0)-10&&d.c[out]<=1+1e-9}},
+      {t:'Raise the number until SENSE stops flashing',r:'2a.iii',ok:function(d,s){if(!d[senses]())s.lost=true;return !!s.lost}},
+      {t:'Come back down until SENSE flashes with every beat: that\u2019s the threshold',r:'2a.iv',ok:function(d,s){if(s.lost&&d[senses]()&&s.thr==null)s.thr=d.c[key];return s.thr!=null}},
+      {t:'Set sensitivity to about half that number (more sensitive) \u2691',r:'per order',lab:true,ok:function(d,s){return s.thr!=null&&d.c[key]<=s.thr/2+1e-9&&d[senses]()}},
+      {t:'Restore the ordered rate and output',r:'',ok:function(d,s){return s.thr!=null&&d.c.rate>=cfg.rate&&d.c[out]>=cfg[out]-1e-9}}];
+    t.result=function(d,s){return s.thr!=null?'Sensing threshold: <b>'+s.thr+' mV</b>':''};
+    return t}
+
+  P.TASKS={stim:{V:stim('V'),A:stim('A')},sens:{V:sens('V'),A:sens('A'),Vdep:sens('V',true)}};
+
+  /* Render + watch. host: element for rows (gets .trow children). deck:true hides lab-only steps. */
+  P.task=function(host,drv,spec,opt){opt=opt||{};
+    var steps=spec.steps.filter(function(x){return !(opt.deck&&x.lab)}),st={done:[]},tm;
+    host.innerHTML=steps.map(function(x,i){return '<div class="row tkrow" data-i="'+i+'"><span><i class="tk"></i>'+x.t+'</span><span class="r">'+(x.r||'')+'</span></div>'}).join('')+
+      '<div class="tres"></div>';
+    function check(){var first=true;steps.forEach(function(x,i){if(st.done[i])return;
+        if(first&&x.ok(drv,st)){st.done[i]=true}else if(first){first=false}});
+      host.querySelectorAll('.tkrow').forEach(function(r,i){r.classList.toggle('done',!!st.done[i]);r.classList.toggle('now',!!(!st.done[i]&&(i===0||st.done[i-1])))});
+      host.querySelector('.tres').innerHTML=spec.result(drv,st)||''}
+    drv.on('tick',function(){if(!tm)tm=setTimeout(function(){tm=0;check()},120)});check();
+    return {destroy:function(){clearTimeout(tm);host.innerHTML=''}};
+  };
+
+  /* ---- troubleshooting challenges: name the problem, pick the fix. Feedback sits under the pick. ---- */
+  P.CASES=[
+    {k:'c_loc',n:'Spikes, no capture',cfg:{mode:'VVI',rate:70,ma:5,thr:9,esc:30,atr:80},
+      dx:[['Failure to capture',1,'Yes. Every spike, no wide QRS behind it.'],['Undersensing',0,'Undersensing puts spikes on top of the patient’s own beats. Here there are no beats to land on.'],
+          ['Oversensing',0,'Oversensing means missing spikes. The spikes are all here; they just don’t capture.'],['Failure to pace',0,'The pacer is firing on time. It’s the heart that isn’t answering.']],
+      fx:[['Check every connection, raise V output until capture, tell the provider',1,'Right order: circuit first, then output. Threshold has risen; the provider needs to know.',function(d){d.c.ma=10}],
+          ['Unplug and replug the cable to see if it helps',0,'Never break the circuit on a dependent patient. Check and tighten, don’t disconnect.'],
+          ['Make it more sensitive',0,'Sensitivity doesn’t change capture. Output (mA) does.'],['Lower the rate',0,'Fewer spikes that don’t capture is still no capture.']]},
+    {k:'c_under',n:'Spikes on and right after the patient’s beats',cfg:{mode:'VVI',rate:70,ma:6,thr:2.5,esc:78,narrow:true,atr:0,sig:4,sens:8},
+      dx:[['Undersensing',1,'Yes. The pacer can’t see the patient’s beats, so it fires on schedule regardless.'],['Oversensing',0,'Oversensing pauses the pacer. This one is firing too much, not too little.'],
+          ['Failure to capture',0,'Some of these spikes do capture. The problem is when they fire, not whether they work.'],['Normal pacing',0,'Spikes landing on the patient’s own QRS and T waves are never normal: R-on-T risk.']],
+      fx:[['Make it more sensitive: lower the mV number',1,'Yes. Lower mV = more sensitive. Step it down until SENSE flashes with every beat.',function(d){d.c.sens=2}],
+          ['Raise the mV number',0,'That makes it less sensitive. It’s already missing beats.'],['Raise the output',0,'Output is fine. The pacer needs to see, not shout.'],['Switch to VOO',0,'Asynchronous pacing makes competition worse, not better.']]},
+    {k:'c_over',n:'Pauses when the patient moves',cfg:{mode:'VVI',rate:70,ma:6,thr:2.5,esc:30,atr:80,over:true},
+      dx:[['Oversensing',1,'Yes. Muscle noise is being counted as beats, so the pacer holds off.'],['Loose connection',0,'Close look-alike. With oversensing the SENSE light flashes during the pause; with a loose connection the PACE light keeps flashing but no spike reaches the monitor.'],
+          ['Failure to capture',0,'There’s no spike in the pauses at all, so this isn’t capture.'],['Undersensing',0,'Undersensing adds spikes. This is missing them.']],
+      fx:[['Make it less sensitive: raise the mV number, then reassess',1,'Yes. Higher mV = less sensitive. Tell the provider if pauses continue.',function(d){d.c.over=false;d.c.sens=Math.max(d.c.sens,5)}],
+          ['Lower the mV number',0,'That makes it more sensitive and the pauses worse.'],['Raise the output',0,'Output doesn’t affect what the pacer hears.'],['Turn it off and back on',0,'Never on a dependent patient. Fix the sensing.']]},
+    {k:'c_loose',n:'Intermittent missing spikes',cfg:{mode:'VVI',rate:70,ma:5,thr:1.5,esc:30,atr:80},flaky:true,
+      dx:[['Intermittent loss of output: a connection',1,'Yes. Watch the device: the PACE light flashes on time, but no spike reaches the monitor.'],['Oversensing',0,'Close look-alike. With oversensing, the SENSE light flashes and the PACE light doesn’t.'],
+          ['Failure to capture',0,'Failure to capture shows a spike with no QRS. Here the spike itself is missing.'],['Battery failure',0,'A dying battery shows a low-battery warning first and fails steadily, not on and off.']],
+      fx:[['Check and tighten every connection: pins, cable, generator',1,'Yes. Trace it end to end; secure the cable so it can’t tug.',function(d){d.flaky=false;d.c.conn.vGen=true}],
+          ['Raise the output',0,'More output can’t cross a break in the circuit.'],['Unplug and replug the cable at the generator',0,'Never break the circuit on a dependent patient. Tighten, don’t disconnect.'],['Make it less sensitive',0,'This isn’t a sensing problem.']]},
+    {k:'c_batt',n:'Low-battery warning on the device',cfg:{mode:'VVI',rate:70,ma:5,thr:1.5,esc:30,atr:80,batt:'low'},drain:25000,
+      dx:[['Battery about to fail',1,'Yes. Low-battery warning now; output stops when it’s depleted.'],['Failure to capture',0,'Capture is fine right now. Look at the device screen.'],
+          ['Oversensing',0,'No pauses yet. The warning is on the device, not the strip.'],['Nothing: it’s fine until it stops',0,'Waiting for it to stop on a dependent patient is the wrong lesson.']],
+      fx:[['Replace the 9-V battery now, per the device steps; date and time it',1,'Yes. Have the new battery in hand first. The device keeps pacing briefly during the swap ⚑ (check the IFU).',function(d){d.c.batt='ok'}],
+          ['Turn it off, then change the battery',0,'Never power down a dependent patient’s pacer to change the battery.'],['Wait for the next shift',0,'The warning means soon. Change it now.'],['Raise the output to compensate',0,'More output drains it faster.']]},
+    {k:'c_disl',n:'No capture at max output after a boost in bed',cfg:{mode:'VVI',rate:70,ma:20,thr:30,esc:30,atr:80},
+      dx:[['Failure to capture: wire may have moved',1,'Yes. Threshold jumped after the patient moved, which suggests the wire moved too. A changed V1 shape on the 12-lead can back that up.'],['Undersensing',0,'Undersensing is a timing problem. This is spikes with nothing behind them.'],
+          ['Low battery',0,'No warning on the device, and the spikes are full size.'],['Oversensing',0,'The spikes are all there. They don’t capture.']],
+      fx:[['Max output, check connections, start TCP through the pads, call the provider now',1,'Yes. The pads were on for exactly this. TCP is the bridge; the provider repositions or replaces the wire.',function(d){d.c.src='zoll';d.c.ma=80;d.c.thr=60;d.c.rate=70}],
+          ['Reposition the patient and wait',0,'Repositioning might help, but not with a dependent patient losing capture. Bridge first.'],['Make it more sensitive',0,'Sensitivity doesn’t change capture.'],['Unplug and replug to reset',0,'Never break the circuit on a dependent patient.']]}
+  ];
+
+  /* host gets the question panel; drv is a driver built from the case cfg. */
+  P.challenge=function(host,drv,cs){var tmr=[],stage=0;
+    if(cs.flaky){drv.flaky=true;tmr.push(setInterval(function(){if(!drv.flaky)return;drv.c.conn.vGen=false;setTimeout(function(){if(drv.flaky)drv.c.conn.vGen=true},1300+Math.random()*700)},4200))}
+    if(cs.drain)tmr.push(setTimeout(function(){if(drv.c.batt==='low')drv.c.batt='depleted'},cs.drain));
+    function q(lab,opts,cls){return '<div class="cq '+cls+'"><div class="hl">'+lab+'</div>'+opts.map(function(o,i){return '<button type="button" class="copt" data-i="'+i+'">'+o[0]+'</button><div class="cfb" hidden></div>'}).join('')+'</div>'}
+    host.innerHTML='<div class="cchal"><div class="cscn">'+cs.n+'</div>'+q('1 · What’s the problem?',cs.dx,'cdx')+'<div class="cfx-wrap" hidden>'+q('2 · Best next move?',cs.fx,'cfx')+'</div><div class="cdone" hidden>Fixed. Watch the strip settle, then try another case.</div></div>';
+    function wire(sel,opts,onRight){host.querySelectorAll(sel+' .copt').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+      var i=+b.getAttribute('data-i'),o=opts[i],fb=b.nextElementSibling;
+      host.querySelectorAll(sel+' .cfb').forEach(function(x){x.hidden=true});host.querySelectorAll(sel+' .copt').forEach(function(x){x.classList.remove('picked')});
+      b.classList.add('picked',o[1]?'right':'wrong');fb.hidden=false;fb.className='cfb '+(o[1]?'ok':'no');fb.textContent=o[2];
+      if(o[1])onRight(o);b.blur()})})}
+    wire('.cdx',cs.dx,function(){host.querySelector('.cfx-wrap').hidden=false});
+    wire('.cfx',cs.fx,function(o){if(o[3])o[3](drv);drv.resetTimers();host.querySelector('.cdone').hidden=false});
+    return {destroy:function(){tmr.forEach(function(t){clearInterval(t);clearTimeout(t)});drv.flaky=false;host.innerHTML=''}};
+  };
+})(PACER);
+</script><script>window.DECK={"id": "pacer", "kick": "Temporary pacing primer · ICU", "acc": "#FFCC00", "teams": false, "room": "pacer", "who": "68M · direct admit", "whoSub": "CHB · mock patient", "pts": {"a1": {"t": "D0 14:00", "rh": "CHB · wide escape 34", "map": 58, "pace": "None · pads on", "st": "Dizzy, diaphoretic"}, "a2": {"t": "D0 14:06", "rh": "CHB 32", "map": 52, "pace": "ZOLL · demand · 70 · 80 mA*", "st": "Atropine: no response"}, "w1": {"t": "D0 15:10", "rh": "V-paced 70", "map": 74, "pace": "5392 · VVI · 70 · 5 mA*", "st": "TVP R IJ · pads on"}, "t1": {"t": "D1 08:00", "rh": "V-paced 70 · escape ~50", "map": 72, "pace": "5392 · VVI · 70 · 5 mA", "st": "Thresholds"}, "x1": {"t": "D1 11:20", "rh": "Spikes, no capture · 30s", "map": 55, "pace": "5392 · VVI · 70 · 5 mA", "st": "After a boost in bed"}, "x2": {"t": "D1 14:00", "rh": "Paced / intrinsic", "map": 70, "pace": "5392 · VVI · 70 · 6 mA", "st": "Sensing problem"}, "c1": {"t": "D2 09:00", "rh": "Escape 45–55, intermittent", "map": 68, "pace": "5392 · VVI · 60 · 6 mA", "st": "Still need it?"}, "c2": {"t": "D2 09:40", "rh": "Spikes, no capture", "map": 50, "pace": "5392 · VVI · 70 · 20 mA", "st": "At the limit"}}, "slides": [{"k": "t0", "t": "title", "sec": "Open", "l": "Keck Critical Care · new-hire primer", "h": "Temporary pacing: keep the heart beating while everyone figures out why.", "s": "45 minutes · one patient · transcutaneous → transvenous<br>Keck NA10-155 · NA10-154A · NASP03 · <b>This is a primer, not a skill validation.</b>"}, {"k": "pre", "hold": true, "l": "📱 Pretest · no answer yet", "r": "", "fn": "We’ll come back to this one at the end.", "t": "trivia", "sec": "Open", "conf": true, "q": "Your patient has a transvenous pacer and may not need it anymore. What’s the safe way to find out?", "o": [["A", "Unplug the bridging cable and watch the monitor"], ["B", "Turn the generator off for a minute"], ["C", "Slowly lower the rate (or press Pause briefly), pads on, provider aware"], ["D", "Turn the mA to zero"]], "a": 2}, {"k": "story", "t": "prompt", "sec": "Arrival", "pt": "a1", "pace": {"rate": 0, "esc": 34, "atr": 80, "label": "CHB · no pacing"}, "l": "Your patient · D0 14:00", "q": "68-year-old, direct admit from cardiology clinic. Two days of dizziness, nearly passed out in the waiting room. HR 34, MAP 58, sweaty, a little confused.", "z": "P waves marching at 80, wide escape beats at 34, no relationship between them. Pads go on <i>now</i>, before anyone decides anything."}, {"k": "atro", "t": "trivia", "sec": "Arrival", "pt": "a1", "pace": {"rate": 0, "esc": 34, "atr": 80, "label": "CHB · no pacing"}, "conf": true, "case": true, "q": "Pads are on. What now?", "o": [["A", "Atropine 1 mg IV, with pacing ready to go"], ["B", "Atropine 0.5 mg IV"], ["C", "Wait for the provider before treating"], ["D", "Repeat atropine every 3 min to 3 mg before pacing"]], "a": 0, "r": "Atropine 1 mg, with your finger on the pacer. A wide escape usually lives below the AV node, where atropine has little to work on. Give it, but don’t run the clock out on it.", "fn": "<b>Policy:</b> NASP03 §8a · atropine 1 mg q3–5 min, max 3 mg; if ineffective, pace ASAP · <b>Best practice:</b> AHA 2025 bradycardia algorithm; consider pacing right away in 3rd-degree block"}, {"k": "tcp", "t": "trivia", "sec": "Arrival", "pt": "a2", "pace": {"src": "zoll", "rate": 70, "ma": 80, "thr": 60, "esc": 32, "atr": 80, "label": "ZOLL demand pacing"}, "conf": true, "case": true, "q": "ZOLL pacing at 70. Every spike has a wide complex after it. Captured?", "o": [["A", "Yes, electrical capture is enough"], ["B", "Confirm mechanical capture: femoral pulse, art line or pleth at the paced rate"], ["C", "Check the carotid pulse"], ["D", "Turn the output to max to be sure"]], "a": 1, "r": "Electrical capture is a picture. Mechanical capture is a pulse. Muscle twitch from the pads makes a carotid check unreliable, so feel the femoral or watch the art line and pleth. And this hurts: analgesia and sedation per order.", "fn": "<b>Best practice</b> · <b>Policy:</b> Pacing Noninvasive External NA10-104A.1 ⚑ not yet reviewed"}, {"k": "call", "t": "list", "sec": "Arrival", "pt": "a2", "h": "TCP is a bridge, not a plan", "rows": [["Provider floats a transvenous wire, in the patient’s room", "NA10-155 Policy #7"], ["…or in the cath lab", "Keck practice ⚑"], ["Consent · CLIP + time-out · full barrier precautions", "Insertion 1d–1j"], ["Sedation per order · defibrillator at the bedside", "1a · 1h"], ["New 9-V battery in the generator, dated and timed", "1k"]], "z": "Your job during insertion: the patient, the monitor and the pads. The provider has the wire."}, {"k": "circ", "t": "circuit", "sec": "Wire in", "pt": "w1", "circ": {"wire": "tv", "empty": true, "ctl": true, "title": "Build the circuit", "cfg": {"mode": "VVI", "rate": 70, "ma": 5, "thr": 1.5, "esc": 30, "atr": 80}}, "h": "The transvenous circuit", "rows": [["Click a wire pin, then its terminal: <b>distal → (−) · proximal → (+)</b>", "NA10-155 1m"], ["Seat the V cable in the generator’s V socket", ""], ["Watch the pulse: it stops at any break", "Teaching view"], ["Every connection secured, always · gloves on to touch it", "Care #3 · #7"]], "z": "A loose joint looks like a sick heart. Check the circuit before you crank anything."}, {"k": "vvi", "t": "trivia", "sec": "Wire in", "pt": "w1", "pace": {"rate": 70, "ma": 5, "thr": 1.2, "esc": 34, "atr": 80, "label": "VVI 70"}, "case": true, "q": "The wire is in, VVI at 70. VVI means the pacer…", "o": [["A", "Paces and senses the ventricle, and holds off when it senses a beat"], ["B", "Paces the atrium and the ventricle"], ["C", "Fires at the set rate no matter what"], ["D", "Tracks P waves"]], "a": 0, "r": "Ventricle paced, ventricle sensed, inhibited by a sensed beat. Firing no matter what is VOO, the asynchronous mode. Tracking P waves takes an atrial lead, which this wire doesn’t have.", "fn": "<b>Policy:</b> NA10-154A definitions (demand vs asynchronous) · <b>Device:</b> 5392 reference guide"}, {"k": "pads", "t": "trivia", "sec": "Wire in", "pt": "w1", "pace": {"rate": 70, "ma": 5, "thr": 1.2, "esc": 34, "atr": 80, "label": "VVI 70"}, "conf": true, "case": true, "q": "The transvenous wire is capturing. What happens to the TCP pads?", "o": [["A", "Take them off, the wire is in"], ["B", "Leave them on as backup, changed every 24 h while indicated"], ["C", "Keep TCP pacing running too"], ["D", "Store them at the bedside"]], "a": 1, "r": "They stay on. Wires dislodge, usually at the worst moment. Pads already on means you’re pacing in seconds, not minutes.", "fn": "<b>Keck practice ⚑</b> · expected in NA10-104A.1"}, {"k": "care", "t": "list", "sec": "Wire in", "pt": "w1", "h": "Living with a transvenous wire", "rows": [["Bedrest, or bedside chair with an order · no walking · transport by bed or gurney", "Care #5"], ["Gloves to touch it · terminals insulated · never touch terminals and equipment at once", "#2 · #7–9"], ["Vitals ≥ q1h in the ICU · check capture and sensing with every set", "#1 · #11–12"], ["Extra generator on the unit · dressing per central line policy", "Policy #9"], ["Introducer sideport kept running · meds may go through it", "Policy #6"]], "fn": "Policy: NA10-155"}, {"k": "who", "t": "trivia", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 5, "thr": 2.5, "esc": 50, "atr": 80, "label": "VVI 70"}, "conf": true, "case": true, "q": "Our patient is pacer-dependent. Who runs the stimulation (capture) threshold?", "o": [["A", "The RN, any time"], ["B", "The provider"], ["C", "The RN, with any order"], ["D", "Nobody; it’s never done"]], "a": 1, "r": "The provider, when the patient is dependent. Losing capture on purpose in someone with no rhythm underneath is a provider-level risk. The RN runs the sensing threshold once there’s an intrinsic rhythm to sense.", "fn": "<b>Policy:</b> NA10-155 Insertion 2b.i · NA10-154A B.9a · no sensing threshold without an intrinsic rhythm (2a.i)"}, {"k": "stim", "t": "device", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 20, "thr": 2.5, "esc": 30, "atr": 80, "label": "Provider runs it"}, "dev": {"live": ["ma"], "read": true}, "h": "Stimulation threshold (the provider runs it)", "rows": [["Rate 10 above the intrinsic rate", "2b.ii"], ["Bring mA down from 20 until capture is lost", "2b.iii"], ["Back up until 1:1 capture returns: that’s the threshold", "2b.iv"]], "z": "Watch the monitor, not the box. The strip tells you when capture goes.", "fn": "One chamber at a time: V first. A only on dual-chamber wires (epicardial). Policy: NA10-155 · example threshold 2.5 mA*", "task": "stim"}, {"k": "out", "t": "trivia", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 5, "thr": 2.5, "esc": 30, "atr": 80, "label": "VVI 70"}, "case": true, "q": "Threshold is 2.5 mA. Set the output to…", "o": [["A", "2.5 mA"], ["B", "5 mA"], ["C", "7.5 mA"], ["D", "20 mA"]], "a": 1, "r": "5 mA: double the threshold. Policy says at least two times. We train to double, not triple: a rising threshold shows up sooner, and the battery lasts longer.", "fn": "<b>Policy:</b> NA10-155 2b.v · <b>Best practice:</b> unit training standard 2× (5392 tip card allows 2–3×)"}, {"k": "sens", "t": "device", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 40, "ma": 0.1, "thr": 2.5, "esc": 50, "atr": 80, "sig": 4, "sens": 2, "label": "D1 · escape back at 50"}, "dev": {"live": ["sens"], "read": true}, "h": "Sensing threshold (RN, with a rhythm to sense)", "rows": [["Rate 10 below intrinsic · output at its lowest", "2a.ii"], ["Raise the number until SENSE stops flashing", "2a.iii"], ["Come back down until SENSE flashes with every beat: that’s the threshold", "2a.iv"]], "z": "Higher number = <b>less</b> sensitive. That one sentence prevents most sensing errors.", "fn": "One chamber at a time. Can’t sense what isn’t there: flip Underlying to Dependent to see why. Policy: NA10-155", "task": "sens"}, {"k": "half", "t": "trivia", "sec": "Thresholds", "pt": "t1", "pace": {"rate": 70, "ma": 5, "thr": 2.5, "esc": 50, "atr": 80, "label": "VVI 70"}, "conf": true, "case": true, "q": "Sensing threshold is 4 mV. Set the sensitivity to…", "o": [["A", "2 mV"], ["B", "4 mV"], ["C", "8 mV"], ["D", "The highest number"]], "a": 0, "r": "2 mV: half the threshold, so the pacer is twice as sensitive as it needs to be. 8 mV is the classic direction error. Bigger number, less sensitive, and the pacer stops seeing the patient’s beats.", "fn": "<b>Policy:</b> NA10-155 2a.v"}, {"k": "loc", "t": "trivia", "sec": "Trouble", "pt": "x1", "pace": {"rate": 70, "ma": 5, "thr": 9, "esc": 30, "atr": 80, "label": "Spikes · no capture"}, "conf": true, "case": true, "q": "Right after a boost up in bed. First move?", "o": [["A", "Assess the patient, check connections and ECG lead, raise mA toward capture, call the provider"], ["B", "Unplug and replug the bridging cable"], ["C", "Turn the sensitivity up"], ["D", "Switch to VOO"]], "a": 0, "r": "Patient first, then the circuit, then output. A transvenous wire that just moved is the usual suspect. That’s why there’s a bedrest rule, and why the pads are still on.", "fn": "<b>Policy:</b> NA10-155 App A §1 · lead dislodgement; change ECG lead; raise mA by 1 to capture; then change the generator"}, {"k": "under", "t": "trivia", "sec": "Trouble", "pt": "x2", "pace": {"rate": 70, "ma": 6, "thr": 2.5, "esc": 78, "narrow": true, "atr": 0, "sig": 4, "sens": 8, "label": "Name it"}, "case": true, "q": "Spikes landing on and right after the patient’s own beats. Name it.", "o": [["A", "Undersensing"], ["B", "Oversensing"], ["C", "Failure to capture"], ["D", "Normal pacing"]], "a": 0, "r": "Undersensing. The pacer can’t see the patient’s beats, so it fires anyway. A spike on a T wave can start a lethal rhythm. Fix: turn the sensitivity number <b>down</b> (more sensitive).", "fn": "<b>Policy:</b> NA10-155 App A · undersensing"}, {"k": "over", "t": "trivia", "sec": "Trouble", "pt": "x2", "pace": {"rate": 70, "ma": 6, "thr": 2.5, "esc": 30, "atr": 80, "over": true, "label": "Pauses with movement"}, "conf": true, "case": true, "q": "Pauses whenever he shivers. Changing the sensitivity fixes it. Which way?", "o": [["A", "Raise the number (less sensitive)"], ["B", "Lower the number"], ["C", "Raise the mA"], ["D", "Change the battery first"]], "a": 0, "r": "Raise the number. The pacer is counting muscle noise as heartbeats and holding back. Careful: all the way to the top is asynchronous pacing.", "fn": "<b>Policy:</b> NA10-155 App A · oversensing resembles failure to pace"}, {"k": "none", "t": "list", "sec": "Trouble", "pt": "x2", "h": "No spikes at all? Work the list", "rows": [["Connections: wire to cable, cable to generator", "App A §2"], ["Battery", "App A §2"], ["Generator: swap for the spare", "Policy #9"], ["Then think oversensing", "App A §3"]], "z": "NOT CONNECTED on the 5392 means a cable. A silent box means power."}, {"k": "epi", "t": "circuit", "sec": "Epicardial", "circ": {"wire": "epi", "ctl": false, "title": "Epicardial wires", "cfg": {"mode": "DDD", "rate": 80, "ama": 5, "athr": 2, "ma": 5, "thr": 3, "atr": 50, "conduct": "normal", "asig": 2, "asens": 0.5}}, "pill": "CT units", "h": "Epicardial wires: you’ll see these on CT units", "rows": [["A pair and V pair from surgery · often DDD", "NA10-154A"], ["Insulated in a glove · never disconnected without an order", "Policy #2–3"], ["RN emergency start: HR <50 and symptomatic · ACLS + Emergency Pacing Skill validation", "#6 · #8"], ["Thresholds often climb by post-op day 4", "Continuing Care A.3"], ["Provider/ACNP pulls them · bedrest 1 h · watch for tamponade", "Removal · SPNP2-102"]]}, {"k": "post", "cmp": "pre", "l": "📱 Revote", "pt": "c1", "pace": {"rate": 60, "ma": 6, "thr": 2.5, "esc": 50, "atr": 80, "label": "D2 · escape 45–55"}, "r": "Slowly lower the rate, or a brief Pause, with pads on, the provider aware and eyes on the monitor. Then restore pacing right away. Unplugging the cable strands a dependent patient with nothing to bring pacing back in a hurry.", "fn": "<b>Policy:</b> never disconnected without an order (NA10-154A #3; NA10-155 Care #3) · <b>Best practice:</b> unit pacing standard (step down or Pause, never unplug)", "t": "trivia", "sec": "Capstone", "conf": true, "q": "Your patient has a transvenous pacer and may not need it anymore. What’s the safe way to find out?", "o": [["A", "Unplug the bridging cable and watch the monitor"], ["B", "Turn the generator off for a minute"], ["C", "Slowly lower the rate (or press Pause briefly), pads on, provider aware"], ["D", "Turn the mA to zero"]], "a": 2, "case": false}, {"k": "limit", "t": "trivia", "sec": "Capstone", "pt": "c2", "pace": {"rate": 70, "ma": 20, "thr": 21, "esc": 30, "atr": 80, "label": "20 mA · no capture"}, "conf": true, "case": true, "q": "Output is up to 20 mA and capture is still gone. MAP 50. Next?", "o": [["A", "Go to 25 mA and keep adjusting"], ["B", "Notify the provider, start TCP now as a bridge, expect the wire to be repositioned"], ["C", "Change the battery and wait"], ["D", "Switch to VOO"]], "a": 1, "r": "Don’t keep cranking. At the device’s limit with the problem unresolved, the answer is a different way to pace: the pads that are already on, and a provider to fix the wire.", "fn": "<b>Best practice:</b> unit pacing standard (escalate at device limits) · <b>Policy:</b> App A ends at ‘change the generator’ (on the policy-owner list)"}, {"k": "sd", "t": "trivia", "sec": "Capstone", "case": true, "q": "D3. Stable escape at 55, right IJ wire, order to transfer. Stepdown?", "o": [["A", "Yes, to a unit trained in TVP care"], ["B", "No, every TVP stays in the ICU"], ["C", "Yes, and no order is needed"], ["D", "Only if the wire is femoral"]], "a": 0, "r": "Yes, with an order, to a floor trained in TVP care, because he has an intrinsic rhythm. A pacer-dependent patient, or a femoral wire, stays in critical care.", "fn": "<b>Policy:</b> NA10-155 Policy #5 ⚑ wording to reconcile with unit practice"}, {"k": "tally", "t": "tally", "sec": "Close", "h": "How did the room do?"}, {"k": "valid", "t": "list", "sec": "Close", "h": "Where validation actually happens", "rows": [["ACLS", "NASP03"], ["Transvenous Pacing Skill Validation", "NA10-155 ⚑ where/when"], ["Emergency Pacing Skill validation (epicardial)", "NA10-154A ⚑"], ["Practice on your own: 5392 simulator, practice mode", "Not tracked"]]}, {"k": "end", "t": "title", "sec": "Close", "l": "That’s the primer", "h": "Validation happens at the bedside.", "s": "Policies: NA10-155 · NA10-154A · NASP03 · SPNP2-102 · NA10-104A.1 pending"}], "sim": {"url": "https://scottbrickner.github.io/pacemaker-sim/5392-pacemaker-simulator.html", "role": "learner"}};</script><script>
 (function(){
   var D=window.DECK,ALL=D.slides,i=0,st=0,seen={};
   var PART=(location.hash||'').replace('#','').toLowerCase();
@@ -938,6 +1108,7 @@ var PACER=(function(){
     if(s.t==='prompt')return s.z?1:0;
     if(s.hold)return 0;
     if(s.t==='poll'||s.t==='trivia')return 1;
+    if(s.task)return s.z?1:0;
     if(s.t==='list'||s.t==='level'||s.t==='balloon'||s.t==='co'||s.t==='device'||s.t==='circuit')return s.rows.length+(s.z?1:0);
     if(s.t==='wave')return s.steps.length;
     return 0;
@@ -970,15 +1141,8 @@ var PACER=(function(){
       var cfg=Object.assign({mode:'VVI',rate:70,ma:5,thr:1,esc:0,atr:0,sig:6,sens:2},D.pace||{},s.pace||{},(s.circ&&s.circ.cfg)||{});
       var drv=new PACER.Driver(cfg),parts=[];
       if(s.t==='circuit')parts.push(PACER.path(host,drv,s.circ||{}));
-      else if(s.t==='device'&&D.sim&&D.sim.url&&!D.sim.off){drv.destroy();
-        var fr=document.createElement('div');fr.className='simwrap';
-        fr.innerHTML='<div class="meyb"><span>5392 simulator · learner view</span><span class="mstate">'+((s.pace&&s.pace.label)||'')+'</span></div><iframe title="5392 temporary pacemaker simulator" src="'+D.sim.url+(D.sim.url.indexOf('?')<0?'?':'&')+'role='+(D.sim.role||'learner')+'"></iframe>';
-        host.appendChild(fr);VIZ={destroy:function(){host.innerHTML=''}};return}
-      else if(s.t==='device'){var row=document.createElement('div');row.className='devrow';host.appendChild(row);
-        if(D.sim&&D.sim.off){var nt=document.createElement('div');nt.className='simnote';nt.textContent='Live deck: your 5392 simulator (learner view) loads here. Preview shows the generic teaching face.';host.insertBefore(nt,row)}
-        var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);parts.push((PACER.genImg||PACER.gen)(gw,drv,s.dev||{}));
-        parts.push(PACER.strip(row,drv,{state:(s.pace&&s.pace.label)||''}))}
-      else parts.push(PACER.strip(host,drv,{state:s.pace.label||''}));
+      else if(s.t==='device'){drv.destroy();mountDev(s,host);return}
+      else parts.push(PACER.strip(host,drv,{state:s.pace.label||'',markers:false,mkToggle:true}));
       VIZ={destroy:function(){drv.destroy();parts.forEach(function(p){p.destroy()});host.innerHTML=''},drv:drv};return}
     if(s.mon){
       var m=Object.assign({},D.mon||{},s.mon);
@@ -989,6 +1153,32 @@ var PACER=(function(){
       if(s.t==='level')levelUI(s,m);
       if(s.t==='balloon')balloonUI(s);
     }
+  }
+  /* Device slides: the lab's device face + two-lead strip + a guided task that ticks the slide's rows.
+     Facilitator toggles: chamber (V default, A for dual-chamber wires), underlying rhythm (sensing),
+     markers. The full 5392 simulator opens in its own tab for hands-on time. */
+  var DEV={ch:'V',dep:false};
+  function mountDev(s,host){
+    var parts=[],tk=s.task&&PACER.TASKS[s.task],key=DEV.ch==='A'?'A':(s.task==='sens'&&DEV.dep?'Vdep':'V');
+    var spec=tk&&(tk[key]||tk.V),cfg=spec?Object.assign({},spec.cfg):Object.assign({mode:'VVI',rate:70,ma:5,thr:1,esc:0,atr:0,sig:6,sens:2},D.pace||{},s.pace||{});
+    var drv=new PACER.Driver(cfg);
+    var tb=document.createElement('div');tb.className='dtools';
+    var h='';
+    if(tk&&(s.atrial!==false)){h+='<span class="dtg">Chamber <button type="button" data-ch="V"'+(DEV.ch==='V'?' class="on"':'')+'>V</button><button type="button" data-ch="A"'+(DEV.ch==='A'?' class="on"':'')+'>A</button></span>'}
+    if(s.task==='sens'&&DEV.ch==='V'){h+='<span class="dtg">Underlying <button type="button" data-dep="0"'+(!DEV.dep?' class="on"':'')+'>Escape 50</button><button type="button" data-dep="1"'+(DEV.dep?' class="on"':'')+'>Dependent</button></span>'}
+    if(D.sim&&D.sim.url)h+='<a class="dsim" href="'+D.sim.url+'" target="_blank" rel="noopener">Open the full 5392 sim \u2197</a>';
+    tb.innerHTML=h;host.appendChild(tb);
+    var row=document.createElement('div');row.className='devrow';host.appendChild(row);
+    var gw=document.createElement('div');gw.className='gwrap';row.appendChild(gw);
+    parts.push(PACER.genImg(gw,drv,{live:spec?spec.live:(s.dev&&s.dev.live)||[],read:true}));
+    parts.push(PACER.strip(row,drv,{state:spec?'':((s.pace&&s.pace.label)||''),markers:true,mkToggle:true}));
+    var rows=card.querySelector('.trows'),nt=card.querySelector('.tnote');
+    if(spec&&rows){parts.push(PACER.task(rows,drv,spec,{deck:true}));if(nt)nt.textContent=spec.note||''}
+    tb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+      if(b.hasAttribute('data-ch'))DEV.ch=b.getAttribute('data-ch');if(b.hasAttribute('data-dep'))DEV.dep=b.getAttribute('data-dep')==='1';
+      killViz();host.innerHTML='';mountDev(s,host)})});
+    tb.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.stopPropagation()})});
+    VIZ={destroy:function(){drv.destroy();parts.forEach(function(p){p.destroy()});host.innerHTML=''},drv:drv};
   }
   /* Level: presenter clicks move the transducer; numbers follow. Clicks only, no dragging. */
   function levelUI(s,m){
@@ -1042,7 +1232,7 @@ var PACER=(function(){
     });
   }
   function build(s){
-    killViz();
+    killViz();if(!s.task)DEV={ch:'V',dep:false};
     var h='',panel=!!(s.mon||s.curves||s.panel||s.t==='co'||s.pace||s.t==='circuit');
     if(s.t==='score'||s.t==='tally'){
       h='<div class="tally"><div class="lh">'+s.h+'</div><div class="tsplit"><div><div class="tbig">—</div><div class="hl">Room catch rate · case decisions</div><div class="tsw"></div></div><div class="tbars"></div></div></div>';
@@ -1061,10 +1251,11 @@ var PACER=(function(){
     }else if(s.t==='list'||s.t==='level'||s.t==='balloon'||s.t==='co'||s.t==='device'||s.t==='circuit'){
       h='<div class="lh">'+s.h+'</div>';
       if(s.t==='level'||s.t==='balloon'||s.t==='co')h+='<div class="ctl"></div>';
+      if(s.task){h+='<div class="tnote"></div><div class="rows trows"></div>'}else{
       h+='<div class="rows">';
       s.rows.forEach(function(r,k){h+='<div class="row" data-st="'+(k+1)+'"'+(r[2]?' data-port="'+r[2]+'"':'')+'><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
-      h+='</div>';
-      if(s.z)h+='<div class="zing" data-st="'+(s.rows.length+1)+'"><b class="ml">So what</b>'+s.z+'</div>';
+      h+='</div>'}
+      if(s.z)h+='<div class="zing" data-st="'+(s.task?1:s.rows.length+1)+'"><b class="ml">So what</b>'+s.z+'</div>';
       if(s.fn)h+='<div class="fn">'+s.fn+'</div>';
     }else if(s.t==='wave'){
       h='<div class="lh">'+s.h+'</div><div class="rows steps">';
