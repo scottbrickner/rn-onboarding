@@ -50,6 +50,9 @@ if offline:
     rep('<script src="vendor/qrcode.js"></script><script src="live.js"></script>', '')
     rep('</style></head>', '.pbtn,.bbtn{display:none!important}</style></head>')
 else:
-    rep('<script src="live.js"></script>', '<script src="live.js?v=3"></script>')
+    # Live layer: the one canonical copy lives in crowd-work (same origin, so rooms carry across repos).
+    CW = 'https://scottbrickner.github.io/crowd-work/'
+    rep('<script src="vendor/qrcode.js"></script><script src="live.js"></script>',
+        '<script>window.CW_JOIN=%r;</script><script src="%svendor/qrcode.js"></script><script src="%slive.js?v=4"></script>' % (CW + 'join.html', CW, CW))
 open(out, 'w', encoding='utf-8').write(s)
 print('wrote', out, len(s), 'bytes')
