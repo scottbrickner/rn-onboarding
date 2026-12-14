@@ -24,7 +24,11 @@
       '<rect x="204" y="590" width="148" height="66" fill="'+LCD+'"/><text class="gi-big" data-t="ma" x="345" y="648" text-anchor="end"></text>'+
       '<rect x="116" y="661" width="64" height="18" fill="'+LCD+'"/><text class="gi-sm" data-t="mode" x="121" y="676"></text>'+
       '<rect class="gi-lockcover" x="356" y="658" width="26" height="22" fill="'+LCD+'"/>'+
-      '<text class="gi-sm gi-pz" x="256" y="356" text-anchor="middle"></text></g>';
+      '<text class="gi-sm gi-pz" x="256" y="356" text-anchor="middle"></text>'+
+      /* live battery icon over the drawing's icon: 4 bars ok, 1 bar flashing when low, empty flashing when depleted */
+      '<g class="gi-batt"><rect x="225" y="661.5" width="46" height="20" fill="'+LCD+'"/>'+
+      '<rect class="gi-bo" x="229" y="663" width="33" height="14" rx="2.5" fill="none" stroke="#1f2a24" stroke-width="2.2"/><rect x="262" y="667" width="3.5" height="6" rx="1" fill="#1f2a24"/>'+
+      [0,1,2,3].map(function(i){return '<rect class="gi-bb" data-i="'+i+'" x="'+(232.5+i*7)+'" y="666" width="5.5" height="8" fill="#1f2a24"/>'}).join('')+'</g></g>';
     s+='<rect class="gi-off" x="108" y="287" width="297" height="393" fill="#4d5a55" opacity="0"/>';
     /* lower screen: parameter menu */
     s+='<g class="gi-lo"><rect x="112" y="731" width="290" height="343" fill="'+LCD+'" stroke="#9aa79c"/>'+
@@ -48,7 +52,7 @@
     function paint(){var c=drv.c,off=!!c.off;
       q('[data-t=rate]').textContent=off?'':c.rate;q('[data-t=ama]').textContent=off?'':fmt(c.ama);q('[data-t=ma]').textContent=off?'':fmt(c.ma);
       q('[data-t=mode]').textContent=off?'':c.mode;q('.gi-lockcover').style.display=locked&&!off?'none':'';
-      q('.gi-pz').textContent=c.paused?'PAUSED':(c.batt==='low'?'\u26a0 LOW BATTERY':(c.batt==='depleted'?'BATTERY DEPLETED':''));q('.gi-pz').classList.toggle('gi-blink',c.batt==='low');q('.gi-off').setAttribute('opacity',off?.85:0);
+      q('.gi-pz').textContent=c.paused?'PAUSED':'';var nb=c.batt==='low'?1:c.batt==='depleted'?0:4;sv.querySelectorAll('.gi-bb').forEach(function(b,i){b.style.display=i<nb?'':'none'});q('.gi-batt').classList.toggle('gi-blink',!off&&nb<4);q('.gi-batt').style.display=off?'none':'';q('.gi-off').setAttribute('opacity',off?.85:0);
       q('.gi-lo').style.display=off?'none':'';
       sv.querySelectorAll('.gi-row').forEach(function(g){var i=+g.getAttribute('data-i');g.classList.toggle('sel',i===sel);g.querySelector('.gi-rv').textContent=rowVal(rows[i][0])});
       if(step)q('.gi-sv').textContent=step==='menu'?(rows[sel]?rowVal(rows[sel][0]):''):(step==='rate'?c.rate:fmt(c[step])+' mA');
