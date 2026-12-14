@@ -135,7 +135,7 @@
    "o": [
     [
      "A",
-     "Atropine 1 mg IV, with pacing ready to go"
+     "Repeat atropine every 3 min to 3 mg before pacing"
     ],
     [
      "B",
@@ -147,10 +147,10 @@
     ],
     [
      "D",
-     "Repeat atropine every 3 min to 3 mg before pacing"
+     "Atropine 1 mg IV, with pacing ready to go"
     ]
    ],
-   "a": 0,
+   "a": 3,
    "r": "Atropine 1 mg, with your finger on the pacer. A wide escape usually lives below the AV node, where atropine has little to work on. Give it, but don’t run the clock out on it.",
    "fn": "<b>Policy:</b> NASP03 §8a · atropine 1 mg q3–5 min, max 3 mg; if ineffective, pace ASAP · <b>Best practice:</b> AHA 2025 bradycardia algorithm; consider pacing right away in 3rd-degree block"
   },
@@ -281,7 +281,7 @@
    "o": [
     [
      "A",
-     "Paces and senses the ventricle, and holds off when it senses a beat"
+     "Fires at the set rate no matter what"
     ],
     [
      "B",
@@ -289,14 +289,14 @@
     ],
     [
      "C",
-     "Fires at the set rate no matter what"
+     "Paces and senses the ventricle, and holds off when it senses a beat"
     ],
     [
      "D",
      "Tracks P waves"
     ]
    ],
-   "a": 0,
+   "a": 2,
    "r": "Ventricle paced, ventricle sensed, inhibited by a sensed beat. Firing no matter what is VOO, the asynchronous mode. Tracking P waves takes an atrial lead, which this wire doesn’t have.",
    "fn": "<b>Policy:</b> NA10-154A definitions (demand vs asynchronous) · <b>Device:</b> 5392 reference guide"
   },
@@ -319,11 +319,11 @@
    "o": [
     [
      "A",
-     "Take them off, the wire is in"
+     "Leave them on as backup, changed every 24 h while indicated"
     ],
     [
      "B",
-     "Leave them on as backup, changed every 24 h while indicated"
+     "Take them off, the wire is in"
     ],
     [
      "C",
@@ -334,7 +334,7 @@
      "Store them at the bedside"
     ]
    ],
-   "a": 1,
+   "a": 0,
    "r": "They stay on. Wires dislodge, usually at the worst moment. Pads already on means you’re pacing in seconds, not minutes.",
    "fn": "<b>Keck practice ⚑</b> · expected in NA10-104A.1"
   },
@@ -391,7 +391,7 @@
     ],
     [
      "B",
-     "The provider"
+     "Nobody; it’s never done"
     ],
     [
      "C",
@@ -399,10 +399,10 @@
     ],
     [
      "D",
-     "Nobody; it’s never done"
+     "The provider"
     ]
    ],
-   "a": 1,
+   "a": 3,
    "r": "The provider, when the patient is dependent. Losing capture on purpose in someone with no rhythm underneath is a provider-level risk. The RN runs the sensing threshold once there’s an intrinsic rhythm to sense.",
    "fn": "<b>Policy:</b> NA10-155 Insertion 2b.i · NA10-154A B.9a · no sensing threshold without an intrinsic rhythm (2a.i)"
   },
@@ -540,7 +540,7 @@
    "o": [
     [
      "A",
-     "2 mV"
+     "8 mV"
     ],
     [
      "B",
@@ -548,14 +548,14 @@
     ],
     [
      "C",
-     "8 mV"
+     "2 mV"
     ],
     [
      "D",
      "The highest number"
     ]
    ],
-   "a": 0,
+   "a": 2,
    "r": "2 mV: half the threshold, so the pacer is twice as sensitive as it needs to be. 8 mV is the classic direction error. Bigger number, less sensitive, and the pacer stops seeing the patient’s beats.",
    "fn": "<b>Policy:</b> NA10-155 2a.v"
   },
@@ -578,7 +578,7 @@
    "o": [
     [
      "A",
-     "Assess the patient, check connections and ECG lead, raise mA toward capture, call the provider"
+     "Switch to VOO"
     ],
     [
      "B",
@@ -590,10 +590,10 @@
     ],
     [
      "D",
-     "Switch to VOO"
+     "Assess the patient, check connections and ECG lead, raise mA toward capture, call the provider"
     ]
    ],
-   "a": 0,
+   "a": 3,
    "r": "Patient first, then the circuit, then output. A transvenous wire that just moved is the usual suspect. That’s why there’s a bedrest rule, and why the pads are still on.",
    "fn": "<b>Policy:</b> NA10-155 App A §1 · lead dislodgement; change ECG lead; raise mA by 1 to capture; then change the generator"
   },
@@ -657,11 +657,11 @@
    "o": [
     [
      "A",
-     "Raise the number (less sensitive)"
+     "Lower the number"
     ],
     [
      "B",
-     "Lower the number"
+     "Raise the number (less sensitive)"
     ],
     [
      "C",
@@ -672,7 +672,7 @@
      "Change the battery first"
     ]
    ],
-   "a": 0,
+   "a": 1,
    "r": "Raise the number. The pacer is counting muscle noise as heartbeats and holding back. Careful: all the way to the top is asynchronous pacing.",
    "fn": "<b>Policy:</b> NA10-155 App A · oversensing resembles failure to pace"
   },
@@ -811,7 +811,7 @@
     ],
     [
      "B",
-     "Notify the provider, start TCP now as a bridge, expect the wire to be repositioned"
+     "Switch to VOO"
     ],
     [
      "C",
@@ -819,10 +819,10 @@
     ],
     [
      "D",
-     "Switch to VOO"
+     "Notify the provider, start TCP now as a bridge, expect the wire to be repositioned"
     ]
    ],
-   "a": 1,
+   "a": 3,
    "r": "Don’t keep cranking. At the device’s limit with the problem unresolved, the answer is a different way to pace: the pads that are already on, and a provider to fix the wire.",
    "fn": "<b>Best practice:</b> unit pacing standard (escalate at device limits) · <b>Policy:</b> App A ends at ‘change the generator’ (on the policy-owner list)"
   },

@@ -98,7 +98,9 @@
   P.challenge=function(host,drv,cs){var tmr=[],stage=0;
     if(cs.flaky){drv.flaky=true;tmr.push(setInterval(function(){if(!drv.flaky)return;drv.c.conn.vGen=false;setTimeout(function(){if(drv.flaky)drv.c.conn.vGen=true},1300+Math.random()*700)},4200))}
     if(cs.drain)tmr.push(setTimeout(function(){if(drv.c.batt==='low')drv.c.batt='depleted'},cs.drain));
-    function q(lab,opts,cls){return '<div class="cq '+cls+'"><div class="hl">'+lab+'</div>'+opts.map(function(o,i){return '<button type="button" class="copt" data-i="'+i+'">'+o[0]+'</button><div class="cfb" hidden></div>'}).join('')+'</div>'}
+    /* options render in a fresh random order each load; data-i keeps the original index */
+    function shuf(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+    function q(lab,opts,cls){return '<div class="cq '+cls+'"><div class="hl">'+lab+'</div>'+shuf(opts.length).map(function(i){return '<button type="button" class="copt" data-i="'+i+'">'+opts[i][0]+'</button><div class="cfb" hidden></div>'}).join('')+'</div>'}
     host.innerHTML='<div class="cchal"><div class="cscn">'+cs.n+'</div>'+q('1 · What’s the problem?',cs.dx,'cdx')+'<div class="cfx-wrap" hidden>'+q('2 · Best next move?',cs.fx,'cfx')+'</div><div class="cdone" hidden>Fixed. Watch the strip settle, then try another case.</div></div>';
     function wire(sel,opts,onRight){host.querySelectorAll(sel+' .copt').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
       var i=+b.getAttribute('data-i'),o=opts[i],fb=b.nextElementSibling;
