@@ -242,9 +242,13 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
         facts: 'Ventricular tasks by default, atrial behind a toggle · cases: loss of capture, under/oversensing, loose connection, low battery',
         notes: ['Use as a station after the primer, or share the link for practice on their own time.',
                 'Works on a laptop or tablet. No room, no phones, nothing saved.'] },
-      { title: 'ZOLL R Series + X Series primer', tags: ['NSS', 'PCO', 'In build'], len: '45 or 60 min', soon: true,
+      { title: 'ZOLL R Series + X Series primer', href: 'zoll.html', full: 'zoll.html?len=full', tags: ['NSS', 'PCO', 'ICU + PCO'], len: '45 or 60 min', room: 'zoll',
         blurb: 'Readiness check, transcutaneous pacing, synchronized cardioversion and defibrillation as a Team R vs Team X race on one patient.',
-        facts: 'Needs two See-Thru CPR Simulators and manikins · being built in this repo now' }
+        facts: '34 slides · 12 votes · 6 scenarios with debriefs · held pretest and revote',
+        notes: ['Equipment: an R Series and an X Series, two See-Thru CPR Simulators and two manikins with OneStep CPR pads.',
+                'Run defaults to the 45-minute core. Use Run full for the 60-minute version with the pads segment and the don\'t-shock scenario.',
+                'Roles rotate every scenario: Device, Compressions, Leader/Recorder. Give the BLS-only nurse Device for one arrest round.',
+                'The critical-action checklist is formative, not a skills validation.'] }
     ]},
     { name: 'Emergency response', items: [
       { title: 'PCO emergency response', tags: ['PCO', 'Day 1', 'Teams on', 'Genially'], len: 'Inside the deck', room: 'pco', genially: true,
@@ -310,6 +314,7 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
       '<p class="blurb">' + esc(m.blurb) + '</p><p class="facts">' + esc(m.facts) + '</p>';
     if (m.href) {
       h += '<div class="act"><a class="btn" href="' + esc(m.href) + '">Run ▶</a>' +
+        (m.full ? '<a class="btn ghost" href="' + esc(m.full) + '">Run full ▶</a>' : '') +
         '<button class="btn ghost cpy" data-link="' + esc(abs(m.href)) + '">Copy link</button></div>';
     }
     if (m.segs) {
