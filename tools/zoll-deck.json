@@ -1,0 +1,1127 @@
+{
+ "id": "zoll",
+ "kick": "ZOLL R + X primer · ICU + PCO",
+ "acc": "#FFCC00",
+ "teams": false,
+ "room": "zoll",
+ "who": "Bed 12 · 72 M",
+ "whoSub": "direct admit · mock patient",
+ "pts": {
+  "admit": {
+   "t": "0800",
+   "rh": "AF, controlled",
+   "r": "af",
+   "hr": 88,
+   "bp": "128/74",
+   "sp": 97,
+   "st": "Admitted · metoprolol on board",
+   "cue": "Sim: AFIB"
+  },
+  "chb": {
+   "t": "1015",
+   "rh": "3rd-degree AV block",
+   "r": "hb3",
+   "hr": 38,
+   "bp": "78/40",
+   "sp": 94,
+   "st": "Dizzy, diaphoretic · atropine 1 mg, no response",
+   "cue": "Sim: 3rd"
+  },
+  "paced": {
+   "t": "1022",
+   "rh": "Paced, capture",
+   "r": "paced",
+   "hr": 70,
+   "bp": "104/62",
+   "sp": 96,
+   "st": "TCP 70 ppm · output 10% over threshold",
+   "cue": "Sim: stay on 3rd · device paces; the sim captures at about 45 mA; PACER PULSE light confirms pulses"
+  },
+  "rvr": {
+   "t": "1340",
+   "rh": "AF-RVR",
+   "r": "af",
+   "hr": 168,
+   "bp": "82/50",
+   "sp": 93,
+   "st": "Chest pain, SOB · pads still on",
+   "cue": "Sim: AFIB · convert NOT armed, so shock 1 fails"
+  },
+  "sync1": {
+   "t": "1346",
+   "rh": "AF-RVR",
+   "r": "af",
+   "hr": 160,
+   "bp": "84/52",
+   "sp": 93,
+   "st": "75 J sync → no conversion",
+   "cue": "Sim: arm convert before shock 2 · watch for sync reselect"
+  },
+  "nsr": {
+   "t": "1349",
+   "rh": "Sinus",
+   "r": "nsr",
+   "hr": 82,
+   "bp": "118/70",
+   "sp": 97,
+   "st": "120 J sync, sync reselected → converted",
+   "cue": "Sim: converted to NSR · go to the debrief"
+  },
+  "vf": {
+   "t": "1610",
+   "rh": "VF",
+   "r": "vf",
+   "hr": "—",
+   "bp": "—",
+   "sp": "—",
+   "st": "Unresponsive · K⁺ 2.8 on the 1500 BMP",
+   "cue": "Sim: VF · CPR artifact while they compress (CPR filtered shows See-Thru) · arm convert before shock 1"
+  },
+  "pea": {
+   "t": "1614",
+   "rh": "PEA",
+   "r": "pea",
+   "hr": "—",
+   "bp": "—",
+   "sp": "—",
+   "st": "After shock 1, CPR resumed. Do not charge.",
+   "cue": "Sim: converted to NSR by shock 1 · say out loud: no pulse (PEA)"
+  },
+  "vff": {
+   "t": "1610",
+   "rh": "VF",
+   "r": "vf",
+   "hr": "—",
+   "bp": "—",
+   "sp": "—",
+   "st": "Unresponsive · K⁺ 2.8 on the 1500 BMP",
+   "cue": "Sim: VF · CPR artifact while they compress (CPR filtered shows See-Thru) · convert NOT armed"
+  },
+  "vf2": {
+   "t": "1612",
+   "rh": "VF",
+   "r": "vf",
+   "hr": "—",
+   "bp": "—",
+   "sp": "—",
+   "st": "Still VF after 2 min of CPR · 150 J next",
+   "cue": "Sim: stay on VF · convert NOT armed"
+  },
+  "asys": {
+   "t": "1618",
+   "rh": "Asystole?",
+   "r": "asys",
+   "hr": "—",
+   "bp": "—",
+   "sp": "—",
+   "st": "Flat line after 2 more min of CPR",
+   "cue": "Sim: ASYS · or unplug Team R's ECG lead / Team X's pads cable"
+  },
+  "pea2": {
+   "t": "1619",
+   "rh": "PEA",
+   "r": "pea",
+   "hr": "—",
+   "bp": "—",
+   "sp": "—",
+   "st": "Organized rhythm, no pulse",
+   "cue": "Sim: NSR · say out loud: no pulse"
+  },
+  "rosc": {
+   "t": "1623",
+   "rh": "Sinus tach",
+   "r": "nsr",
+   "hr": 112,
+   "bp": "96/58",
+   "sp": 95,
+   "st": "ROSC → ICU transport on the X",
+   "cue": "Sim: NSR · pulse is back"
+  }
+ },
+ "sc": {
+  "w0": {
+   "title": "Warm-up race · prove your device is ready",
+   "goal": "Prove your device is ready for a code. <b>Go.</b>",
+   "target": "Lanes stop at a PASSED test",
+   "ms": [
+    "Indicator read",
+    "Manual test started",
+    "Test passed"
+   ],
+   "ck": [
+    [
+     "Correct readiness indicator read (R: green check · X: hourglass)",
+     "CP3-114 3.h, 3.j",
+     0,
+     "p5"
+    ],
+    [
+     "30 J test run to a PASSED message",
+     "CP3-114 3.i–j",
+     1
+    ],
+    [
+     "Knows the next step on a fail: Biomed",
+     "CP3-114 3.k"
+    ]
+   ],
+   "pts": [
+    [
+     "R: Code Readiness check daily; manual test on Mondays.",
+     "Four beeps → 30 J → \"30J TEST OK\".",
+     "CP3-114 3.h–i"
+    ],
+    [
+     "X: hourglass in the RFU window each shift; weekly test.",
+     "Two beeps → SELF TEST PASSED → 30 J short test → \"DEFIB SHORT TEST PASSED\".",
+     "CP3-114 3.j"
+    ],
+    [
+     "A failed check means Biomed now.",
+     "",
+     "CP3-114 3.k"
+    ]
+   ],
+   "take": "Know which check proves your device is ready."
+  },
+  "s1": {
+   "title": "S1 · Dizzy, HR 38, BP 78/40",
+   "goal": "Atropine 1 mg given. No change. <b>Go.</b>",
+   "target": "Lanes stop at a confirmed peripheral pulse",
+   "steps": [
+    "chb",
+    "paced"
+   ],
+   "ms": [
+    "Pads on",
+    "PACER mode",
+    "Capture",
+    "Pulse checked"
+   ],
+   "ck": [
+    [
+     "Pads placed; lead with the most prominent QRS",
+     "NA10-104A.1 7a",
+     0,
+     "p6"
+    ],
+    [
+     "PACER mode; rate set",
+     "NA10-104A.1 7b–c"
+    ],
+    [
+     "Output raised to capture, then threshold + 10%",
+     "NA10-104A.1 7e"
+    ],
+    [
+     "Capture confirmed on the strip and with a peripheral pulse",
+     "NA10-104A.1 7f",
+     1,
+     "p3"
+    ],
+    [
+     "Analgesia / sedation requested",
+     "NA10-104A.1 7j"
+    ]
+   ],
+   "pts": [
+    [
+     "Capture is spike → wide QRS + a peripheral pulse.",
+     "Never the carotid: muscle jerk mimics a pulse.",
+     "NA10-104A.1 7f"
+    ],
+    [
+     "Find threshold, then add 10%.",
+     "Today's sim captures at about 45 mA every time; real patients vary.",
+     "NA10-104A.1 7e"
+    ],
+    [
+     "Hold 4:1 to see the underlying rhythm.",
+     "Pacing drops to a quarter while held.",
+     "R Operator's Guide"
+    ],
+    [
+     "Pads: q24h or after 2 h of continuous pacing.",
+     "",
+     "NA10-104A.1 Pol 3"
+    ],
+    [
+     "When to pace is the provider's call.",
+     "The pacer primer covers the decision.",
+     "Pacer primer"
+    ]
+   ],
+   "take": "Capture is a pulse, not a spike."
+  },
+  "s2": {
+   "title": "S2 · Chest pain, BP 82/50",
+   "goal": "Pads are on. <b>Go.</b>",
+   "target": "Lanes stop at conversion",
+   "steps": [
+    "rvr",
+    "sync1",
+    "nsr"
+   ],
+   "ms": [
+    "Sync on",
+    "Shock 1",
+    "Sync reselected",
+    "Converted"
+   ],
+   "ck": [
+    [
+     "Unstable recognized; sedation per order, no delay",
+     "NASP03 8c"
+    ],
+    [
+     "Sync on, markers verified on R waves",
+     "NA10-129B 13",
+     1
+    ],
+    [
+     "75 J selected",
+     "NASP03 table",
+     0,
+     "p1"
+    ],
+    [
+     "O₂ away; \"All clear\" + visual check",
+     "NA10-129B 16–18",
+     1
+    ],
+    [
+     "Sync reselected before shock 2",
+     "R + X Operator's Guides",
+     1,
+     "p2"
+    ],
+    [
+     "Rhythm, pulse, BP reassessed after each shock",
+     "NA10-129B 19"
+    ]
+   ],
+   "pts": [
+    [
+     "Sync drops after every shock.",
+     "Both devices go back to unsynchronized defib. Reselect and see the markers before shock 2.",
+     "R + X Operator's Guides"
+    ],
+    [
+     "Why 75 J?",
+     "The ZOLL default starts at 75 J; AHA lists 120–200 J for narrow irregular rhythms. The provider's order sets the energy.",
+     "NASP03 table · NA10-129B 15"
+    ],
+    [
+     "Never cardiovert with SYNC off.",
+     "",
+     "NA10-129B 14"
+    ],
+    [
+     "O₂ away, \"All clear\", look.",
+     "",
+     "NA10-129B 16–18"
+    ],
+    [
+     "Code Summary before the monitor goes off.",
+     "12-lead as ordered.",
+     "NA10-129B 21, 24"
+    ]
+   ],
+   "take": "Reselect sync after every shock."
+  },
+  "s3": {
+   "title": "S3 · Unresponsive",
+   "goal": "Monitor shows VF. <b>Go.</b> First shock ≤ 2:00.",
+   "target": "First shock ≤ 2:00, then CPR straight back on",
+   "steps": [
+    "vf",
+    "pea"
+   ],
+   "ms": [
+    "CPR on",
+    "Pads on",
+    "Shock 1",
+    "CPR resumed",
+    "PEA: no charge"
+   ],
+   "ck": [
+    [
+     "CPR started immediately; pads on with minimal pause",
+     "NASP03 8b"
+    ],
+    [
+     "Mode matches the operator's certification (manual vs Analyze)",
+     "NASP03 Pol 5",
+     0,
+     "p4"
+    ],
+    [
+     "Charged during compressions",
+     "NASP03 §9"
+    ],
+    [
+     "\"Clear\" + visual check",
+     "NASP03 8b vi",
+     1
+    ],
+    [
+     "First shock ≤ 2:00",
+     "Annual skills standard"
+    ],
+    [
+     "CPR resumed immediately after the shock",
+     "NASP03 8b x",
+     1
+    ],
+    [
+     "No charge on PEA",
+     "NASP03 8a",
+     1
+    ]
+   ],
+   "pts": [
+    [
+     "ACLS uses manual; AED mode is for BLS-trained staff.",
+     "",
+     "NASP03 Pol 5"
+    ],
+    [
+     "Charge during compressions.",
+     "See-Thru CPR filters most CPR artifact; pause, confirm, clear, shock.",
+     "NASP03 §9 · R Operator's Guide ch 7"
+    ],
+    [
+     "Shock in ≤ 2 min, then CPR straight back on.",
+     "Delays past 2 min cut survival (Chan et al., NEJM 2008).",
+     "NASP03 8b x"
+    ],
+    [
+     "120 → 150 → 200 J.",
+     "ZOLL biphasic defaults.",
+     "NASP03 table"
+    ],
+    [
+     "Organized rhythm, no pulse = PEA: never shock.",
+     "",
+     "NASP03 8a"
+    ]
+   ],
+   "take": "Charge during compressions. Shock in ≤ 2 min. CPR right after."
+  },
+  "s3f": {
+   "title": "S3 · Unresponsive",
+   "goal": "Monitor shows VF. <b>Go.</b> First shock ≤ 2:00.",
+   "target": "First shock ≤ 2:00, then CPR straight back on",
+   "steps": [
+    "vff",
+    "vf2"
+   ],
+   "ms": [
+    "CPR on",
+    "Pads on",
+    "Shock 1",
+    "CPR resumed",
+    "Shock 2 (150 J)"
+   ],
+   "ck": [
+    [
+     "CPR started immediately; pads on with minimal pause",
+     "NASP03 8b"
+    ],
+    [
+     "Mode matches the operator's certification (manual vs Analyze)",
+     "NASP03 Pol 5",
+     0,
+     "p4"
+    ],
+    [
+     "Charged during compressions",
+     "NASP03 §9"
+    ],
+    [
+     "\"Clear\" + visual check",
+     "NASP03 8b vi",
+     1
+    ],
+    [
+     "First shock ≤ 2:00",
+     "Annual skills standard"
+    ],
+    [
+     "CPR resumed immediately after each shock",
+     "NASP03 8b x",
+     1
+    ],
+    [
+     "Energy escalated to 150 J",
+     "NASP03 table"
+    ]
+   ],
+   "pts": [
+    [
+     "ACLS uses manual; AED mode is for BLS-trained staff.",
+     "",
+     "NASP03 Pol 5"
+    ],
+    [
+     "Charge during compressions.",
+     "See-Thru CPR filters most CPR artifact; pause, confirm, clear, shock.",
+     "NASP03 §9 · R Operator's Guide ch 7"
+    ],
+    [
+     "Shock in ≤ 2 min, then CPR straight back on.",
+     "Delays past 2 min cut survival (Chan et al., NEJM 2008).",
+     "NASP03 8b x"
+    ],
+    [
+     "120 → 150 → 200 J.",
+     "ZOLL biphasic defaults.",
+     "NASP03 table"
+    ]
+   ],
+   "take": "Charge during compressions. Shock in ≤ 2 min. CPR right after."
+  },
+  "s4": {
+   "title": "S4 · Flat line?",
+   "goal": "Two more minutes of CPR and the monitor goes flat. <b>Go.</b>",
+   "target": "Lanes stop at the right call",
+   "steps": [
+    "asys",
+    "pea2"
+   ],
+   "ms": [
+    "Leads / pads checked",
+    "Rhythm called",
+    "CPR + epi named"
+   ],
+   "ck": [
+    [
+     "Leads and pads checked before calling asystole",
+     "NASP03 8a",
+     1
+    ],
+    [
+     "No shock on a non-shockable rhythm",
+     "NASP03 8a",
+     1
+    ],
+    [
+     "CPR + epinephrine pathway named",
+     "NASP03 8a"
+    ]
+   ],
+   "pts": [
+    [
+     "Flat line? Rule out a disconnected lead first.",
+     "The device says CHECK PADS / POOR PAD CONTACT, or the lead fell off.",
+     "NASP03 8a"
+    ],
+    [
+     "PEA and asystole are never shocked.",
+     "CPR, epinephrine, look for the cause.",
+     "NASP03 8a"
+    ],
+    [
+     "Over asystole, See-Thru CPR leftovers can look like fine VF.",
+     "Stop CPR to check the rhythm.",
+     "R Operator's Guide ch 7"
+    ]
+   ],
+   "take": "Flat line? Check the leads before you call it."
+  }
+ },
+ "slides": [
+  {
+   "k": "t0",
+   "t": "title",
+   "sec": "Open",
+   "len": true,
+   "l": "Keck Critical Care · new-hire primer",
+   "h": "Two devices, one patient: ZOLL R Series and X Series.",
+   "s": "Teams work real devices on the See-Thru CPR Simulator · mock patient · a primer, not a skill validation"
+  },
+  {
+   "k": "roles",
+   "t": "prompt",
+   "sec": "Open",
+   "l": "How this runs",
+   "q": "Two teams. <b>Team R</b> runs the R Series (crash cart). <b>Team X</b> runs the X Series (transport). Every scenario, rotate roles: <b>Device · Compressions · Leader / Recorder</b>.",
+   "z": "Practice, not a grade. Checklist first, time second; a safety miss loses the round."
+  },
+  {
+   "k": "p1",
+   "t": "trivia",
+   "sec": "Pretest",
+   "hold": true,
+   "conf": true,
+   "l": "📱 Pretest · no answer yet",
+   "r": "",
+   "fn": "We come back to these at the end.",
+   "q": "Unstable AF-RVR at Keck. First synchronized shock on a ZOLL?",
+   "o": [
+    [
+     "A",
+     "120 J"
+    ],
+    [
+     "B",
+     "150 J"
+    ],
+    [
+     "C",
+     "75 J"
+    ],
+    [
+     "D",
+     "200 J"
+    ]
+   ],
+   "a": 2,
+   "m": "Pretest 1"
+  },
+  {
+   "k": "p2",
+   "t": "trivia",
+   "sec": "Pretest",
+   "hold": true,
+   "conf": true,
+   "l": "📱 Pretest · no answer yet",
+   "r": "",
+   "fn": "We come back to these at the end.",
+   "q": "After any shock, the R or X is in…",
+   "o": [
+    [
+     "A",
+     "Unsynchronized defib: reselect sync"
+    ],
+    [
+     "B",
+     "Still synchronized"
+    ],
+    [
+     "C",
+     "AED mode"
+    ],
+    [
+     "D",
+     "Pacer standby"
+    ]
+   ],
+   "a": 0,
+   "m": "Pretest 2"
+  },
+  {
+   "k": "p3",
+   "t": "trivia",
+   "sec": "Pretest",
+   "hold": true,
+   "conf": true,
+   "l": "📱 Pretest · no answer yet",
+   "r": "",
+   "fn": "We come back to these at the end.",
+   "q": "Transcutaneous pacing capture is confirmed by…",
+   "o": [
+    [
+     "A",
+     "A spike before every beat"
+    ],
+    [
+     "B",
+     "Wide QRS after each spike + a peripheral pulse"
+    ],
+    [
+     "C",
+     "A carotid pulse"
+    ],
+    [
+     "D",
+     "The patient twitching"
+    ]
+   ],
+   "a": 1,
+   "m": "Pretest 3"
+  },
+  {
+   "k": "p4",
+   "t": "trivia",
+   "sec": "Pretest",
+   "hold": true,
+   "conf": true,
+   "l": "📱 Pretest · no answer yet",
+   "r": "",
+   "fn": "We come back to these at the end.",
+   "q": "At Keck, AED / Analyze mode is for…",
+   "o": [
+    [
+     "A",
+     "Everyone"
+    ],
+    [
+     "B",
+     "Rapid response only"
+    ],
+    [
+     "C",
+     "BLS-trained staff; ACLS staff use manual"
+    ],
+    [
+     "D",
+     "Transport only"
+    ]
+   ],
+   "a": 2,
+   "m": "Pretest 4"
+  },
+  {
+   "k": "p5",
+   "t": "trivia",
+   "sec": "Pretest",
+   "hold": true,
+   "conf": true,
+   "l": "📱 Pretest · no answer yet",
+   "r": "",
+   "fn": "We come back to these at the end.",
+   "q": "The X Series shift check shows \"ready\" as…",
+   "o": [
+    [
+     "A",
+     "A green check"
+    ],
+    [
+     "B",
+     "Four beeps"
+    ],
+    [
+     "C",
+     "30J TEST OK"
+    ],
+    [
+     "D",
+     "A black hourglass in the RFU window"
+    ]
+   ],
+   "a": 3,
+   "m": "Pretest 5"
+  },
+  {
+   "k": "p6",
+   "t": "trivia",
+   "sec": "Pretest",
+   "hold": true,
+   "conf": true,
+   "l": "📱 Pretest · no answer yet",
+   "r": "",
+   "fn": "We come back to these at the end.",
+   "q": "Transcutaneous pacing pads are changed…",
+   "o": [
+    [
+     "A",
+     "Every 12 h"
+    ],
+    [
+     "B",
+     "Every 24 h only"
+    ],
+    [
+     "C",
+     "When they look dirty"
+    ],
+    [
+     "D",
+     "Every 24 h or after 2 h of continuous pacing"
+    ]
+   ],
+   "a": 3,
+   "m": "Pretest 6"
+  },
+  {
+   "k": "w0",
+   "t": "scenario",
+   "sec": "Readiness",
+   "sc": "w0",
+   "m": "Warm-up race"
+  },
+  {
+   "k": "w0d",
+   "t": "debrief",
+   "sec": "Readiness",
+   "sc": "w0",
+   "h": "Debrief · readiness check",
+   "m": "Debrief · readiness"
+  },
+  {
+   "k": "tour",
+   "t": "device",
+   "sec": "Readiness",
+   "h": "Where things live: R vs X",
+   "dev": {},
+   "m": "Device tour"
+  },
+  {
+   "k": "drill",
+   "t": "device",
+   "sec": "Readiness",
+   "h": "Find it: legends off",
+   "dev": {
+    "drill": true
+   },
+   "m": "Find-it drill"
+  },
+  {
+   "k": "meet",
+   "t": "prompt",
+   "sec": "Patient",
+   "pt": "admit",
+   "l": "Bed 12 · 0800",
+   "q": "Direct admit for syncope and palpitations. Controlled AF on metoprolol. <b>Pads go on now and stay on.</b>",
+   "m": "Meet the patient"
+  },
+  {
+   "k": "pads",
+   "t": "pads",
+   "sec": "Patient",
+   "full": true,
+   "pt": "admit",
+   "h": "Pads: which one senses?",
+   "rows": [
+    [
+     "OneStep Complete senses <b>and</b> paces; Pro-Padz need ECG leads for demand pacing",
+     "NA10-104A.1 proc 3"
+    ],
+    [
+     "AP or anterolateral: both accepted",
+     "Keck practice"
+    ],
+    [
+     "Clean and dry; clip, don't shave",
+     "NA10-104A.1 proc 4"
+    ],
+    [
+     "Not over med patches, a PPM or an ICD",
+     "NA10-129B 9.a.ii"
+    ],
+    [
+     "CPR sensor on the sternum, under your hands",
+     "NASP03 §8"
+    ]
+   ],
+   "m": "Pads"
+  },
+  {
+   "k": "s1",
+   "t": "scenario",
+   "sec": "S1 · TCP",
+   "sc": "s1",
+   "m": "S1 · Dizzy, HR 38, BP 78/40"
+  },
+  {
+   "k": "s1d",
+   "t": "debrief",
+   "sec": "S1 · TCP",
+   "sc": "s1",
+   "h": "Debrief · S1",
+   "pt": "paced",
+   "m": "Debrief S1 · TCP"
+  },
+  {
+   "k": "s2",
+   "t": "scenario",
+   "sec": "S2 · Sync",
+   "sc": "s2",
+   "m": "S2 · Chest pain, BP 82/50"
+  },
+  {
+   "k": "s2d",
+   "t": "debrief",
+   "sec": "S2 · Sync",
+   "sc": "s2",
+   "h": "Debrief · S2",
+   "pt": "nsr",
+   "m": "Debrief S2 · Sync"
+  },
+  {
+   "k": "s3",
+   "t": "scenario",
+   "sec": "S3 · VF",
+   "sc": "s3",
+   "m": "S3 · Unresponsive",
+   "core": true
+  },
+  {
+   "k": "s3d",
+   "t": "debrief",
+   "sec": "S3 · VF",
+   "sc": "s3",
+   "h": "Debrief · S3",
+   "pt": "pea",
+   "m": "Debrief S3 · VF",
+   "core": true
+  },
+  {
+   "k": "s3f",
+   "t": "scenario",
+   "sec": "S3 · VF",
+   "sc": "s3f",
+   "m": "S3 · Unresponsive",
+   "full": true
+  },
+  {
+   "k": "s3fd",
+   "t": "debrief",
+   "sec": "S3 · VF",
+   "sc": "s3f",
+   "h": "Debrief · S3",
+   "pt": "vf2",
+   "m": "Debrief S3 · VF",
+   "full": true
+  },
+  {
+   "k": "s4",
+   "t": "scenario",
+   "sec": "S4 · Trap",
+   "sc": "s4",
+   "m": "S4 · Flat line?",
+   "full": true
+  },
+  {
+   "k": "s4d",
+   "t": "debrief",
+   "sec": "S4 · Trap",
+   "sc": "s4",
+   "h": "Debrief · S4",
+   "pt": "pea2",
+   "m": "Debrief S4 · Trap",
+   "full": true
+  },
+  {
+   "k": "rosc",
+   "t": "prompt",
+   "sec": "Transport",
+   "pt": "rosc",
+   "l": "1623 · ROSC",
+   "q": "The ICU bed is ready. <b>Which device travels with him?</b>",
+   "z": "The X Series: it's the transport monitor (CP3-114 3.j). Same patient, the other device.",
+   "m": "Transport"
+  },
+  {
+   "k": "r1",
+   "t": "trivia",
+   "sec": "Close",
+   "cmp": "p1",
+   "case": true,
+   "conf": true,
+   "l": "📱 Revote",
+   "q": "Unstable AF-RVR at Keck. First synchronized shock on a ZOLL?",
+   "o": [
+    [
+     "A",
+     "120 J"
+    ],
+    [
+     "B",
+     "150 J"
+    ],
+    [
+     "C",
+     "75 J"
+    ],
+    [
+     "D",
+     "200 J"
+    ]
+   ],
+   "a": 2,
+   "r": "<b>75 J</b>, the ZOLL biphasic default (NASP03 table). AHA lists 120–200 J; the provider's order sets the energy.",
+   "m": "Revote 1"
+  },
+  {
+   "k": "r2",
+   "t": "trivia",
+   "sec": "Close",
+   "cmp": "p2",
+   "case": true,
+   "conf": true,
+   "l": "📱 Revote",
+   "q": "After any shock, the R or X is in…",
+   "o": [
+    [
+     "A",
+     "Unsynchronized defib: reselect sync"
+    ],
+    [
+     "B",
+     "Still synchronized"
+    ],
+    [
+     "C",
+     "AED mode"
+    ],
+    [
+     "D",
+     "Pacer standby"
+    ]
+   ],
+   "a": 0,
+   "r": "<b>Unsynchronized defib.</b> Both devices drop sync after every shock (Operator's Guides). Reselect and see the markers.",
+   "m": "Revote 2"
+  },
+  {
+   "k": "r3",
+   "t": "trivia",
+   "sec": "Close",
+   "cmp": "p3",
+   "case": true,
+   "conf": true,
+   "l": "📱 Revote",
+   "q": "Transcutaneous pacing capture is confirmed by…",
+   "o": [
+    [
+     "A",
+     "A spike before every beat"
+    ],
+    [
+     "B",
+     "Wide QRS after each spike + a peripheral pulse"
+    ],
+    [
+     "C",
+     "A carotid pulse"
+    ],
+    [
+     "D",
+     "The patient twitching"
+    ]
+   ],
+   "a": 1,
+   "r": "<b>Wide QRS + a peripheral pulse</b> (NA10-104A.1 7f). Muscle jerk mimics a carotid pulse.",
+   "m": "Revote 3"
+  },
+  {
+   "k": "r4",
+   "t": "trivia",
+   "sec": "Close",
+   "cmp": "p4",
+   "case": true,
+   "conf": true,
+   "l": "📱 Revote",
+   "q": "At Keck, AED / Analyze mode is for…",
+   "o": [
+    [
+     "A",
+     "Everyone"
+    ],
+    [
+     "B",
+     "Rapid response only"
+    ],
+    [
+     "C",
+     "BLS-trained staff; ACLS staff use manual"
+    ],
+    [
+     "D",
+     "Transport only"
+    ]
+   ],
+   "a": 2,
+   "r": "<b>BLS-trained staff.</b> ACLS staff use manual mode (NASP03 Policy 5).",
+   "m": "Revote 4"
+  },
+  {
+   "k": "r5",
+   "t": "trivia",
+   "sec": "Close",
+   "cmp": "p5",
+   "case": true,
+   "conf": true,
+   "l": "📱 Revote",
+   "q": "The X Series shift check shows \"ready\" as…",
+   "o": [
+    [
+     "A",
+     "A green check"
+    ],
+    [
+     "B",
+     "Four beeps"
+    ],
+    [
+     "C",
+     "30J TEST OK"
+    ],
+    [
+     "D",
+     "A black hourglass in the RFU window"
+    ]
+   ],
+   "a": 3,
+   "r": "<b>The hourglass in the RFU window</b> (CP3-114 3.j). The green check is the R Series.",
+   "m": "Revote 5"
+  },
+  {
+   "k": "r6",
+   "t": "trivia",
+   "sec": "Close",
+   "cmp": "p6",
+   "case": true,
+   "conf": true,
+   "l": "📱 Revote",
+   "q": "Transcutaneous pacing pads are changed…",
+   "o": [
+    [
+     "A",
+     "Every 12 h"
+    ],
+    [
+     "B",
+     "Every 24 h only"
+    ],
+    [
+     "C",
+     "When they look dirty"
+    ],
+    [
+     "D",
+     "Every 24 h or after 2 h of continuous pacing"
+    ]
+   ],
+   "a": 3,
+   "r": "<b>q24h or after 2 h of continuous pacing</b> (NA10-104A.1 Policy 3).",
+   "m": "Revote 6"
+  },
+  {
+   "k": "tally",
+   "t": "tally",
+   "sec": "Close",
+   "h": "How did the room do?"
+  },
+  {
+   "k": "take",
+   "t": "list",
+   "sec": "Close",
+   "h": "Three things to walk out with",
+   "rows": [
+    [
+     "Reselect sync after every shock",
+     "R + X Operator's Guides"
+    ],
+    [
+     "Charge during compressions · shock in ≤ 2 min · CPR right after",
+     "NASP03 8b, §9"
+    ],
+    [
+     "Know which check proves your device is ready",
+     "CP3-114 3.h–j"
+    ]
+   ]
+  },
+  {
+   "k": "end",
+   "t": "title",
+   "sec": "Close",
+   "l": "That's the primer",
+   "h": "Validation happens at the annual ZOLL skills station.",
+   "s": "Policies: NASP03 · NA10-104A.1 · NA10-129B · CP3-114 · ZOLL R Series and X Series Operator's Guides"
+  }
+ ]
+}
