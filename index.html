@@ -213,11 +213,11 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
 <script>
 (function () {
   var CW = 'https://scottbrickner.github.io/crowd-work/';
-  var OLD = 'https://scottbrickner.github.io/crowd-warmup/';
 
   /* Sessions, grouped by topic. To add one: add an object to a topic's list.
      room: the live-voting room the deck uses (warm-ups started from the card join it).
-     segs: Genially embed links for decks that run inside Genially. */
+     gen: the Genially presentation link (primary Run for decks taught from Genially).
+     segs + base: single segments of the HTML deck, also the links pasted into the Genially embeds. */
   var TOPICS = [
     { name: 'Hemodynamics', items: [
       { title: 'PA catheter primer', href: 'pac.html', tags: ['NSS', 'ICU + stepdown'], len: '45 min', room: 'pac',
@@ -251,18 +251,18 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
                 'The critical-action checklist is formative, not a skills validation.'] }
     ]},
     { name: 'Emergency response', items: [
-      { title: 'PCO emergency response', tags: ['PCO', 'Day 1', 'Teams on', 'Genially'], len: 'Inside the deck', room: 'pco', genially: true,
+      { title: 'PCO emergency response', tags: ['PCO', 'Day 1', 'Teams on', 'Genially'], len: 'Inside the deck', room: 'pco', gen: '',
         blurb: 'Crowd-work embeds for the PCO code primer in Genially: warm-up, vibe check, team picks, ZOLL patrol and the CPR-confidence wrap.',
-        facts: 'Still served from crowd-warmup until it moves here · copy a segment link into its Genially embed',
-        base: OLD + 'crowd-warmup.html',
+        facts: 'Taught from Genially · the HTML segments are served from this site (old crowd-warmup links redirect here)',
+        base: 'pco.html',
         segs: [['#warmup', '1 · Warm-up (slide 1)'], ['#vibe', '2 · Vibe check (slides 5–7)'], ['#teams', '3 · Who you gonna call (9–11)'],
                ['#equipment', '4 · ZOLL patrol (13–15, 19–20)'], ['#wrap', '5 · Wrap + CPR confidence'], ['#all', 'Rehearse everything']] }
     ]},
     { name: 'Glycemic management', items: [
-      { title: 'NO1 glycemic management', tags: ['PCO', 'Genially'], len: 'Inside the deck', room: 'glycemic', genially: true,
+      { title: 'NO1 glycemic management', tags: ['PCO', 'Genially'], len: 'Inside the deck', room: 'glycemic', gen: '',
         blurb: 'Crowd-work embeds for the inpatient glycemic deck: pretest, targets, NPO holds, the 0200 low, callback and day-2 pre-op.',
-        facts: 'Still served from crowd-warmup until it moves here · copy a segment link into its Genially embed',
-        base: OLD + 'glycemic.html',
+        facts: 'Taught from Genially · the HTML segments are served from this site (old crowd-warmup links redirect here)',
+        base: 'glycemic.html',
         segs: [['#pretest', '1 · Meet your patient + pretest'], ['#targets', '2 · Targets round'], ['#insulin', '3 · NPO: what do you hold?'],
                ['#escalate', '4 · Revote + new orders'], ['#hypo', '5 · 0200 low'], ['#route', '6 · Treatment route'],
                ['#callback', '7 · 0215 callback'], ['#preop', '8 · Day 2 NPO pre-op'], ['#wrap', '9 · Wrap'], ['#all', 'Rehearse everything']] }
@@ -318,8 +318,11 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
         '<button class="btn ghost cpy" data-link="' + esc(abs(m.href)) + '">Copy link</button></div>';
     }
     if (m.segs) {
-      h += '<details><summary>Genially embed links</summary><div class="seg">' + m.segs.map(function (s) {
-        var u = m.base + s[0];
+      h += '<div class="act">' + (m.gen ? '<a class="btn" href="' + esc(m.gen) + '" target="_blank" rel="noopener">Run in Genially ↗</a>' +
+        '<button class="btn ghost cpy" data-link="' + esc(m.gen) + '">Copy link</button>' :
+        '<span class="facts">Genially link not added yet: run from Genially, or use a segment below.</span>') + '</div>';
+      h += '<details><summary>Run one segment alone · Genially embed links</summary><div class="seg">' + m.segs.map(function (s) {
+        var u = abs(m.base + s[0]);
         return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s[1]) + '</a><button class="btn sm ghost cpy" data-link="' + esc(u) + '">Copy</button>';
       }).join('') + '</div></details>';
     }
