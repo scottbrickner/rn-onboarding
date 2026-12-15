@@ -1,6 +1,6 @@
 """Build zoll.html (ZOLL R Series + X Series primer) from the PCO shell.
 
-    python3 tools/make_zoll.py <crowd-warmup.html> tools/zoll-deck.json zoll.html [--offline]
+    python3 tools/make_zoll.py tools/shell.html tools/zoll-deck.json zoll.html [--offline]
 
 Forked from make_pacer.py: same shell, menu, keys and live layer, Swiss Grid (KECK mode) from
 tools/pacer/pacer.css plus tools/zoll/zoll.css. Swaps in tools/zoll/controller.js (scenario + race,

@@ -1,8 +1,8 @@
 """Build pac.html (PA catheter primer) from the PCO shell.
 
-    python3 tools/make_pac.py <crowd-warmup.html> tools/pac-deck.json pac.html
+    python3 tools/make_pac.py tools/shell.html tools/pac-deck.json pac.html
 
-Moved from crowd-warmup (2026-12-13). The shell file stays in crowd-warmup; pass its path.
+Moved from crowd-warmup (2026-12-13). Shell frozen in this repo as tools/shell.html (2026-12-15).
 Live voting loads crowd-work's live.js / join.html / qrcode.js by absolute URL (window.CW_JOIN).
 
 Like make_glycemic.py: copies the PCO deck's shell, menu, keys and live layer, then

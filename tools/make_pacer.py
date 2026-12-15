@@ -1,6 +1,6 @@
 """Build pacer.html (temporary pacing primer) from the PCO shell.
 
-    python3 tools/make_pacer.py <crowd-warmup.html> tools/pacer-deck.json pacer.html [--offline]
+    python3 tools/make_pacer.py tools/shell.html tools/pacer-deck.json pacer.html [--offline]
 
 Forked from crowd-warmup's make_pac.py: copies the PCO deck's shell, menu, keys and live layer,
 restyles to Swiss Grid (KECK mode) via tools/pacer/pacer.css, swaps in tools/pacer/controller.js
