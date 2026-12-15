@@ -4,14 +4,14 @@
 
 Moved from crowd-warmup 2026-12-15. Live layer: crowd-work live.js v4 (room glycemic).
 """
-import json, sys
-src = open(sys.argv[1]).read()
-deck = json.load(open(sys.argv[2]))
-out = sys.argv[3]
-s = src
-def rep(a, b, n=1):
-    global s
-    assert s.count(a) == n, (a[:80], s.count(a)); s = s.replace(a, b)
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from deckkit import Deck, args
+
+(shell, deck_path, out), _ = args(sys.argv[1:], 2)
+deck = json.load(open(deck_path, encoding='utf-8'))
+d = Deck(shell)
+rep = d.rep
 
 rep('<title>Crowd Warm-Up</title>', '<title>Glycemic Management · NO1</title>')
 rep('<div class="kick">🩺 Emergency Response</div>', '<div class="kick">%s</div>' % deck['kick'])
@@ -61,9 +61,7 @@ css = r'''
 rep('</style></head>', css + '</style></head>')
 
 # deck JSON
-start = s.index('<script>window.DECK=')
-end = s.index('</script>', start)
-s = s[:start] + '<script>window.DECK=' + json.dumps(deck, ensure_ascii=False) + ';' + s[end:]
+d.deck_json(deck)
 
 # controller changes
 rep("var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid');",
@@ -117,7 +115,5 @@ helpers = r'''
   $('.clock').onclick=function(){ckStart(true);tick()};
 '''
 rep("  window.DECKAPI={get:", helpers + "  window.DECKAPI={get:")
-CW = 'https://scottbrickner.github.io/crowd-work/'
-rep('<script src="vendor/qrcode.js"></script><script src="live.js"></script>',
-    '<script>window.CW_JOIN=%r;</script><script src="%svendor/qrcode.js"></script><script src="%slive.js?v=4"></script>' % (CW + 'join.html', CW, CW))
-open(out, 'w').write(s)
+d.live()
+d.write(out)
