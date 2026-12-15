@@ -107,3 +107,8 @@
 .zpads figcaption{font-size:13px;font-weight:700;color:var(--ink);border-top:1px solid var(--hair);padding-top:4px}
 .zpads .rows{margin:0}
 .zpads .row{font-size:15px}
+
+/* nav: buttons never wrap; the hint gives way */
+.nav .grp{flex:none;display:flex;gap:8px}
+.nav .btn{white-space:nowrap;flex:none}
+.nav .hint{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}

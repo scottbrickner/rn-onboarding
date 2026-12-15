@@ -527,13 +527,18 @@ html,body{background:#fff}
 .zpads figcaption{font-size:13px;font-weight:700;color:var(--ink);border-top:1px solid var(--hair);padding-top:4px}
 .zpads .rows{margin:0}
 .zpads .row{font-size:15px}
+
+/* nav: buttons never wrap; the hint gives way */
+.nav .grp{flex:none;display:flex;gap:8px}
+.nav .btn{white-space:nowrap;flex:none}
+.nav .hint{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
 </style></head><body>
 <div class="stage"><div class="glow"></div>
 <div class="top"><div class="kick">ZOLL R + X primer · ICU + PCO</div><div class="pills"><span class="pill sec"></span><span class="pill tpill">45 MIN</span><span class="pill votes" style="display:none"></span><span class="pill livepill" style="display:none;cursor:pointer"></span><span class="pill count"></span></div></div>
 <div class="rail"><div class="eb"></div><div class="ix"></div><div class="tk"></div></div><div class="rdiv"></div><div class="topbar"></div><div class="pstrip"></div><div class="card"></div>
 <div class="nav">
   <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button><button class="btn pbtn">📱 Phones</button><button class="btn bbtn" title="Scoreboard (S)">🏆</button></div>
-  <div class="hint">Space/→ next · ← back · M menu · F facilitator · G clock · R/X milestone · N cue · V checklist · P phones</div>
+  <div class="hint">F facilitator · G clock · R/X lanes · N cue · V checklist · M menu · P phones</div>
   <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
 </div>
 <div class="foot">Keck Medicine of USC · Critical Care Education · ZOLL R + X primer · NASP03, NA10-104A.1, NA10-129B, CP3-114, R + X Operator's Guides · mock patient · not a skill validation</div>

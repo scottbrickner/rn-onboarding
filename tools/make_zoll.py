@@ -35,7 +35,7 @@ rep('Content: Keck Emergency Response (PCO) — activation per Keck policy; AHA 
     'Keck Medicine of USC · Critical Care Education · ZOLL R + X primer · NASP03, NA10-104A.1, NA10-129B, CP3-114, R + X Operator\'s Guides · mock patient · not a skill validation')
 rep('<div class="card"></div>', '<div class="rail"><div class="eb"></div><div class="ix"></div><div class="tk"></div></div><div class="rdiv"></div><div class="topbar"></div><div class="pstrip"></div><div class="card"></div>')
 rep('<div class="hint">Space/→ reveal · ← back · M menu · A all · P phones · S score</div>',
-    '<div class="hint">Space/→ next · ← back · M menu · F facilitator · G clock · R/X milestone · N cue · V checklist' + ('' if offline else ' · P phones') + '</div>')
+    '<div class="hint">F facilitator · G clock · R/X lanes · N cue · V checklist · M menu' + ('' if offline else ' · P phones') + '</div>')
 rep('</style></head>', rd('pacer', 'pacer.css') + rd('zoll', 'zoll.css') + '</style></head>')
 
 start = s.index('<script>window.DECK=')
