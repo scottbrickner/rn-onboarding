@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlucoStabilizer Order Review | ICU Simulation</title>
+<style>
+  :root{color-scheme:light;--ink:#283e4b;--muted:#496a7d;--line:#aebec7;--light-line:#dce6eb;--pale:#e0edf0;--navy:#234658;--teal:#3f6c63;--alert:#755334;--paper:#fff;--panel:#f3f6f7;--selected:#d7ecea}
+  *{box-sizing:border-box}
+  body{margin:0;background:#e3e9ec;color:var(--ink);font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid #176e93;outline-offset:-2px}
+  .workspace{max-width:1600px;min-height:calc(100dvh - 40px);margin:20px auto;background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+  .masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 23px;background:var(--navy);color:white}
+  .masthead h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.02em}
+  .training{padding:5px 10px;border:1px solid #8bb3b1;border-radius:5px;color:#e0f4ef;font-size:12px;white-space:nowrap}
+  .layout{display:grid;grid-template-columns:284px minmax(0,1fr);min-height:calc(100dvh - 109px)}
+  .view{background:var(--panel);border-right:1px solid var(--line);padding-bottom:20px}
+  .view h2{margin:0;padding:12px 19px;font-size:15px;background:#e7eef1;border-bottom:1px solid var(--light-line)}
+  .tree{padding:13px 10px}
+  summary{padding:6px 9px;cursor:pointer;font-weight:650;border-radius:5px}
+  summary:hover{background:#e7eef1}
+  .branch{margin-left:14px;border-left:1px solid #bacbd3;padding:2px 0 4px 7px}
+  .tree > details + details{margin-top:10px}
+  .tree details details > summary{font-size:14px}
+  .tree button{background:transparent;border:0;text-align:left;width:100%;padding:6px 8px;border-radius:5px;font-size:13px}
+  .tree .plan{background:var(--selected);border:1px solid #9abdb9;border-left:4px solid var(--teal);font-weight:700;padding:8px}
+  .tree .routine:hover,.tree .routine.is-inspected{background:#e0edf0}
+  .plan-content{min-width:0;padding:21px 22px 28px}
+  .plan-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 15px}
+  .plan-header h2{margin:0;font-size:clamp(19px,2vw,25px);line-height:1.25;letter-spacing:-.025em}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+  table{width:100%;min-width:700px;border-collapse:collapse;table-layout:fixed}
+  .offset{width:63px}.component{width:43%}.status{width:158px}
+  thead th{text-align:left;background:#f0f4f5;font-size:13px;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line)}
+  tbody .section th{text-align:left;background:var(--pale);padding:6px 12px;font-size:13px;color:var(--navy);border-block:1px solid #c8dce2}
+  td{padding:7px 12px;border-bottom:1px solid var(--light-line);vertical-align:middle;font-size:13px}
+  tbody tr:last-child td{border-bottom:0}
+  .order-row{cursor:pointer}
+  .order-row:hover,.order-row:focus-within{background:#eaf4f7}
+  .order-row.is-inspected{background:var(--selected)}
+  .order-row.is-inspected td:first-child{box-shadow:inset 3px 0 var(--teal)}
+  .order-row td:nth-child(2){padding:0}
+  .order-name{display:flex;width:100%;min-height:42px;align-items:center;justify-content:space-between;gap:8px;border:0;background:transparent;text-align:left;color:#22556f;font-weight:650;padding:8px 12px}
+  .order-name span:last-child{font-size:20px;line-height:1;color:var(--muted)}
+  .order-status{color:#315d55;font-weight:600}
+  .offset-value{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note td{padding:8px 12px 8px 22px;background:#f7fafb}
+  .note.alert td{background:#fbf3e8;color:var(--alert)}
+  .note ul{margin:0;padding-left:17px}
+  .note p{margin:0}
+  .note .note-button{padding:0;margin-bottom:4px;background:transparent;border:0;color:#22556f;text-decoration:underline;text-underline-offset:2px;font-weight:650}
+  dialog{width:min(730px,calc(100vw - 28px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:13px;color:var(--ink);box-shadow:0 18px 70px #19384859}
+  dialog::backdrop{background:#192f3d66}
+  .dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;background:var(--navy);color:white;padding:16px 19px}
+  .dialog-header p{margin:0 0 4px;color:#d5e8ed;font-size:13px}
+  .dialog-header h2{margin:0;font-size:21px;line-height:1.26}
+  .close-x{flex:0 0 33px;height:33px;background:transparent;color:white;border:1px solid #8eb1bf;border-radius:5px;font-size:23px;line-height:1}
+  .close-x:hover{background:#375c6e}
+  .dialog-body{padding:17px 19px 19px}
+  .fields{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .fields:empty{display:none}
+  .fields div{padding:9px 11px;border:1px solid var(--light-line);background:#f5f8f9;border-radius:6px}
+  dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+  dd{font-weight:650;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .comments{background:#edf5f6;border:1px solid #c7dde3;border-radius:7px;padding:11px 13px}
+  .fields:not(:empty) + .comments{margin-top:14px}
+  .comments h3{font-size:14px;margin:0 0 5px}
+  .comments p,.comments ul,.comments ol{margin:0}
+  .comments ul,.comments ol{padding-left:21px}
+  .comments li + li{margin-top:5px}
+  .dialog-footer{display:flex;justify-content:flex-end;padding:11px 19px;background:#f3f6f7;border-top:1px solid var(--light-line)}
+  .close-button{background:white;border:1px solid var(--line);border-radius:5px;padding:6px 16px;font-weight:650}
+  .close-button:hover{background:var(--pale)}
+  @media(max-width:1650px){.workspace{margin-inline:20px}}
+  @media(max-width:980px){.layout{grid-template-columns:234px minmax(0,1fr)}.plan-content{padding-inline:14px}}
+  @media(max-width:740px){.workspace{margin:8px}.layout{display:block}.view{border-right:0;border-bottom:1px solid var(--line);padding-bottom:0}.tree{padding-block:5px 8px}.tree > details + details{margin-top:0}.plan-content{padding-top:15px}.fields{grid-template-columns:1fr}}
+  @media(max-width:420px){.masthead{padding-inline:12px}.masthead h1{font-size:17px}.training{font-size:11px}}
+
+  /* Embedded-panel fit (storyboard/sim): no sideways scroll when the panel is narrow */
+  @media(max-width:1100px){
+    .workspace{margin:6px;min-height:0;border-radius:10px}
+    .masthead{padding:10px 14px}.masthead h1{font-size:18px}
+    .layout{display:block;min-height:0}
+    .view{border-right:0;border-bottom:1px solid var(--line);padding-bottom:0}
+    .view h2{padding:8px 14px}
+    .tree{padding:6px 8px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start}
+    .tree > details + details{margin-top:0}
+    .tree .plan{padding:5px 8px;width:auto}
+    .view h2{display:none}
+    .tree > details:first-of-type summary{display:none}
+    .tree > details:first-of-type .branch{margin:0;border:0;padding:0}
+    .tree summary{padding:4px 6px;font-size:13px}
+    .plan-header h2{font-size:17px}
+    .plan-content{padding:12px 12px 16px}
+    table{min-width:0}
+    .offset{width:52px}.component{width:46%}.status{width:118px}
+    td,thead th{padding:6px 8px}
+    .order-row td:nth-child(2){padding:0}
+    .order-name{padding:7px 8px;min-height:38px}
+    td{overflow-wrap:anywhere}
+  }
+  @media(max-width:620px){
+    .offset{width:40px}.status{width:84px}
+    thead th:nth-child(4),td:nth-child(4){display:none}
+    .component{width:auto}
+  }
+</style>
+</head>
+<body>
+<div class="workspace">
+  <header class="masthead">
+    <h1>ICU Orders</h1>
+    <span class="training">Simulation</span>
+  </header>
+  <div class="layout">
+    <aside class="view" aria-labelledby="view-heading">
+      <h2 id="view-heading">View</h2>
+      <div class="tree">
+        <details open>
+          <summary>Plans</summary>
+          <div class="branch">
+            <details open>
+              <summary>Medical</summary>
+              <div class="branch"><button class="plan" id="plan-selector" aria-current="page">ICU IP Insulin Therapy IV GlucoStabilizer Orders All (Initiated)</button></div>
+            </details>
+          </div>
+        </details>
+        <details id="routine-tree" open>
+          <summary>Orders</summary>
+          <div class="branch" id="routine-groups"></div>
+        </details>
+      </div>
+    </aside>
+    <main class="plan-content" id="active-plan" aria-labelledby="plan-title">
+      <header class="plan-header">
+        <h2 id="plan-title">ICU IP Insulin Therapy IV GlucoStabilizer Orders All (Initiated)</h2>
+      </header>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Plan components">
+        <table aria-labelledby="plan-title">
+          <colgroup><col class="offset"><col class="component"><col class="status"><col></colgroup>
+          <thead><tr><th scope="col">Offset</th><th scope="col">Component</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog id="order-detail" aria-labelledby="detail-title">
+  <header class="dialog-header">
+    <div><p id="detail-category"></p><h2 id="detail-title"></h2></div>
+    <form method="dialog"><button class="close-x" aria-label="Close order details" autofocus>×</button></form>
+  </header>
+  <div class="dialog-body">
+    <dl class="fields" id="detail-fields"></dl>
+    <section class="comments" id="detail-comments" aria-labelledby="comment-heading" hidden>
+      <h3 id="comment-heading"></h3>
+      <div id="comment-body"></div>
+    </section>
+  </div>
+  <footer class="dialog-footer"><form method="dialog"><button class="close-button">Close</button></form></footer>
+</dialog>
+
+<script type="application/json" id="source-data">{
+  "records": {
+    "notify-physician-provider": {
+      "title": "Notify Physician/Provider",
+      "category": "Communication Orders",
+      "fields": [
+        [
+          "Priority",
+          "Routine"
+        ],
+        [
+          "Special instructions",
+          "See order comments for instructions."
+        ]
+      ],
+      "noteTitle": "Order comment",
+      "comments": [
+        "If glucose greater than 250 mg/dL x 2 in 24 hrs",
+        "If potassium level less than 3.3 mEq/L",
+        "Insulin subcut or oral antihyperglycemic agents have NOT been discontinued",
+        "If no exogenous source of glucose/dextrose is ordered",
+        "If feeding (TPN or Enteral) is interrupted",
+        "If hypoglycemia is not resolved within 20 minutes of administering dextrose 50%",
+        "If insulin infusion exceeds 20 units/hour"
+      ],
+      "numbered": true
+    },
+    "initiate-glucostabilizer": {
+      "title": "Initiate Glucostabilizer",
+      "category": "Medications",
+      "fields": [
+        [
+          "Target blood glucose value",
+          "140–180 mg/dL"
+        ],
+        [
+          "Initial Multiplier",
+          "0.02"
+        ],
+        [
+          "Priority",
+          "Routine"
+        ],
+        [
+          "Special Instructions",
+          "Verify settings with a second RN."
+        ]
+      ],
+      "noteTitle": "Order comment",
+      "comments": [
+        "Blood Glucose POC upon initiation of Glucostabilizer and each time Glucostabilizer indicates the need.",
+        "Order STAT \"Glucose Random\" if Blood Glucose reads \"HI\" or \"LO\".",
+        "If off insulin drip for more than 1 hour, return the multiplier to the initial 0.02 setting and verify with second RN"
+      ],
+      "numbered": false
+    },
+    "regular-insulin-iv": {
+      "title": "insulin regular IV additive 100 Unit(s) + Premix NACL 0.9% 100 mL",
+      "category": "Medications",
+      "fields": [
+        [
+          "Ingredient · insulin regular IV additive",
+          "100 Unit(s), 100 mL, 1 bag, EB"
+        ],
+        [
+          "Ingredient · Premix NACL 0.9%",
+          "100 mL, 1 bag, EB"
+        ],
+        [
+          "Total volume",
+          "100 mL"
+        ],
+        [
+          "Volume dose",
+          "100 mL"
+        ],
+        [
+          "Route of administration",
+          "IV"
+        ],
+        [
+          "Freetext rate",
+          "Per Glucostabilizer"
+        ],
+        [
+          "Continuous IV",
+          "Yes"
+        ],
+        [
+          "Replace every",
+          "24 hour(s)"
+        ],
+        [
+          "Duration",
+          "30 day(s)"
+        ],
+        [
+          "Stop type",
+          "Soft Stop"
+        ]
+      ],
+      "noteTitle": "Order comment",
+      "comments": [
+        "Concentration: 1 unit/mL.",
+        "Pharmacy to discontinue all previous intravenous, subcutaneous insulin and oral antihyperglycemics agents.",
+        "If acute mental status change (no alternative obvious cause for change in mental status), turn insulin drip off and obtain STAT BMP per protocol"
+      ],
+      "numbered": false
+    },
+    "blood-glucose-monitoring-poc": {
+      "title": "Blood Glucose Monitoring POC",
+      "category": "Medications",
+      "fields": [
+        [
+          "Frequency",
+          "Q15 Min-int"
+        ],
+        [
+          "PRN Order",
+          "Yes"
+        ]
+      ],
+      "noteTitle": "Order comment",
+      "comments": [
+        "PRN blood sugar less than 71 mg/dL.",
+        "Recheck blood sugar per finger stick every 15 minutes until blood sugar is greater than or equal to 71 mg/dL."
+      ],
+      "numbered": false
+    },
+    "transition-to-subcutaneous-insulin": {
+      "title": "Transition orders",
+      "category": "Non Categorized",
+      "fields": [],
+      "noteTitle": "Transition note",
+      "comments": [
+        "Provider to initiate transition orders at morning rounds or upon patient initiating PO feeding.",
+        "Blood glucose should be within target range for greater than 4 hours before insulin infusion is discontinued.",
+        "Continue insulin infusion for 2 hours after initiation of basal subcutaneous insulin therapy."
+      ],
+      "numbered": false
+    },
+    "dextrose-50-q15-prn": {
+      "title": "glucose (Dextrose 50% injection)",
+      "category": "Medications · Q15 Min-int",
+      "fields": [
+        [
+          "Ingredient",
+          "25 gram(s), 50 mL, 1 syringe(s)"
+        ],
+        [
+          "Drug Form",
+          "Syringe"
+        ],
+        [
+          "Strength dose",
+          "25 gram(s)"
+        ],
+        [
+          "Volume dose",
+          "50 mL"
+        ],
+        [
+          "Route of administration",
+          "IV Push"
+        ],
+        [
+          "Frequency",
+          "Q15 Min-int"
+        ],
+        [
+          "PRN",
+          "Yes"
+        ],
+        [
+          "PRN reason",
+          "Other (specify in comments)"
+        ],
+        [
+          "Pharmacy order priority",
+          "Routine"
+        ],
+        [
+          "Duration",
+          "30 day(s)"
+        ],
+        [
+          "Stop type",
+          "Soft Stop"
+        ]
+      ],
+      "noteTitle": "Order comment",
+      "comments": [
+        "When Glucostabilizer not available, and blood sugar is less than 71 mg/dL. Continue until blood sugar is greater than or equal to 71 mg/dL."
+      ],
+      "numbered": false,
+      "variant": "Q15 Min-int PRN"
+    },
+    "dextrose-50-as-directed": {
+      "title": "glucose (Dextrose 50% injection)",
+      "category": "Medications · As Directed",
+      "fields": [
+        [
+          "Ingredient",
+          "25 gram(s), 50 mL, 1 syringe(s)"
+        ],
+        [
+          "Drug Form",
+          "Syringe"
+        ],
+        [
+          "Strength dose",
+          "25 gram(s)"
+        ],
+        [
+          "Volume dose",
+          "50 mL"
+        ],
+        [
+          "Route of administration",
+          "IV Push"
+        ],
+        [
+          "Frequency",
+          "As Directed"
+        ],
+        [
+          "PRN",
+          "Yes"
+        ],
+        [
+          "PRN reason",
+          "Other (specify in comments)"
+        ],
+        [
+          "Pharmacy order priority",
+          "Routine"
+        ],
+        [
+          "Duration",
+          "30 day(s)"
+        ],
+        [
+          "Stop type",
+          "Soft Stop"
+        ]
+      ],
+      "noteTitle": "Order comment",
+      "comments": [
+        "Administer dose as determined by Glucostabilizer"
+      ],
+      "numbered": false,
+      "variant": "As Directed PRN"
+    },
+    "hemoglobin-a1c": {
+      "title": "Hemoglobin A1c",
+      "category": "Laboratory",
+      "fields": [
+        [
+          "Status",
+          "Ordered (Dispatched)"
+        ],
+        [
+          "Specimen",
+          "Blood"
+        ],
+        [
+          "Priority / timing",
+          "Routine"
+        ],
+        [
+          "Collection",
+          "Nurse collect"
+        ]
+      ],
+      "comments": [],
+      "variant": "Routine"
+    },
+    "bmp-stat": {
+      "title": "Basic Metabolic Panel (BMP)",
+      "category": "Laboratory",
+      "fields": [
+        [
+          "Status",
+          "Ordered (Dispatched)"
+        ],
+        [
+          "Specimen",
+          "Blood"
+        ],
+        [
+          "Priority / timing",
+          "Stat"
+        ],
+        [
+          "Collection",
+          "Nurse collect"
+        ]
+      ],
+      "comments": [],
+      "variant": "Stat"
+    },
+    "bmp-timed": {
+      "title": "Basic Metabolic Panel (BMP)",
+      "category": "Laboratory",
+      "fields": [
+        [
+          "Status",
+          "Ordered"
+        ],
+        [
+          "Specimen",
+          "Blood"
+        ],
+        [
+          "Priority / timing",
+          "Timed Study"
+        ],
+        [
+          "Collection",
+          "Nurse collect"
+        ],
+        [
+          "Offset",
+          "+6 hr"
+        ]
+      ],
+      "comments": [],
+      "variant": "+6 hr timed study"
+    },
+    "icu-status": {
+      "title": "ICU level of care",
+      "category": "ADT/Patient Status",
+      "fields": [
+        [
+          "Order",
+          "ICU level of care"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "vital-signs": {
+      "title": "Vital signs monitoring",
+      "category": "Vital Signs",
+      "fields": [
+        [
+          "Order",
+          "Vital signs monitoring"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "cardiac-monitoring": {
+      "title": "Continuous cardiac monitoring",
+      "category": "Vital Signs",
+      "fields": [
+        [
+          "Order",
+          "Continuous cardiac monitoring"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "pulse-oximetry": {
+      "title": "Continuous pulse oximetry",
+      "category": "Vital Signs",
+      "fields": [
+        [
+          "Order",
+          "Continuous pulse oximetry"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "progressive-mobility": {
+      "title": "Progressive mobility",
+      "category": "Activity",
+      "fields": [
+        [
+          "Order",
+          "Progressive mobility"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "fall-precautions": {
+      "title": "Fall precautions",
+      "category": "Activity",
+      "fields": [
+        [
+          "Order",
+          "Fall precautions"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "strict-intake-output": {
+      "title": "Strict intake and output",
+      "category": "Patient Care",
+      "fields": [
+        [
+          "Order",
+          "Strict intake and output"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "daily-weight": {
+      "title": "Daily weight",
+      "category": "Patient Care",
+      "fields": [
+        [
+          "Order",
+          "Daily weight"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    },
+    "skin-assessment": {
+      "title": "Skin assessment",
+      "category": "Patient Care",
+      "fields": [
+        [
+          "Order",
+          "Skin assessment"
+        ],
+        [
+          "Status",
+          "Ordered"
+        ]
+      ],
+      "comments": []
+    }
+  },
+  "groups": [
+    {
+      "title": "ADT/Patient Status",
+      "notes": [
+        "Discontinue ALL previous IV or Subcutaneous Insulin orders.",
+        "Discontinue ALL oral antihyperglycemic agents."
+      ],
+      "alert": true
+    },
+    {
+      "title": "Nutrition",
+      "notes": [
+        "Verify patient is receiving some source of exogenous glucose prior to start of insulin infusion."
+      ]
+    },
+    {
+      "title": "Communication Orders",
+      "orders": [
+        [
+          "notify-physician-provider",
+          "Notify Physician/Provider",
+          "Ordered",
+          "Routine · See order comments"
+        ]
+      ]
+    },
+    {
+      "title": "Medications",
+      "orders": [
+        [
+          "initiate-glucostabilizer",
+          "Initiate Glucostabilizer",
+          "Ordered",
+          "Routine · Target 140–180 mg/dL"
+        ],
+        [
+          "regular-insulin-iv",
+          "insulin regular IV additive 100 Unit(s) + Premix NACL 0.9% 100 mL",
+          "Ordered",
+          "100 mL · IV · Per Glucostabilizer"
+        ],
+        [
+          "dextrose-50-as-directed",
+          "glucose (Dextrose 50% injection)",
+          "Ordered",
+          "50 mL · IV Push · As Directed · PRN"
+        ],
+        [
+          "dextrose-50-q15-prn",
+          "glucose (Dextrose 50% injection)",
+          "Ordered",
+          "50 mL · IV Push · Q15 Min-int · PRN"
+        ],
+        [
+          "blood-glucose-monitoring-poc",
+          "Blood Glucose Monitoring POC",
+          "Ordered",
+          "Q15 Min-int · PRN Order"
+        ]
+      ]
+    },
+    {
+      "title": "Laboratory",
+      "orders": [
+        [
+          "hemoglobin-a1c",
+          "Hemoglobin A1c",
+          "Ordered (Dispatched)",
+          "Blood · Routine · Nurse collect"
+        ],
+        [
+          "bmp-stat",
+          "Basic Metabolic Panel (BMP)",
+          "Ordered (Dispatched)",
+          "Blood · Stat · Nurse collect"
+        ],
+        [
+          "bmp-timed",
+          "Basic Metabolic Panel (BMP)",
+          "Ordered",
+          "Blood · Timed Study · Nurse collect",
+          "+6 hr"
+        ]
+      ]
+    },
+    {
+      "title": "Non Categorized",
+      "notes": [
+        "Provider to initiate transition orders at morning rounds or upon patient initiating PO feeding.",
+        "Blood glucose should be within target range for greater than 4 hours before insulin infusion is discontinued.",
+        "Continue insulin infusion for 2 hours after initiation of basal subcutaneous insulin therapy."
+      ],
+      "detail": "transition-to-subcutaneous-insulin"
+    }
+  ],
+  "routine": [
+    [
+      "ADT/Patient Status",
+      [
+        "icu-status"
+      ]
+    ],
+    [
+      "Vital Signs",
+      [
+        "vital-signs",
+        "cardiac-monitoring",
+        "pulse-oximetry"
+      ]
+    ],
+    [
+      "Activity",
+      [
+        "progressive-mobility",
+        "fall-precautions"
+      ]
+    ],
+    [
+      "Patient Care",
+      [
+        "strict-intake-output",
+        "daily-weight",
+        "skin-assessment"
+      ]
+    ]
+  ]
+}</script>
+<script>
+"use strict";
+const {records, groups, routine} = JSON.parse(document.querySelector("#source-data").textContent);
+const modal = document.querySelector("#order-detail");
+const plan = document.querySelector("#plan-selector");
+let currentTrigger;
+let selectedRow;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function list(items, ordered = false) {
+  if (items.length === 1) return element("p", items[0]);
+  const node = element(ordered ? "ol" : "ul");
+  for (const item of items) node.append(element("li", item));
+  return node;
+}
+
+function openOrder(id, trigger) {
+  const order = records[id];
+  const row = trigger.closest("tr") ?? trigger;
+  selectedRow?.classList.remove("is-inspected");
+  row.classList.add("is-inspected");
+  selectedRow = row;
+  currentTrigger = trigger;
+  document.querySelector("#detail-category").textContent = order.category;
+  document.querySelector("#detail-title").textContent = order.title;
+  const fields = document.querySelector("#detail-fields");
+  fields.replaceChildren();
+  for (const [label, value] of order.fields) {
+    const field = element("div");
+    field.append(element("dt", label), element("dd", value));
+    fields.append(field);
+  }
+  const comments = document.querySelector("#detail-comments");
+  comments.hidden = order.comments.length === 0;
+  document.querySelector("#comment-heading").textContent = order.noteTitle ?? "Order comment";
+  document.querySelector("#comment-body").replaceChildren(list(order.comments, order.numbered));
+  modal.showModal();
+}
+
+function orderButton(id, title, className) {
+  const btn = element("button", title, className);
+  btn.type = "button";
+  btn.id = id;
+  btn.setAttribute("aria-haspopup", "dialog");
+  btn.setAttribute("aria-controls", modal.id);
+  btn.addEventListener("click", () => openOrder(id, btn));
+  return btn;
+}
+
+const table = document.querySelector("table");
+for (const group of groups) {
+  const body = table.createTBody();
+  const heading = body.insertRow();
+  heading.className = "section";
+  const section = element("th", group.title);
+  section.colSpan = 4;
+  section.scope = "rowgroup";
+  heading.append(section);
+
+  if (group.notes) {
+    const row = body.insertRow();
+    row.className = group.alert ? "note alert" : "note";
+    const cell = row.insertCell();
+    cell.colSpan = 4;
+    if (group.detail) cell.append(orderButton(group.detail, records[group.detail].title, "note-button"));
+    cell.append(list(group.notes));
+    continue;
+  }
+  for (const [id, title, status, detail, offset] of group.orders) {
+    const row = body.insertRow();
+    row.className = "order-row";
+    row.dataset.orderId = id;
+    const offsetCell = row.insertCell();
+    offsetCell.className = "offset-value";
+    offsetCell.textContent = offset ?? "";
+    const button = orderButton(id, "", "order-name");
+    button.append(element("span", title));
+    const chevron = element("span", "›");
+    chevron.setAttribute("aria-hidden", "true");
+    button.append(chevron);
+    if (id.startsWith("dextrose") || id.startsWith("bmp-")) {
+      button.setAttribute("aria-label", title + ", " + records[id].variant);
+    }
+    row.insertCell().append(button);
+    const statusCell = row.insertCell();
+    statusCell.className = "order-status";
+    statusCell.textContent = status;
+    row.insertCell().textContent = detail;
+    row.addEventListener("click", (event) => {
+      if (!event.target.closest("button")) openOrder(id, button);
+    });
+  }
+}
+
+const routineGroups = document.querySelector("#routine-groups");
+for (const [category, ids] of routine) {
+  const branch = element("details");
+  branch.open = true;
+  branch.append(element("summary", category));
+  const panel = element("div", "", "branch");
+  for (const id of ids) panel.append(orderButton(id, records[id].title, "routine"));
+  branch.append(panel);
+  routineGroups.append(branch);
+}
+if (matchMedia("(max-width: 1100px)").matches) document.querySelector("#routine-tree").open = false;
+
+modal.addEventListener("close", () => currentTrigger?.focus({preventScroll: true}));
+plan.addEventListener("click", () => {
+  selectedRow?.classList.remove("is-inspected");
+  selectedRow = null;
+  document.querySelector("#active-plan").scrollIntoView({block: "nearest"});
+});
+</script>
+</body>
+</html>

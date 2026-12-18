@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IV Insulin Infusion Charting</title>
+<style>
+:root{color-scheme:light;--ink:#283e4b;--muted:#496a7d;--line:#aebec7;--soft-line:#d8e4e9;--pale:#e0edf0;--navy:#234658;--green:#3f6c63;--selected:#d7ecea;--panel:#f3f6f7;--amber:#755334;--amber-bg:#fff7e1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#e3e9ec;color:var(--ink);font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.53}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #176e93;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.workspace{max-width:1536px;margin:20px auto;min-height:calc(100dvh - 40px);background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 23px;background:var(--navy);color:white}
+.masthead h1{font-size:23px;letter-spacing:-.02em}
+.training{padding:5px 10px;border:1px solid #91b6b6;border-radius:5px;color:#e0f4ef;font-size:12px;white-space:nowrap}
+.workspace-nav{display:flex;flex-wrap:wrap;gap:5px;padding:8px 18px;background:#edf3f5;border-bottom:1px solid var(--line)}
+.workspace-nav button{border:1px solid transparent;background:transparent;border-radius:5px;padding:7px 12px;font-weight:650}
+.workspace-nav button[aria-current]{background:var(--selected);border-color:#9abdb9}
+.workspace-nav button:hover{background:var(--pale)}
+.layout{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100dvh - 172px)}
+.sidebar{background:var(--panel);border-right:1px solid var(--line)}
+.sidebar h2{font-size:14px;background:#e7eef1;border-bottom:1px solid var(--soft-line);padding:11px 15px}
+.sidebar ul{list-style:none;margin:0;padding:10px}
+.sidebar li{font-size:14px;padding:6px 9px}
+.sidebar li:has(button){padding:0}
+.sidebar button{width:100%;text-align:left;border:0;border-radius:4px;background:none;padding:6px 9px}
+.sidebar button:hover{background:var(--pale)}
+.sidebar [aria-current]{background:var(--selected);border-left:3px solid var(--green);border-radius:4px;font-weight:700}
+.chart-content{padding:20px;min-width:0}
+.chart-content > header{margin-bottom:15px}
+.chart-content h2{font-size:23px;letter-spacing:-.02em}
+.chart-content header p,.muted{color:var(--muted)}
+.infusion-card{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.infusion-heading{background:var(--pale);padding:12px 14px}
+.infusion-heading h3{font-size:16px}
+.infusion-heading p{font-size:13px;color:var(--muted)}
+.infusion-body{padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.infusion-body strong{display:block}
+.action{background:white;border:1px solid var(--line);border-radius:5px;padding:7px 12px;font-weight:650;white-space:nowrap}
+.action:hover{background:var(--pale)}
+.action.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.action.primary:hover{background:#315c70}
+.status{min-height:25px;margin:11px 0 7px;color:#315d55;font-weight:650}
+.grid-shell{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.grid-shell:focus-visible{outline-offset:0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--soft-line);vertical-align:top}
+thead th{background:#edf3f5;color:var(--muted);font-weight:700;white-space:nowrap}
+tbody tr:last-child > *{border-bottom:0}
+.history{min-width:710px}
+.data-number,.time-column{font-variant-numeric:tabular-nums}
+.quick-grid{min-width:785px;table-layout:fixed}
+.quick-grid col:first-child{width:196px}
+.quick-grid col{width:104px}
+.quick-grid thead th{font-size:12px}
+.quick-grid td,.quick-grid tbody th{border-right:1px solid var(--soft-line)}
+.quick-grid tbody th:first-child,.quick-grid thead th:first-child{position:sticky;left:0;background:white;z-index:1}
+.quick-grid .group-heading th:first-child{background:var(--pale);color:var(--navy);position:static}
+.quick-grid .order-heading th:first-child{background:#f3f8f9;position:static}
+.quick-grid .active-hour{background:#eff8f7}
+.quick-grid .chart-cell{position:relative}
+.quick-grid .chart-cell:has(.cell-editor:hover){background:#e0eff1}
+.quick-grid .cell-editor{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent}
+.quick-grid .cell-editor:focus-visible{outline-offset:-2px}
+.quick-grid .chart-cell:focus-within{background:#e0eff1}
+.quick-grid .charted-values{padding:0;margin:0;list-style:none;overflow-wrap:anywhere}
+.quick-grid .charted-values li + li{margin-top:4px}
+.quick-grid .charted-values time{display:block;color:var(--muted);font-size:11px}
+.quick-grid .units{font-size:11px;color:var(--muted);font-weight:400;display:block}
+.quick-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.quick-tools p{font-size:13px;color:var(--muted)}
+.window-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.window-tools .action{padding:4px 8px}
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:12px;color:var(--ink);box-shadow:0 18px 70px #19384859}
+dialog::backdrop{background:#192f3d66}
+.dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--navy);color:white;padding:14px 18px}
+.dialog-header h2{font-size:21px}
+.dialog-header p{color:#d7e8ee;font-size:13px}
+.close-x{background:transparent;color:white;border:1px solid #8eb1bf;border-radius:5px;font-size:21px;width:31px;height:31px;line-height:1}
+.chart-order{padding:10px 18px;background:var(--pale);border-bottom:1px solid #c5d9e0}
+.chart-order strong{display:block}
+.chart-order p{font-size:13px;color:var(--muted)}
+.doc-help{padding:10px 18px 0;font-size:13px;color:var(--muted)}
+.chart-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 13px;padding:11px 18px}
+.chart-fields label{display:flex;flex-direction:column;gap:4px;font-weight:650;font-size:13px}
+.chart-fields input,.chart-fields select,.chart-fields textarea{width:100%;min-height:36px;padding:6px 8px;background:white;border:1px solid var(--line);border-radius:5px;font-weight:400}
+.chart-fields .entry{background:var(--amber-bg)}
+.chart-fields input[readonly]{background:#edf3f5;color:var(--muted)}
+.chart-fields .full{grid-column:1/-1}
+.dose-entry{display:grid;grid-template-columns:1fr minmax(100px,.7fr);gap:6px}
+.doc-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap;padding:10px 18px;background:var(--panel);border-top:1px solid var(--soft-line)}
+.doc-message{margin:9px 18px 0;font-size:13px;color:var(--green)}
+.chart-fields [aria-invalid=true]{border:2px solid #8e402d}
+.script-notice{padding:12px 18px;background:var(--amber-bg);color:var(--amber)}
+.doc-message.error{color:#8e402d}
+.action.second-rn{margin-right:auto;border-color:var(--green);color:var(--green)}
+.action.second-rn:hover{background:var(--selected)}
+.event-detail{padding:14px 18px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.event-detail dt{font-size:12px;color:var(--muted)}
+.event-detail dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+@media(max-width:1576px){.workspace{margin-inline:20px}}
+@media(max-width:760px){.workspace{margin:8px}.layout{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line)}.sidebar ul{display:flex;gap:3px;flex-wrap:wrap}.chart-content{padding:14px}.workspace-nav{padding-inline:8px}}
+@media(max-width:440px){.masthead h1{font-size:18px}.chart-fields{grid-template-columns:1fr}.doc-actions .action{padding-inline:8px}}
+
+/* Embedded-panel fit (storyboard/sim): no sideways scroll in a narrow panel */
+@media(max-width:1100px){
+  .workspace{margin:6px;min-height:0;border-radius:10px}
+  .masthead{padding:10px 14px}.masthead h1{font-size:18px}
+  .workspace-nav{padding:6px 10px}
+  .layout{display:block;min-height:0}
+  .sidebar{border-right:0;border-bottom:1px solid var(--line)}
+  .sidebar h2{display:none}
+  .sidebar ul{display:flex;flex-wrap:wrap;gap:3px;padding:6px}
+  .sidebar li{padding:4px 8px;font-size:13px}
+  .chart-content{padding:12px}
+  .chart-content h2{font-size:19px}
+  .history{min-width:0}
+  .history th,.history td{padding:6px;overflow-wrap:anywhere}
+  .quick-grid{min-width:0}
+  .quick-grid col:first-child{width:128px}
+  .quick-grid col{width:auto}
+  .quick-grid th,.quick-grid td{padding:5px 6px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="workspace">
+  <header class="masthead"><h1>IV Insulin Infusion Charting</h1><span class="training">Simulation</span></header>
+  <p class="script-notice" id="launch-notice">To use interactive charting, download this HTML file and open it in a browser with JavaScript enabled.</p>
+  <nav class="workspace-nav" aria-label="Chart views">
+    <button type="button" id="nav-mar" aria-controls="mar" aria-current="page">MAR</button>
+    <button type="button" id="nav-quick" aria-controls="quick">Adult ICU Quick View</button>
+  </nav>
+
+  <section id="mar" class="layout" aria-labelledby="mar-heading">
+    <aside class="sidebar">
+      <h2>View</h2>
+      <ul><li>Scheduled Medications</li><li>PRN Medications</li><li aria-current="true">Continuous Infusions</li></ul>
+    </aside>
+    <main class="chart-content">
+      <header><h2 id="mar-heading" tabindex="-1">Continuous Infusions</h2></header>
+      <article class="infusion-card">
+        <div class="infusion-heading">
+          <h3>insulin regular IV additive 100 Unit(s) + Premix NACL 0.9% 100 mL</h3>
+          <p>100 mL · IV · 1 unit/mL · Rate per Glucostabilizer</p>
+        </div>
+        <div class="infusion-body">
+          <div><strong id="infusion-status">No bag charted</strong><span class="muted" id="infusion-summary"></span></div>
+          <button type="button" class="action primary" id="mar-action">Begin Bag</button>
+        </div>
+      </article>
+      <p id="mar-feedback" class="status" role="status" aria-live="polite"></p>
+      <div class="grid-shell" tabindex="0" role="region" aria-label="Signed infusion history">
+        <table class="history" aria-label="Signed infusion history">
+          <thead><tr><th scope="col">Performed date / time</th><th scope="col">Action</th><th scope="col">Bag #</th><th scope="col">Site</th><th scope="col">Rate</th><th scope="col">Dose</th><th scope="col">Witness / Co-signer</th></tr></thead>
+          <tbody id="mar-history"></tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <section id="quick" class="layout" aria-labelledby="quick-heading" hidden>
+    <aside class="sidebar">
+      <h2>Adult ICU Quick View</h2>
+      <ul id="quick-sections">
+        <li><button type="button" data-group="patient-tracking">Patient Tracking</button></li>
+        <li><button type="button" data-group="vital-signs">Vital Signs</button></li>
+        <li><button type="button" data-group="hemodynamic-measures">Hemodynamic Measures</button></li>
+        <li><button type="button" data-group="iv-drips" aria-current="true">IV Drips</button></li>
+        <li><button type="button" data-group="pain-assessment">Universal Pain Assessment</button></li>
+      </ul>
+    </aside>
+    <main class="chart-content">
+      <header><h2 id="quick-heading" tabindex="-1">Adult ICU Quick View</h2></header>
+      <div class="quick-tools">
+        <div class="window-tools">
+          <button class="action" type="button" id="earlier-hours" aria-label="Show earlier chart hours">‹</button>
+          <p id="chart-window" aria-live="polite"></p>
+          <button class="action" type="button" id="later-hours" aria-label="Show later chart hours">›</button>
+        </div>
+      </div>
+      <p class="muted" id="quick-instruction">Click a Rate or insulin regular dose cell in IV Drips to open charting for that time column.</p>
+      <p id="quick-feedback" class="status" role="status" aria-live="polite"></p>
+      <div class="grid-shell" id="quick-scroll" tabindex="0" role="region" aria-label="ICU flowsheet">
+        <table class="quick-grid" id="quick-table" aria-label="Adult ICU Quick View flowsheet"></table>
+      </div>
+    </main>
+  </section>
+</div>
+
+<dialog id="chart-dialog" aria-labelledby="doc-title">
+  <header class="dialog-header">
+    <div><p id="doc-context"></p><h2 id="doc-title"></h2></div>
+    <button type="button" class="close-x" aria-label="Close charting" id="close-chart-dialog">×</button>
+  </header>
+  <div class="chart-order">
+    <strong>insulin regular IV additive 100 Unit(s) + Premix NACL 0.9% 100 mL</strong>
+    <p>100 mL · IV · 1 unit/mL · Rate per Glucostabilizer</p>
+  </div>
+  <p class="doc-help" id="doc-help"></p>
+  <div id="chart-form">
+    <p class="doc-message" id="doc-message" role="status" aria-live="polite" hidden></p>
+    <div class="chart-fields">
+      <label>Performed date <input name="date" type="date" required></label>
+      <label>Performed time (PST) <input name="time" type="time" required></label>
+      <label>Performed by <input name="performer" type="text" required maxlength="70"></label>
+      <label id="witness-field">Witnessed by <input class="entry" name="witness" type="text" maxlength="70"></label>
+      <label>Bag # <input name="bag" type="number" min="1" step="1" required></label>
+      <label>Site <input class="entry" name="site" type="text" list="sample-sites" maxlength="70" required></label>
+      <datalist id="sample-sites"><option value="Left forearm PIV"><option value="Right forearm PIV"><option value="Central line"></datalist>
+      <label id="volume-field">Volume (mL) <input name="volume" type="number" min="0.01" step="any"></label>
+      <label>Rate (mL/hr) <input class="entry" name="rate" type="number" min="0" step="any" required></label>
+      <div class="dose-entry full">
+        <label>insulin regular (Myxredlin) Dose <input class="entry" name="dose" type="number" min="0" step="any" required></label>
+        <label>Dose unit
+          <select class="entry" name="unit" required><option value="">Select unit</option><option value="units/hr">units/hr</option></select>
+        </label>
+      </div>
+      <label class="full">Comment <textarea name="comment" rows="2" maxlength="300"></textarea></label>
+      <label class="full" id="cosigner-field" hidden>Co-signed by
+        <input class="entry" name="cosigner" type="text" maxlength="70" autocomplete="off" disabled>
+      </label>
+    </div>
+    <footer class="doc-actions">
+      <button type="button" class="action second-rn" id="get-second-rn">Get Second RN Verification</button>
+      <button type="button" class="action" id="cancel-chart">Cancel</button>
+      <button type="button" class="action" id="apply-chart">Apply</button>
+      <button type="button" class="action primary" id="sign-chart">Sign</button>
+      <button type="button" class="action primary" id="cosign-chart" hidden>Co-sign</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog id="result-dialog" aria-labelledby="result-title">
+  <header class="dialog-header">
+    <div><p>Signed IV infusion entry</p><h2 id="result-title"></h2></div>
+    <button type="button" class="close-x" id="close-signed-entry" aria-label="Close signed entry">×</button>
+  </header>
+  <dl id="result-detail" class="event-detail"></dl>
+  <div class="doc-actions"><button type="button" class="action" id="dismiss-signed-entry">Close</button></div>
+</dialog>
+
+<script>
+"use strict";
+
+const scenarioDate = "2026-12-18";
+const scenarioStart = scenarioDate + "T08:10";
+const hourCount = 6;
+const events = [];
+const records = {
+  "patient-tracking": ["Patient Tracking", [["ICU Patient", ""]]],
+  "vital-signs": ["Vital Signs", [["Heart Rate Monitored", "bpm"], ["Mean Arterial Pressure", "mmHg"], ["SpO2", "%"], ["Gluc by Nursing", "mg/dL"]]],
+  "hemodynamic-measures": ["Hemodynamic Measures", [["CO/CI", "L/min · L/min/m²"], ["SvO2", "%"]]],
+  "pain-assessment": ["Universal Pain Assessment", [["Pain Intensity", ""]]],
+};
+const infusionTitle = "insulin regular IV additive 100 Unit(s) + Premix NACL 0.9% 100 mL";
+const get = (id) => document.getElementById(id);
+const chartDialog = get("chart-dialog");
+const chartForm = get("chart-form");
+const fields = Object.fromEntries([...chartForm.querySelectorAll("[name]")].map((field) => [field.name, field]));
+const signingFields = {
+  date: "Performed date", time: "Performed time", performer: "Performed by",
+  witness: "Witnessed by", bag: "Bag #", site: "Site", volume: "Volume",
+  rate: "Rate", dose: "Insulin dose", unit: "Dose unit",
+};
+const resultDialog = get("result-dialog");
+const state = { view: "mar", startHour: scenarioDate + "T08:00", action: "Begin Bag", draft: null, awaitingCosign: false };
+let chartTrigger, resultTrigger;
+
+function element(tag, text = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function shiftHour(timestamp, hours) {
+  const clock = new Date(timestamp + "Z");
+  clock.setUTCHours(clock.getUTCHours() + hours, 0, 0, 0);
+  return clock.toISOString().slice(0,16);
+}
+
+function displayDate(iso) {
+  const [year, month, day] = iso.slice(0,10).split("-");
+  return month + "/" + day + "/" + year;
+}
+
+function currentBag() {
+  return events.find((entry) => entry.action === "Begin Bag");
+}
+
+function latestEntry() {
+  return events.at(-1);
+}
+
+function displayTimestamp(timestamp) {
+  return displayDate(timestamp) + " " + timestamp.slice(11) + " PST";
+}
+
+function feedback(view, message) {
+  get(view + "-feedback").textContent = message;
+}
+
+function showView(view, moveFocus = true) {
+  state.view = view;
+  for (const name of ["mar", "quick"]) {
+    get(name).hidden = name !== view;
+    const nav = get("nav-" + name);
+    if (name === view) nav.setAttribute("aria-current", "page");
+    else nav.removeAttribute("aria-current");
+  }
+  if (view === "quick") renderQuick();
+  if (moveFocus) get(view + "-heading").focus();
+}
+
+const SECOND_RN = "Jordan Lee, RN";
+function syncSecondRn() {
+  const btn = get("get-second-rn");
+  const isStart = state.action === "Begin Bag";
+  btn.hidden = !(isStart || state.awaitingCosign);
+  btn.textContent = isStart ? "Get Second RN Verification" : "Get Second RN Co-sign";
+}
+function getSecondRn() {
+  if (state.action === "Begin Bag") {
+    fields.witness.value = SECOND_RN;
+    fields.witness.removeAttribute("aria-invalid");
+    chartMessage(SECOND_RN + " verified the bag, pump and order at the bedside. Review the entry, then select Sign.");
+    get("sign-chart").focus();
+  } else if (state.awaitingCosign) {
+    fields.cosigner.value = SECOND_RN;
+    chartMessage(SECOND_RN + " independently verified the new rate. Select Co-sign to finish charting.");
+    get("cosign-chart").focus();
+  }
+}
+function clearStage() {
+  state.draft = null;
+  state.awaitingCosign = false;
+  fields.cosigner.value = "";
+  fields.cosigner.disabled = true;
+  get("cosigner-field").hidden = true;
+  get("cosign-chart").hidden = true;
+  get("sign-chart").hidden = false;
+  get("apply-chart").disabled = false;
+  for (const name of Object.keys(signingFields)) fields[name].removeAttribute("aria-invalid");
+  const message = get("doc-message");
+  message.hidden = true;
+  message.classList.remove("error");
+  message.textContent = "";
+  syncSecondRn();
+}
+
+function chartMessage(text, error = false) {
+  const message = get("doc-message");
+  message.hidden = false;
+  message.classList.toggle("error", error);
+  message.textContent = text;
+}
+
+function openChart(action, trigger, time = "") {
+  const bag = currentBag();
+  if (action === "Rate Change" && !bag) {
+    feedback("quick", "Sign the Begin Bag entry in the MAR before charting a rate change.");
+    return;
+  }
+  chartTrigger = trigger;
+  state.action = action;
+  for (const field of Object.values(fields)) field.value = "";
+  clearStage();
+  const isStart = action === "Begin Bag";
+  const suggestedTime = time || (isStart ? scenarioStart : shiftHour(latestEntry().timestamp, 1));
+  fields.date.value = suggestedTime.slice(0,10);
+  fields.time.value = suggestedTime.slice(11);
+  fields.performer.value = "Simulation RN";
+  get("witness-field").hidden = !isStart;
+  fields.witness.disabled = !isStart;
+  fields.witness.required = isStart;
+  get("volume-field").hidden = !isStart;
+  fields.volume.disabled = !isStart;
+  fields.volume.required = isStart;
+  fields.volume.value = isStart ? "100" : "";
+  fields.bag.value = isStart ? "1" : bag.bag;
+  fields.bag.readOnly = !isStart;
+  fields.site.value = isStart ? "" : bag.site;
+  fields.site.readOnly = !isStart;
+  fields.unit.value = isStart ? "units/hr" : bag.unit;
+  get("doc-help").textContent = isStart
+    ? "Enter the witness, IV site, and scenario-supplied rate and dose. Select Sign to post Begin Bag and open IV Drips."
+    : "Enter the scenario-supplied rate and dose. Select Sign, then have a second nurse co-sign.";
+  get("doc-title").textContent = action;
+  get("doc-context").textContent = isStart ? "MAR / Continuous Infusions" : "Adult ICU Quick View / IV Drips";
+  syncSecondRn();
+  chartDialog.showModal();
+  (isStart ? fields.witness : fields.rate).focus();
+}
+
+function fieldValue(name) {
+  return fields[name].value.trim();
+}
+
+function readEntry() {
+  const missing = [];
+  const invalid = [];
+  for (const name of Object.keys(signingFields)) {
+    const field = fields[name];
+    if (field.disabled) continue;
+    field.removeAttribute("aria-invalid");
+    if (field.validity.badInput) invalid.push(name);
+    else if (field.required && !fieldValue(name)) missing.push(name);
+    else if (!field.validity.valid) invalid.push(name);
+  }
+  const problems = [...missing, ...invalid];
+  if (problems.length) {
+    for (const name of problems) fields[name].setAttribute("aria-invalid", "true");
+    const descriptions = [];
+    if (missing.length) descriptions.push("Complete the required fields " + missing.map((name) => signingFields[name]).join(", ") + ".");
+    if (invalid.length) descriptions.push("Check the value in " + invalid.map((name) => signingFields[name]).join(", ") + ".");
+    chartMessage(descriptions.join(" "), true);
+    fields[problems[0]].focus();
+    return null;
+  }
+  const timestamp = fieldValue("date") + "T" + fieldValue("time");
+  if (state.action === "Rate Change" && timestamp < currentBag().timestamp) {
+    chartMessage("Enter a rate-change time at or after the signed Begin Bag time.", true);
+    fields.time.setAttribute("aria-invalid", "true");
+    fields.time.focus();
+    return null;
+  }
+  return {
+    timestamp, action: state.action, performer: fieldValue("performer"), witness: fieldValue("witness"),
+    bag: fieldValue("bag"), site: fieldValue("site"), volume: fieldValue("volume"), rate: fieldValue("rate"),
+    dose: fieldValue("dose"), unit: fieldValue("unit"), comment: fieldValue("comment"),
+  };
+}
+
+function applyEntry() {
+  if (!state.awaitingCosign && readEntry()) {
+    chartMessage("Entry checked and ready to sign.");
+    get("sign-chart").focus();
+  }
+}
+
+function signEntry() {
+  if (!chartDialog.open || state.awaitingCosign) return;
+  const entry = readEntry();
+  if (!entry) return;
+  if (entry.action === "Begin Bag") {
+    recordEntry(entry);
+    return;
+  }
+  state.draft = entry;
+  state.awaitingCosign = true;
+  get("apply-chart").disabled = true;
+  get("sign-chart").hidden = true;
+  get("cosigner-field").hidden = false;
+  fields.cosigner.disabled = false;
+  get("cosign-chart").hidden = false;
+  syncSecondRn();
+  chartMessage("Primary signature recorded. Select Get Second RN Co-sign (or enter the co-signer), then Co-sign.");
+  get("get-second-rn").focus();
+}
+
+function cosignEntry() {
+  if (!state.awaitingCosign || !state.draft) return;
+  const cosigner = fieldValue("cosigner");
+  if (!cosigner || cosigner.toLowerCase() === state.draft.performer.toLowerCase()) {
+    chartMessage("Enter the name of a co-signer other than the primary signer.", true);
+    fields.cosigner.focus();
+    return;
+  }
+  recordEntry({...state.draft, cosigner});
+}
+
+function recordEntry(item) {
+  events.push(item);
+  events.sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+  const hour = shiftHour(item.timestamp, 0);
+  if (item.action === "Begin Bag" || hour < state.startHour) state.startHour = hour;
+  else if (hour >= shiftHour(state.startHour, hourCount)) state.startHour = shiftHour(hour, 1 - hourCount);
+  chartDialog.close();
+  renderMar();
+  renderQuick();
+  if (item.action === "Begin Bag") {
+    showView("quick");
+    get("quick-scroll").scrollIntoView({block:"nearest"});
+  }
+  const status = item.cosigner ? " co-signed" : " signed";
+  const notice = item.action + status + " at " + item.timestamp.slice(11) + " PST.";
+  feedback("mar", notice);
+  feedback("quick", notice);
+}
+
+function openResult(entry, trigger) {
+  resultTrigger = trigger;
+  get("result-title").textContent = entry.action + " · " + displayTimestamp(entry.timestamp);
+  const rows = [
+    ["Performed by", entry.performer], ["Witnessed by", entry.witness], ["Co-signed by", entry.cosigner], ["Bag #", entry.bag],
+    ["Site", entry.site], ["Volume", entry.volume && entry.volume + " mL"],
+    ["Rate", entry.rate + " mL/hr"], ["Dose", entry.dose + " " + entry.unit], ["Comment", entry.comment],
+  ];
+  const cells = rows.filter(([, value]) => value).map(([label, value]) => {
+    const field = element("div");
+    field.append(element("dt", label), element("dd", value));
+    return field;
+  });
+  get("result-detail").replaceChildren(...cells);
+  resultDialog.showModal();
+}
+
+function renderMar() {
+  const history = get("mar-history");
+  history.replaceChildren();
+  const latest = latestEntry();
+  get("infusion-status").textContent = latest ? "Bag " + latest.bag + " charted" : "No bag charted";
+  get("infusion-summary").textContent = latest ? "Latest signed entry · " + latest.rate + " mL/hr · " + latest.dose + " " + latest.unit : "";
+  get("mar-action").textContent = latest ? "Open IV Drips" : "Begin Bag";
+  if (!latest) {
+    const cell = history.insertRow().insertCell();
+    cell.colSpan = 7;
+    cell.textContent = "No signed entries";
+    return;
+  }
+  for (const item of events) {
+    const row = history.insertRow();
+    row.insertCell().textContent = displayTimestamp(item.timestamp);
+    const button = element("button", item.action, "action");
+    button.type = "button";
+    button.addEventListener("click", () => openResult(item, button));
+    row.insertCell().append(button);
+    for (const value of [item.bag, item.site, item.rate + " mL/hr", item.dose + " " + item.unit, item.cosigner || item.witness || "—"]) {
+      row.insertCell().textContent = value;
+    }
+  }
+}
+
+function quickGroup(table, id, count) {
+  const body = table.createTBody();
+  body.id = id;
+  const row = body.insertRow();
+  row.className = "group-heading";
+  const heading = element("th", id === "iv-drips" ? "IV Drips" : records[id][0]);
+  heading.scope = "rowgroup";
+  heading.colSpan = count + 1;
+  row.append(heading);
+  return body;
+}
+
+function addQuickRow(body, label, unit) {
+  const row = body.insertRow();
+  const title = element("th", label);
+  title.scope = "row";
+  if (unit) title.append(element("span", unit, "units"));
+  row.append(title);
+  return row;
+}
+
+function hourCell(row, hour) {
+  const cell = row.insertCell();
+  if (events.some((item) => item.timestamp.slice(0,13) === hour.slice(0,13))) cell.classList.add("active-hour");
+  return cell;
+}
+
+function entryList(inHour, key) {
+  const list = element("ul", "", "charted-values");
+  for (const item of inHour) {
+    const value = item[key] + (key === "rate" ? " mL/hr" : key === "dose" ? " " + item.unit : "");
+    const li = element("li");
+    const stamp = element("time", item.timestamp.slice(11));
+    stamp.dateTime = item.timestamp;
+    li.append(element("span", value), stamp);
+    list.append(li);
+  }
+  return list;
+}
+
+function renderQuick() {
+  const table = get("quick-table");
+  table.replaceChildren();
+  const hourStarts = Array.from({length: hourCount}, (_, i) => shiftHour(state.startHour, i));
+  const columnGroup = element("colgroup");
+  for (let i = 0; i <= hourCount; i++) columnGroup.append(element("col"));
+  table.append(columnGroup);
+  const heading = table.createTHead().insertRow();
+  const initial = element("th", "Flowsheet item");
+  initial.scope = "col";
+  heading.append(initial);
+  for (const start of hourStarts) {
+    const th = element("th", start.slice(11) + "–" + start.slice(11,13) + ":59", "time-column");
+    th.scope = "col";
+    if (start.slice(11) === "00:00") th.append(element("span", displayDate(start), "units"));
+    heading.append(th);
+  }
+  for (const id of ["patient-tracking","vital-signs","hemodynamic-measures","iv-drips","pain-assessment"]) {
+    const body = quickGroup(table, id, hourCount);
+    if (id !== "iv-drips") {
+      for (const [label, unit] of records[id][1]) {
+        const row = addQuickRow(body, label, unit);
+        for (const hour of hourStarts) hourCell(row, hour);
+      }
+      continue;
+    }
+    const drug = addQuickRow(body, infusionTitle, "1 unit/mL");
+    drug.className = "order-heading";
+    drug.cells[0].colSpan = hourCount + 1;
+    for (const [key, label, unit] of [["site","Site",""],["rate","Rate","mL/hr"],["dose","insulin regular","units/hr"]]) {
+      const row = addQuickRow(body, label, unit);
+      for (const hour of hourStarts) {
+        const cell = hourCell(row, hour);
+        const inHour = events.filter((item) => item.timestamp.slice(0,13) === hour.slice(0,13));
+        const values = inHour.length ? entryList(inHour, key) : null;
+        if (values) cell.append(values);
+        const start = currentBag()?.timestamp;
+        if ((key === "rate" || key === "dose") && start && hour.slice(0,13) >= start.slice(0,13)) {
+          cell.classList.add("chart-cell");
+          const button = element("button", "", "cell-editor");
+          button.type = "button";
+          button.id = "edit-" + key + "-" + hour.replace(/[^0-9]/g, "");
+          button.setAttribute("aria-haspopup", "dialog");
+          button.setAttribute("aria-controls", "chart-dialog");
+          const existing = inHour.map((item) => item.timestamp.slice(11) + " " + item[key] + " " + unit).join(", ");
+          button.setAttribute("aria-label", label + ", " + displayTimestamp(hour) + (existing ? ", charted values " + existing : ", empty") + ". Open infusion charting.");
+          button.addEventListener("click", () => {
+            openChart("Rate Change", button, inHour.at(-1)?.timestamp || hour);
+          });
+          cell.append(button);
+        }
+      }
+    }
+  }
+  get("chart-window").textContent = displayDate(hourStarts[0]) + " · " + hourStarts[0].slice(11)
+    + " to " + hourStarts.at(-1).slice(11,13) + ":59 PST"
+    + (hourStarts[0].slice(0,10) !== hourStarts.at(-1).slice(0,10) ? " · " + displayDate(hourStarts.at(-1)) : "");
+  get("quick-instruction").hidden = !currentBag();
+  if (!currentBag()) feedback("quick", "Sign Begin Bag in the MAR to enable rate-change charting.");
+}
+
+get("nav-mar").addEventListener("click", () => showView("mar"));
+get("nav-quick").addEventListener("click", () => showView("quick"));
+get("mar-action").addEventListener("click", (event) => {
+  if (currentBag()) showView("quick");
+  else openChart("Begin Bag", event.currentTarget);
+});
+get("earlier-hours").addEventListener("click", () => {
+  state.startHour = shiftHour(state.startHour, -hourCount);
+  renderQuick();
+});
+get("later-hours").addEventListener("click", () => {
+  state.startHour = shiftHour(state.startHour, hourCount);
+  renderQuick();
+});
+get("quick-sections").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-group]");
+  if (!button) return;
+  get("quick-sections").querySelector("[aria-current]")?.removeAttribute("aria-current");
+  button.setAttribute("aria-current", "true");
+  get(button.dataset.group).scrollIntoView({block:"nearest", inline:"nearest"});
+});
+get("close-chart-dialog").addEventListener("click", () => chartDialog.close());
+get("cancel-chart").addEventListener("click", () => chartDialog.close());
+chartForm.addEventListener("input", (event) => {
+  if (event.target !== fields.cosigner) clearStage();
+});
+get("sign-chart").addEventListener("click", signEntry);
+get("apply-chart").addEventListener("click", applyEntry);
+get("cosign-chart").addEventListener("click", cosignEntry);
+get("get-second-rn").addEventListener("click", getSecondRn);
+get("close-signed-entry").addEventListener("click", () => resultDialog.close());
+get("dismiss-signed-entry").addEventListener("click", () => resultDialog.close());
+chartDialog.addEventListener("close", () => {
+  clearStage();
+  if (state.view === "quick" && chartTrigger === get("mar-action")) return;
+  const trigger = chartTrigger?.isConnected ? chartTrigger : get(chartTrigger?.id);
+  (trigger ?? get(state.view === "quick" ? "quick-scroll" : "mar-action")).focus({preventScroll:true});
+});
+resultDialog.addEventListener("close", () => resultTrigger?.focus({preventScroll:true}));
+renderMar();
+renderQuick();
+get("launch-notice").hidden = true;
+</script>
+</body>
+</html>

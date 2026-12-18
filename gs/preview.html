@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlucoStabilizer live class · preview</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--primary:#3E5A73;--ink:#17212B;--dim:#5C6874;--rule:#C5CDD5;--bg:#E9EEF3;--font:'Source Sans 3','Source Sans Pro','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.4 var(--font);color:var(--ink)}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid var(--rule);border-top:5px solid var(--primary)}
+header h1{font-size:18px;margin:0}
+header p{margin:0;color:var(--dim);font-size:14px;flex:1;min-width:260px}
+header button{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.wrap{display:grid;grid-template-columns:1fr;gap:18px;padding:14px 18px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.proj{background:#fff;border:1px solid var(--rule);border-radius:8px;overflow:hidden;height:900px}
+.proj iframe{width:100%;height:100%;border:0;display:block}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,330px);gap:16px}
+.phone{background:#111;border-radius:28px;padding:10px;height:690px}
+.phone iframe{width:100%;height:100%;border:0;border-radius:18px;background:#fff;display:block}
+.phone .wait{color:#cfd8e0;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>GlucoStabilizer live class · preview</h1>
+  <p>Rehearsal mode in one browser. Click <b>Start a room</b> on the projector; the three phones below join by themselves. On the phones, use <b>Primary RN</b> and <b>Second RN</b> at the bottom. Scanning here: type a card number (01–30).</p>
+  <button type="button" id="reset">Start over</button>
+</header>
+<div class="wrap">
+  <section><div class="lbl">Projector (facilitator screen)</div><div class="proj"><iframe id="proj" src="live.html?mock" title="Projector screen"></iframe></div></section>
+  <section><div class="lbl">Phones</div><div class="phones" id="phones"></div></section>
+</div>
+<script>
+const names=['Phone 1 · try Primary RN','Phone 2 · try Second RN','Phone 3 · the group'], pids=['preview-p1','preview-p2','preview-p3'];
+const box=document.getElementById('phones');
+box.innerHTML=names.map((n,i)=>`<div><div class="lbl">${n}</div><div class="phone" id="ph${i}"><div class="wait">Waiting for the projector to start a room…</div></div></div>`).join('');
+let joined=null;
+function latestRoom(){ try{ const d=JSON.parse(localStorage.getItem('gsmock')||'{}'); const r=Object.entries(d.rooms||{}); if(!r.length) return null; r.sort((a,b)=>(b[1].created||b[1].t)-(a[1].created||a[1].t)); return r[0][0]; }catch(e){ return null; } }
+function syncPhones(){
+  let code=null; try{ code=(document.getElementById('proj').contentWindow.location.hash||'').replace('#',''); }catch(e){}
+  if(!/^[A-Z0-9]{4}$/.test(code||'')) code=null;
+  if(code&&code!==joined){ joined=code; pids.forEach((p,i)=>{ document.getElementById('ph'+i).innerHTML=`<iframe title="${names[i]}" src="join.html?mock&pid=${p}#${code}" allow="camera"></iframe>`; }); }
+}
+setInterval(syncPhones,700);
+document.getElementById('reset').addEventListener('click',()=>{ try{ Object.keys(localStorage).filter(k=>/^gs/.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){} location.reload(); });
+</script>
+</body>
+</html>
