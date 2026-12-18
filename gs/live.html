@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlucoStabilizer live class · facilitator</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#3E5A73;--tint:#EEF2F6;--ink:#17212B;--body:#2A3642;--dim:#66727F;--faint:#9AA3AC;--hair:#D9DEE3;--rule:#C5CDD5;--bg:#F7F9FB;
+--good:#2D7D61;--good-t:#E8F3EE;--caution:#A66F00;--caution-t:#FFF1D6;--info:#2F6F9F;--info-t:#E6F0F7;--danger:#B23A3A;--danger-t:#F6E4E2;
+--gs:#0E2A5C;--gs-sky:#CFE6F7;--font:'Source Sans 3','Source Sans Pro','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.45 var(--font)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer}
+</style>
+<style>
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid var(--rule);border-top:6px solid var(--primary)}
+.top h1{font:800 17px/1.1 Montserrat,var(--font);color:var(--ink);margin:0}
+.top .note{font-size:12.5px;color:var(--dim)}
+.nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav button{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:7px 14px;font-weight:600;min-height:40px}
+.nav button.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav .count{font-weight:700;color:var(--dim);font-size:13px;padding:0 6px}
+.reviewbar{background:var(--caution-t);color:#6b4a00;font-size:12.5px;padding:5px 18px}
+</style>
+<style>
+.frame{max-width:1240px;margin:0 auto;padding:12px 16px 30px}
+.pt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:13px;color:var(--dim);padding:6px 2px}
+.pt b{font-family:Montserrat,var(--font);font-weight:800;color:var(--ink);font-size:14px}
+.rail{display:flex;gap:4px;margin:4px 0 10px;flex-wrap:wrap}
+.rail span{flex:1 1 90px;font-size:11.5px;font-weight:700;padding:5px 6px;border-radius:5px;background:#fff;border:1px solid var(--hair);color:var(--faint);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail span.done{background:var(--good-t);border-color:var(--good-t);color:var(--good)}
+.rail span.on{background:var(--info);border-color:var(--info);color:#fff}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.chip{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:7px 10px;text-align:left}
+.chip .k{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.chip .v{font-size:20px;font-weight:900;color:var(--ink);line-height:1.15}
+.chip .s{font-size:12px;color:var(--dim)}
+.chip.focus{border-color:var(--info);box-shadow:inset 0 0 0 1px var(--info)}
+.chip.ok .v{color:var(--good)} .chip.bad{background:var(--danger-t);border-color:var(--danger)} .chip.bad .v{color:var(--danger)}
+@media (max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.work{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--hair);border-left:5px solid var(--info);border-radius:6px;padding:12px 14px}
+.card .where{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--info)}
+.card h2{margin:2px 0 8px;font-size:20px;color:var(--ink);line-height:1.2}
+.card ol{margin:0;padding-left:20px}
+.card li{margin:4px 0}
+.card li.d{color:var(--good)} .card li.d::marker{content:'✓  '}
+.why{margin-top:10px;border-top:1px solid var(--hair);padding-top:8px;font-size:13.5px}
+.why b{color:var(--ink)} .ref{color:var(--dim);font-size:12px}
+.design{margin-top:10px;background:var(--caution-t);border-radius:4px;padding:7px 9px;font-size:12.5px;color:#6b4a00}
+.design b{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase}
+.panel{background:#fff;border:1px solid var(--hair);border-radius:6px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--tint);border-bottom:1px solid var(--hair)}
+.ph b{color:var(--ink)} .ph .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+.pb{padding:14px}
+.adv{margin-top:8px;font-size:12px;color:var(--dim)}
+</style>
+<style>
+/* Mock panels */
+.gm{max-width:300px;margin:4px auto;background:linear-gradient(#eef2f4,#e2e8eb);border:2px solid #c3ced4;border-radius:28px;padding:16px 16px 22px;text-align:center}
+.gm-name{font-weight:700;letter-spacing:.18em;color:#283e4b;font-size:13px;margin-bottom:10px}
+.gm-bezel{background:#263640;border-radius:12px;padding:16px}
+.gm-scr{background:#f3f7f8;border-radius:4px;text-align:left;overflow:hidden}
+.gm-h{background:#496a7d;color:#fff;font-weight:700;padding:8px 10px}
+.gm-b{padding:10px}
+.gm-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:13px}
+.gm-k{font-size:10.5px;font-weight:700;color:#496a7d;letter-spacing:.04em}
+.gm-pill{background:#dcebe5;color:#2d6a55;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+.gm-val{background:#dfeaee;border:1px solid #c8dbe2;border-radius:8px;padding:8px 10px;margin-top:8px}
+.gm-val span{font-family:Consolas,monospace;font-weight:700;font-size:46px;color:#22323c;line-height:1}
+.gm-val em{font-style:normal;font-weight:700;color:#283e4b;margin-left:8px}
+.gm-line{border-bottom:1px solid #c8d4da;height:14px}
+.gm-nav{display:flex;justify-content:space-between;margin-top:10px}
+.gm-nav span{border:1px solid #9fb3bd;border-radius:6px;padding:4px 12px;background:#fff}
+.gm-nav .gm-ok{background:#dfeaee;font-weight:700;padding:4px 26px;box-shadow:0 0 0 3px rgba(47,111,159,.35)}
+.gm-glu{display:inline-block;margin-top:12px;background:#496a7d;color:#fff;font-weight:700;font-size:12px;padding:3px 18px;border-radius:3px}
+.btnm{display:inline-block;border:1px solid var(--rule);border-radius:6px;padding:6px 12px;margin:3px 4px 3px 0;font-weight:600;background:#fff;font-size:14px}
+.btnm.hl{border-color:var(--info);box-shadow:0 0 0 3px rgba(47,111,159,.25);color:var(--info)}
+.btnm.ok{background:var(--good-t);border-color:var(--good);color:var(--good)}
+.btnm.dim{opacity:.4}
+.ord{border:1px dashed var(--rule);border-radius:6px;padding:10px 12px;background:#fbfcfd}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;font-size:14px}.kv .k{color:var(--dim)}
+.gsw{background:var(--gs-sky);font-family:Verdana,Tahoma,sans-serif;font-size:12px;color:#0b1d3a;border:1px solid #9bbbd8}
+.gsw .bar{background:var(--gs);color:#fff;padding:5px 9px;font-weight:700}
+.gsw .sim{background:#fff;color:#c8102e;font-weight:700;font-size:10.5px;padding:2px 9px}
+.gsdlg{margin:16px auto;max-width:380px;border:3px solid var(--gs);background:#cfe6f7}
+.gsdlg .dh{background:var(--gs);color:#fff;text-align:center;font-weight:700;padding:5px}
+.gsdlg .db{padding:12px}
+.gsdlg .o{color:#1d3fbd;font-weight:700}
+.gsrow{display:grid;grid-template-columns:1fr 100px;gap:6px;align-items:center;margin:5px 0;font-size:11.5px}
+.gsrow span:last-child{background:#fff;border:1px solid #6b86b0;padding:2px 5px}
+.meter{max-width:260px;margin:6px auto;background:#2d3640;border-radius:18px;padding:12px}
+.meter .scr{background:#dfe8d6;border-radius:6px;padding:12px;text-align:center;font-family:Consolas,monospace;color:#1a2a12}
+.meter .scr b{display:block;font-size:34px}
+.meter .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.meter .row span{background:#4a5763;color:#fff;border-radius:8px;text-align:center;padding:7px;font-size:12px;font-weight:700}
+.meter .row span.hl{outline:3px solid #7fb4dd}
+.pumpwrap svg{width:100%;height:auto;display:block;max-height:470px}
+.pumpwrap .hint > rect{stroke:#2f6f9f!important;stroke-width:3.5!important}
+.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.line span{border:1px solid var(--rule);border-radius:5px;padding:7px;font-size:13px;text-align:center;background:#fff}
+.line span.hl{border-color:var(--info);box-shadow:0 0 0 3px rgba(47,111,159,.25);color:var(--info);font-weight:700}
+.line span.ok{background:var(--good-t);border-color:var(--good);color:var(--good);font-weight:700}
+.dimsvg{opacity:.45}
+.vlist{list-style:none;padding:0;margin:6px 0}.vlist li{padding:6px 0;border-bottom:1px solid var(--hair)}.vlist li::before{content:'✓ ';color:var(--good);font-weight:900}
+.warn{border:1px solid var(--caution);background:var(--caution-t);border-radius:8px;padding:14px;max-width:560px;margin:10px auto}
+.warn h3{margin:0 0 6px;color:#6b4a00;font-size:17px}
+.subflow{font-size:12.5px;color:var(--dim);margin:6px 0 0}
+.subflow span{white-space:nowrap}
+</style><style>
+body{font-size:16px}
+.tb{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 18px;background:#fff;border-bottom:1px solid var(--rule);border-top:6px solid var(--primary)}
+.tb h1{font:800 18px/1.1 Montserrat,var(--font);color:var(--ink);margin:0}
+.tb .sim{font-size:12px;font-weight:700;color:var(--danger);letter-spacing:.06em;text-transform:uppercase}
+#topright{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qrsm svg{width:64px;height:64px;display:block}
+.rc{font-size:13px;color:var(--dim)} .rc b{font-size:24px;color:var(--ink);letter-spacing:.08em}
+.jn{font-size:13px;color:var(--dim)}
+.rolepill{border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--dim);display:flex;gap:6px;align-items:center}
+.rolepill.on{border-color:var(--good);background:var(--good-t);color:var(--good)}
+.rolepill button{border:0;background:none;color:var(--info);text-decoration:underline;font-size:12px;padding:0 0 0 4px}
+#body{max-width:1600px;margin:0 auto;padding:14px 18px 90px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 18px;background:#fff;border-top:1px solid var(--rule)}
+.foot button{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:8px 18px;font-weight:700;min-height:44px}
+.foot button.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.foot button:disabled{opacity:.4}
+#segname{font-weight:700;color:var(--dim)}
+#net{color:var(--danger);font-weight:700;font-size:13px;margin-left:auto}
+.work3{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr) minmax(240px,300px);gap:14px;align-items:start}
+@media (max-width:1150px){.work3{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}.work3 .live{grid-column:1/-1}}
+.live{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:10px 12px}
+.lh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--info);margin-bottom:6px}
+.lb{border-top:1px solid var(--hair);padding:8px 0}.lb:first-of-type{border-top:0}
+.lb p{margin:4px 0 0}
+.muted{color:var(--dim)}
+.res{border-radius:6px;padding:8px 10px;margin:6px 0;font-size:14px}
+.res b{display:block}
+.res.ok{background:var(--good-t);border:1px solid var(--good);color:#1f5a45}
+.res.no{background:var(--danger-t);border:1px solid var(--danger);color:#7d2727}
+.btnm.bad{background:var(--danger-t);border-color:var(--danger);color:var(--danger)}
+.lb .sim{font-size:12.5px;color:var(--dim);margin-top:6px}
+.lb .sim button,.inj{font-size:12.5px}
+.lb .sim button{border:1px solid var(--rule);background:#fff;border-radius:5px;padding:4px 8px}
+.inj{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--caution)}
+.vres{list-style:none;padding:0;margin:4px 0;font-size:13.5px}.vres li{padding:3px 0}.vres li.n{color:var(--danger)}.vres li.miss{font-weight:700}.vres em{color:var(--caution)}
+.qhead{margin:6px 0 16px}
+.seglabel{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--info)}
+.qtext{font:800 34px/1.2 Montserrat,var(--font);color:var(--ink);margin:4px 0 0;max-width:1300px}
+.qopts{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:1300px}
+.qopts li{background:#fff;border:1.5px solid var(--rule);border-radius:8px;padding:12px 16px}
+.qopts li.right{border-color:var(--good);box-shadow:0 0 0 3px rgba(45,125,97,.2)}
+.qopts li.dimq{opacity:.55}
+.qt{font-size:24px;color:var(--ink);display:flex;gap:12px;align-items:baseline}
+.ql{font-weight:900;color:var(--info)}
+.bar{position:relative;display:flex;height:22px;background:var(--tint);border-radius:4px;margin-top:8px;overflow:hidden}
+.seg3{background:#2F4F6B}.seg2{background:#5E7891}.seg1{background:#A9B9C8}
+.pct{position:absolute;right:8px;top:1px;font-weight:700;font-size:14px;color:var(--ink)}
+.legend{font-size:13px;color:var(--dim);margin:8px 0;display:flex;gap:8px;align-items:center}
+.legend span{display:inline-block;width:14px;height:10px;border-radius:2px}.legend .k3{background:#2F4F6B}.legend .k2{background:#5E7891}.legend .k1{background:#A9B9C8}
+.why.big{font-size:20px;max-width:1300px;background:#fff;border:1px solid var(--hair);border-radius:8px;padding:12px 16px;margin-top:12px}
+.flag{background:var(--caution-t);color:#6b4a00;padding:1px 6px;border-radius:4px}
+.callout{margin-top:10px;max-width:1300px;background:var(--caution-t);border-left:5px solid var(--caution);padding:10px 14px;font-size:18px;color:#5a3d00;border-radius:4px}
+.qctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.qctl button{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:8px 14px;font-weight:700;min-height:44px}
+.qctl button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.lobby{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;padding:20px 0}
+.qrbig svg{width:380px;height:380px;display:block;background:#fff;border:1px solid var(--hair);border-radius:10px}
+.qrfail{width:360px;padding:20px;border:1px dashed var(--rule);word-break:break-all}
+.url{font-family:Consolas,monospace;font-size:18px;color:var(--ink);word-break:break-all}
+.lede{font-size:20px;max-width:900px}
+.bignum{font:800 64px/1 Montserrat,var(--font);color:var(--ink)}
+.cardsgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;max-width:1300px}
+.cardsgrid .card{border-left-color:var(--primary);font-size:20px}
+.steps{margin:0;padding-left:24px}.steps li{margin:6px 0}
+.center{text-align:center}
+.tt{width:100%;max-width:1300px;margin-top:16px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:8px;overflow:clip;font-size:18px}
+.tt th,.tt td{padding:9px 14px;border-bottom:1px solid var(--hair);text-align:left}
+.tt thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);border-bottom:1.5px solid var(--primary)}
+.tt tbody tr:last-child th,.tt tbody tr:last-child td{border-bottom:0}
+.tt tbody th{font-weight:600;color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1300px;margin:6px 0 10px}
+.four div{background:#fff;border:1px solid var(--hair);border-top:5px solid var(--info);border-radius:6px;padding:14px;display:flex;flex-direction:column}
+.four b{font-size:24px;color:var(--ink)} .four span{color:var(--dim)}
+.start{max-width:760px;margin:60px auto;text-align:center}
+.start h1{font:800 36px/1.2 Montserrat,var(--font);color:var(--ink)}
+.go{border:0;background:var(--primary);color:#fff;border-radius:8px;font-weight:700;font-size:20px;padding:14px 28px;min-height:52px}
+@media (prefers-reduced-motion:reduce){.tube-flow{animation:none!important}}
+</style></head>
+<body>
+<header class="tb"><h1>GlucoStabilizer · live class</h1><span class="sim">Simulation · mock patient</span><div id="topright"></div></header>
+<main id="body" aria-live="polite"></main>
+<footer class="foot"><button type="button" id="prev">‹ Back</button><button type="button" id="next" class="pri">Next ›</button><span id="segname"></span><span id="net" role="status"></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="common.js"></script>
+<script src="screens.js"></script>
+<script src="pumpsvg.js"></script>
+<script>
+const P={name:'RIVERA, MARISOL',meta:'62F · MRN 90001234 (mock) · 82 kg · NKDA · direct admit to ICU · septic shock, hyperglycemia'};
+const RAIL=['Order','Line','BG','GlucoStabilizer','Program pump','Scan','2nd RN','Chart + start','Lock'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* status strip: [BG, GS order, Pump, MAR] each {v,s,cls} */
+const S0={bg:{v:'—',s:'no BG yet'},gs:{v:'—',s:'not started'},pump:{v:'OFF',s:'channel A standby'},mar:{v:'—',s:'not charted'}};
+const st=(o)=>({...S0,...o});
+
+/* IV tubing: drawn BEHIND the channel face, so it shows only where it leaves the module,
+   straight out of the middle of the top and bottom. Upper tag = date/time hung; lower tag = drip content.
+   mode: 'loaded' (still, not infusing) | 'flow' (infusing: moving line) ; trace adds a static I-TRACE highlight */
+function tubeSvg(hung, content, mode, trace){
+  const x=101, tag=(y,t,fill,stroke,ink)=>{const w=Math.max(70,t.length*7.4+18);
+    return `<rect x="${x-w/2}" y="${y}" width="${w}" height="24" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/><text x="${x}" y="${y+12.5}" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="800" fill="${ink}" font-family="Segoe UI,Arial,sans-serif">${t}</text>`;};
+  return `<g class="tubing" aria-label="${content} tubing, hung ${hung}">
+    ${trace?`<path d="M${x} 20 V712" stroke="#2f6f9f" stroke-opacity=".35" stroke-width="20" stroke-linecap="round"/>`:''}
+    <path d="M${x} 20 V712" stroke="#5f8197" stroke-width="11"/>
+    <path d="M${x} 20 V712" stroke="#eef6fb" stroke-width="6"/>
+    ${mode==='flow'?`<path class="tube-flow" d="M${x} 20 V712" stroke="#9cc6e0" stroke-width="4" stroke-dasharray="8 6"/>`:''}
+    ${tag(40,hung,'#ffffff','#8fa6b3','#283e4b')}
+    ${tag(664,content,'#fff6cf','#c9a94a','#5a4500')}</g>`;
+}
+function pumpSvg(screen, hints=[], dim=false, vals={}){
+  let s=PUMP_SVG.replace('{{A_TUBE}}', vals.tubeA ? tubeSvg('Hung 12/18 08:02','INSULIN', vals.tubeA, vals.trace) : '').replace('{{B_TUBE}}', tubeSvg('Hung 12/18 06:00','NS 0.9%','flow')).replace('{{A_RATE}}',vals.rate||'').replace('{{A_STAT}}',vals.stat||'STANDBY').replace('{{A_LED}}',vals.led||'#8eb7b4')
+    .replace('{{B_RATE}}','75').replace('{{B_STAT}}','INFUSING').replace('{{B_LED}}','#3fbf7f').replace('{{LCD}}',LCD_SCREENS[screen]||'');
+  return `<div class="pumpwrap ${dim?'dimsvg':''}" data-hints="${hints.join(' ')}" data-lcd='${esc(JSON.stringify(vals.lcd||{}))}'>${s}</div>`;
+}
+
+const F=[
+ {step:0,where:'Cerner · Orders',title:'Check the order',
+  todo:['Open the PowerPlan: ICU IP Insulin Therapy IV GlucoStabilizer','Initiate Glucostabilizer: target 140–180, initial multiplier 0.02','Insulin 100 units / 100 mL = 1 unit/mL, rate per GlucoStabilizer','Confirm an exogenous glucose source is ordered (Nutrition note)','Read the notify-provider list (e.g. rate > 20 units/hr)'],
+  why:'<b>Why first:</b> GlucoStabilizer\'s settings are checked against this order in step 4, and the order says a second RN verifies them. Insulin doesn\'t start without a glucose source.',ref:'PowerPlan order comments (Scott\'s order view) · NA 10-204 Initiation 1',
+  design:'This is your order-review page, running live in the panel: click any order to open its details. Styling is Cerner-structured, not Cerner-skinned yet (see chat).',
+  strip:st({}),focus:'mar',
+  panel:()=>`<div class="ph"><b>Cerner PowerChart</b><span class="tag">Orders · PowerPlan</span></div><iframe src="orders.html" title="Insulin GlucoStabilizer PowerPlan, simulated" style="width:100%;height:640px;border:0;display:block"></iframe><div class="pb" style="padding:8px 14px"><span class="btnm hl">Order reviewed ✓</span><span class="btnm">Something's missing</span></div>`},
+ {step:1,where:'Infusion pump · line setup',title:'Prepare the line. Pump stays off.',
+  todo:['Prime at least 20 mL of the insulin through the tubing','Label the tubing (hung date/time)','I-TRACE: trace from the patient back to the pump','Connect to the patient. Do not start.'],
+  why:'<b>Why 20 mL:</b> insulin binds to the plastic of new tubing. Running ≥20 mL through coats it, so the first hour delivers the dose GlucoStabilizer calculates instead of feeding the tubing. That leaves about 80 mL in a 100 mL bag, so VTBI later should be ≤ 80.',ref:'NA 10-204 Initiation 4–6 (prime/flush) · ≥20 mL = best practice per Scott; volume not stated in NA 10-204 · CP 4-156 Att. C',
+  design:'Tubing sits behind the channel face and exits the middle of its top and bottom. Upper tag: date/time hung. Lower tag: drip content. A moving line means infusing, so insulin stays still until START in step 8.',
+  strip:st({}),focus:'pump',
+  panel:()=>`<div class="ph"><b>Infusion pump</b><span class="tag">channel A · line</span></div><div class="pb"><div class="line" style="margin:0 0 10px"><span class="ok">✓ Prime ≥ 20 mL insulin</span><span class="ok">✓ Label tubing</span><span class="hl">I-TRACE</span><span>Connect (pump off)</span></div><div style="max-width:560px;margin:0 auto">${pumpSvg('channel',[],false,{tubeA:'loaded',trace:true,lcd:{'lcd-line-2':'A   Standby','lcd-line-3':'B   NaCl 0.9% · 75 mL/h · Infusing'}})}</div><p class="adv" style="text-align:center">Insulin tubing is loaded in channel A and labeled (hung time above, content below). It isn\'t infusing yet, so the line is still; only B\'s saline line moves. The blue glow is the I-TRACE. Programming opens in step 5.</p></div>`},
+ {step:2,where:'POC glucose meter',title:'Get a point-of-care BG',
+  todo:['Scan your ID and the patient wristband','Perform the test','Accept the result → it goes to KeckCare'],
+  why:'<b>Why now:</b> GlucoStabilizer can\'t calculate a rate without a BG, and insulin must start within 30 minutes of it. The RN who tests is the RN who treats.',ref:'CP 4-117 · CP 3-402',
+  design:'A value under 50 or over 400 makes this step require a repeat test (CP 3-402) before it counts as done.',
+  strip:st({bg:{v:'254',s:'mg/dL · 08:04',cls:'ok'}}),focus:'bg',
+  panel:()=>`<div class="ph"><b>POC glucose meter</b><span class="tag">generic</span></div><div class="pb"><div class="gm"><div class="gm-name">GLUCOSE METER</div><div class="gm-bezel"><div class="gm-scr"><div class="gm-h">Glucose result</div><div class="gm-b"><div class="gm-row"><div><div class="gm-k">PATIENT</div><b>RIVERA, MARISOL (mock)</b></div><span class="gm-pill">Accepted</span></div><div class="gm-val"><div class="gm-k">GLUCOSE</div><span>254</span><em>mg/dL</em></div><div class="gm-k" style="margin-top:8px">COMMENTS</div><div class="gm-line"></div><div class="gm-nav"><span>‹</span><span class="gm-ok">OK</span><span>›</span></div></div></div></div><div class="gm-glu">GLU</div></div></div>`},
+ {step:3,where:'GlucoStabilizer',title:'Start GlucoStabilizer and get the rate',
+  todo:['Start New Drip → enter MRN twice','Check settings against the order (140–180, 0.02) with a second RN → Save → Advanced setup: No','Enter Glucose → 254, re-enter 254','Read the order: Start at 3.9 units/hr','Initials (both are yours) → OK'],
+  why:'<b>Two different checks:</b> the order asks a second RN to verify the GlucoStabilizer <i>settings</i> now. Both GS initials are still yours. The second-RN check of the <i>pump</i> comes in step 7.',ref:'Order: Initiate Glucostabilizer (“Verify settings with a second RN”) · GS Nurse User Steps 3.7',
+  design:'The strip fills in as GlucoStabilizer produces a number. Learners see the GS order appear before they ever touch the pump.',
+  strip:st({bg:{v:'254',s:'mg/dL · 08:04'},gs:{v:'3.9',s:'units/hr · next BG 09:06',cls:'ok'}}),focus:'gs',
+  panel:()=>`<div class="ph"><b>GlucoStabilizer</b><span class="tag">Keck test-env layout</span></div><div class="pb" style="padding:0"><div class="gsw"><div class="bar">GlucoStabilizer® · Insulin dosing software</div><div class="sim">*** SIMULATION — mock patient data ***</div><div class="gsdlg"><div class="dh">Please check new order</div><div class="db"><div class="o">Start Insulin Infusion at 3.9 Units/hour</div><b>Next Blood Glucose due in 60 min</b><div style="border-top:2px solid var(--gs);margin:8px 0"></div><div class="gsrow"><span>Entered BG:</span><span>254</span></div><div class="gsrow"><span>Nurse Initials (Order Entry):</span><span>SB</span></div><div class="gsrow"><span>Administered Insulin Infusion Rate:</span><span>3.9</span></div><div class="gsrow"><span>Nurse Initials (Administered):</span><span>SB</span></div><div style="text-align:center;margin-top:8px"><span class="btnm hl">OK</span></div></div></div></div></div>`},
+ {step:4,where:'Infusion pump',title:'Program the pump. Don\'t start.',
+  todo:['New patient: Yes → Profile: Adult Critical Care','CHANNEL SELECT on A','Guardrails Drugs → F–J → Insulin, regular → 1 unit/mL → NEXT','Dose 3.9 units/hr, VTBI → NEXT → Advisory: CONFIRM','Stop on the Review screen'],
+  why:'<b>Why stop at Review:</b> the second RN checks this screen before START. Read the calculated rate: at 1 unit/mL, 3.9 units/hr is 3.9 mL/h.',ref:'CP 4-117 Insulin (controlled infusion devices)',
+  design:'In Practice, the pump guide (progress chips + pulsing key) shows up only in this step and step 8. The pump is fully live here.',
+  strip:st({bg:{v:'254',s:'mg/dL'},gs:{v:'3.9',s:'units/hr'},pump:{v:'3.9',s:'set · not started'}}),focus:'pump',
+  panel:()=>`<div class="ph"><b>Infusion pump</b><span class="tag">channel A</span></div><div class="pb">${pumpSvg('review',['softkey-bottom-3'],false,{tubeA:'loaded',stat:'STANDBY',lcd:{'lcd-line-1':'Regular insulin · 1 unit/mL','lcd-line-2':'Dose: 3.9 units/hr','lcd-line-3':'Calculated rate: 3.9 mL/h','lcd-line-4':'VTBI: 50 mL'}})}<p class="subflow"><span>Start-up ✓</span> › <span>Channel ✓</span> › <span>Drug ✓</span> › <span>Concentration ✓</span> › <span>Dose &amp; VTBI ✓</span> › <span>Advisory ✓</span> › <b>Review</b></p></div>`},
+ {step:5,where:'Cerner · MAR (BCMA)',title:'Scan patient and bag',
+  todo:['Scan the patient wristband','Scan the insulin bag'],
+  why:'<b>Why here:</b> BCMA confirms right patient and right drug before anything infuses.',ref:'CP 4-133 · I-TRACE “Review”',
+  design:'Short step on purpose: one panel, two clicks, done.',
+  strip:st({bg:{v:'254',s:'mg/dL'},gs:{v:'3.9',s:'units/hr'},pump:{v:'3.9',s:'set · not started'}}),focus:'mar',
+  panel:()=>`<div class="ph"><b>Cerner PowerChart</b><span class="tag">MAR · placeholder</span></div><div class="pb"><div class="kv"><span class="k">Medication</span><span><b>insulin regular</b> 100 units/100 mL IV continuous</span></div><p><span class="btnm ok">✓ Wristband</span><span class="btnm hl">Scan bag</span></p></div>`},
+ {step:6,where:'Second RN · at the pump',title:'Independent second-RN check',
+  todo:['Ask the second RN to check','They compare the pump, the GS order, the BG and the order for themselves'],
+  why:'<b>Why before START:</b> CP 4-117 requires the second nurse to verify product, concentration, rate, pump setup, BG value and order on every new bag and every rate change.',ref:'CP 4-117 Insulin',
+  design:'If anything doesn\'t match (e.g. 39 vs 3.9, or 0.5 unit/mL), the colleague won\'t sign and the step stays open, with the reason shown.',
+  strip:st({bg:{v:'254',s:'mg/dL'},gs:{v:'3.9',s:'units/hr'},pump:{v:'3.9',s:'set · verified'}}),focus:'pump',
+  panel:()=>`<div class="ph"><b>Independent double check</b><span class="tag">Jordan Lee, RN (mock)</span></div><div class="pb"><ul class="vlist"><li>Insulin regular 100 units/100 mL (1 unit/mL)</li><li>Pump rate 3.9 = GS order 3.9 units/hr</li><li>Primed, labeled, right line, channel A</li><li>GS BG 254 = meter / KeckCare 254</li><li>Provider order: insulin per GlucoStabilizer</li></ul><p style="color:var(--good);font-weight:700">Verified: Jordan will witness the MAR entry.</p></div>`},
+ {step:7,where:'Pump + Cerner',title:'Chart, then start',
+  todo:['MAR: Begin Bag 3.9 units/hr, witness Jordan Lee','Then pump: START'],
+  why:'<b>All four numbers should now agree.</b> That\'s the lesson in one line: you carry the number between systems that don\'t talk to each other.',ref:'NA 10-204 Initiation 9 · CP 4-117',
+  design:'Your charting page, live: Begin Bag in the MAR (with witness) posts to Adult ICU Quick View › IV Drips; later rate changes are charted from IV Drips with a co-signer. Chart first, then START (Keck practice).',
+  strip:st({bg:{v:'254',s:'mg/dL'},gs:{v:'3.9',s:'units/hr',cls:'ok'},pump:{v:'3.9',s:'infusing',cls:'ok'},mar:{v:'3.9',s:'Begin Bag · witnessed',cls:'ok'}}),focus:'pump',
+  panel:()=>`<div class="ph"><b>Cerner PowerChart</b><span class="tag">MAR · Continuous Infusions</span></div><iframe src="charting.html" title="IV insulin infusion charting, simulated" style="width:100%;height:600px;border:0;display:block"></iframe><div class="pb" style="border-top:1px solid var(--hair)"><p style="margin:0 0 6px"><b>1 ·</b> Click <b>Begin Bag</b> above → <b>Get Second RN Verification</b> → site, rate 3.9 mL/hr, dose 3.9 units/hr → <b>Sign</b>. <b>2 ·</b> Then the pump:</p><div style="max-width:520px;margin:0 auto">${pumpSvg('running',[],false,{tubeA:'flow',rate:'3.9',stat:'INFUSING',led:'#3fbf7f',lcd:{'lcd-line-1':'Regular insulin · 1 unit/mL','lcd-line-2':'Dose: 3.9 units/hr','lcd-line-3':'Rate: 3.9 mL/h','lcd-line-4':'VTBI: 50 mL','lcd-prompt':'Infusing.'}})}</div></div>`},
+ {step:8,where:'GlucoStabilizer',title:'Step away safely',
+  todo:['Lock Program (top right)','Do not close GlucoStabilizer with the X'],
+  why:'<b>Why lock, not close:</b> closing stops the BG-due alarm. Lock keeps it sounding and keeps your login safe.',ref:'GS Nurse User Steps 3.7 §4',
+  design:'Ends on a decision question (lock / close / leave open) with feedback right under the choice.',
+  strip:st({bg:{v:'254',s:'mg/dL'},gs:{v:'3.9',s:'next BG 09:06'},pump:{v:'3.9',s:'infusing'},mar:{v:'3.9',s:'charted'}}),focus:'gs',
+  panel:()=>`<div class="ph"><b>GlucoStabilizer</b><span class="tag">locked</span></div><div class="pb" style="padding:0"><div style="background:var(--gs);color:#fff;text-align:center;padding:50px 10px;font-family:Verdana,sans-serif"><div style="font-size:22px;font-weight:700">GlucoStabilizer®</div><div>Program locked</div><div style="opacity:.8;font-size:12px;margin-top:6px">Alarm still sounds when BG is due</div></div></div>`},
+ {step:4,warn:true,where:'Example · what “allow + warn” looks like',title:'If a learner jumps ahead',
+  todo:['At step 3 (BG), the learner presses CHANNEL SELECT on the pump','The pump still responds, and a prompt appears'],
+  why:'<b>Allow + warn</b> keeps the real-world freedom (nothing is locked) but names the step that comes first. Scored mode shows no prompt: starting before GS has a rate is a critical error there.',ref:'Decision 12/17 (NPD overseer / Researcher)',
+  design:'The same pattern catches other jumps, e.g. pressing START before the second-RN check, or charting a rate that doesn\'t match GS.',
+  strip:st({bg:{v:'254',s:'mg/dL'},gs:{v:'—',s:'no rate yet'},pump:{v:'—',s:'menu open',cls:'bad'}}),focus:'pump',
+  panel:()=>`<div class="ph"><b>Infusion pump</b><span class="tag">channel A</span></div><div class="pb"><div class="warn" role="alert"><h3>GlucoStabilizer doesn't have a rate yet</h3><p>You're programming insulin before GlucoStabilizer has calculated a dose. The Keck order is: BG → GlucoStabilizer → pump.</p><p><span class="btnm hl">Go back to: Start GlucoStabilizer</span><span class="btnm">Keep going anyway</span></p></div>${pumpSvg('menu',[],true,{tubeA:'loaded'})}</div>`}
+];
+
+
+</script>
+<script src="live-engine.js"></script>
+</body>
+</html>
