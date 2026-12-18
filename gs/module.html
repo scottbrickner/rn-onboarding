@@ -164,24 +164,92 @@ body{font-size:16px}
 .scns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}
 .scns div{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:10px 12px}.scns b{display:block;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.tube-flow{animation:none!important}}
-</style></head>
+</style><style>
+:root{--gs-navy:#0E2A5C;--gs-navy-2:#1B3F7A;--gs-sky:#CFE6F7;--gs-sky-2:#BCD9F0;--gs-teal:#16B5B0;--faint:#8A96A3;--hairline:#D9DEE3}
+.gs{background:var(--gs-sky);font-family:Verdana,Tahoma,'Segoe UI',sans-serif;font-size:12px;color:#0b1d3a;min-height:100%;display:flex;flex-direction:column}
+.gs-top{background:var(--gs-navy);color:#fff;display:flex;align-items:center;gap:10px;padding:5px 8px}
+.gs-top b{font-size:12.5px}
+.gs-top .links{margin-left:auto;display:flex;gap:4px}
+.gs-top .links button{background:#2b4f8e;border:1px solid #9fb7df;color:#fff;font-size:10.5px;padding:2px 7px;border-radius:3px;font-family:inherit}
+.gs-warn{background:#fff;color:#c8102e;font-weight:700;font-size:10.5px;padding:2px 8px}
+.gs-sub{background:var(--gs-teal);height:5px}
+.gs-bar{background:var(--gs-navy-2);color:#fff;font-size:10.5px;padding:2px 8px;display:flex;justify-content:space-between}
+.gs-body{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:10px;flex:1}
+.gs-card{background:var(--gs-navy);border-radius:4px;padding:6px;color:#fff}
+.gs-card .nm{background:#fff;color:var(--gs-navy);font-weight:700;padding:4px 6px;font-size:13px}
+.gs-card table{width:100%;border-collapse:collapse;font-size:10.5px;margin:4px 0}
+.gs-card td{padding:1px 3px;border-bottom:1px solid #2b4f8e}
+.gs-btn{display:block;width:100%;margin-top:6px;background:#3d6fc2;color:#fff;border:2px solid #c7d8f2;border-radius:4px;padding:7px 4px;font-family:inherit;font-weight:700;font-size:12px}
+.gs-btn.small{font-size:10.5px;padding:4px}
+.gs-btn:hover:not(:disabled){background:#2e5aa6}
+.gs-main{display:flex;flex-direction:column;gap:8px}
+.gs-due{text-align:center}
+.gs-due .h{font-weight:700;font-size:14px}
+.gs-due .cd{display:inline-block;background:var(--gs-navy);color:#ffd200;font-weight:700;font-size:17px;padding:2px 14px;margin:3px 0}
+.gs-due .cd.now{background:#c8102e;color:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+.gs-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gs-box{border:3px solid var(--gs-navy);background:#e4f1fb;min-height:84px}
+.gs-box .hd{background:transparent;text-align:center;font-weight:700;font-size:11.5px;padding:2px}
+.gs-box .ct{padding:6px;font-size:11.5px}
+.gs-stat{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px}
+.gs-stat div{text-align:center;font-size:10.5px;font-weight:700}
+.gs-stat span{display:block;background:var(--gs-navy);color:#fff;font-size:13px;padding:2px;margin-top:1px}
+.gs-stat .wide{grid-column:1/-1}
+.gs-modal{position:absolute;inset:0;background:rgba(14,42,92,.35);display:flex;align-items:center;justify-content:center;padding:10px;z-index:5}
+.gs-dlg{background:#cfe6f7;border:3px solid var(--gs-navy);min-width:290px;max-width:420px;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.25);font-family:Verdana,Tahoma,sans-serif;color:#0b1d3a}
+.gs-dlg .dh{background:var(--gs-navy);color:#fff;font-weight:700;padding:5px 8px;text-align:center;position:relative;font-size:12.5px}
+.gs-dlg .db{padding:12px;font-size:12px}
+.gs-dlg .ttl{font-size:17px;text-align:center;margin-bottom:8px}
+.gs-dlg label{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:6px;margin:5px 0;font-size:11.5px}
+.gs-dlg input,.gs-dlg select{border:1px solid #6b86b0;padding:3px 5px;font-size:12px;width:100%}
+.gs-dlg .act{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.gs-dlg .act button{background:#3d6fc2;color:#fff;border:2px solid #c7d8f2;border-radius:4px;padding:5px 16px;font-weight:700;font-family:inherit}
+.gs-dlg .order{color:#1d3fbd;font-weight:700}
+.gs-dlg .order.hold{color:#c8102e}
+.gs-dlg .err{color:#c8102e;font-weight:700;margin-top:6px}
+.gs-lock{position:absolute;inset:0;background:var(--gs-navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:6;font-family:Verdana,sans-serif}
+.gs-lock .logo{font-size:22px;font-weight:700}
+.gs-hist{width:100%;border-collapse:collapse;font-size:10.5px;background:#fff}
+.gs-hist th{background:var(--gs-navy);color:#fff;padding:3px;font-weight:700}
+.gs-hist td{padding:3px;border-bottom:1px solid #b8cde3;text-align:center}
+.pguide{background:var(--info-t);border-left:4px solid var(--info);border-radius:4px;padding:7px 10px;margin-bottom:8px;font-size:13.5px}
+.psteps{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-bottom:5px}
+.pstep{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#fff;color:var(--faint);border:1px solid var(--hairline)}
+.pstep.done{color:var(--good);border-color:var(--good-t);background:var(--good-t)}
+.pstep.on{color:#fff;background:var(--info);border-color:var(--info)}
+.parr{color:var(--faint);font-size:11px}
+.pnext{color:var(--ink)} .pnext .lbl{color:var(--info);margin-right:4px}
+.gs-dlg .err{color:#c8102e;font-weight:700;margin-top:6px}.gs-dlg .note{font-size:11px}.gs-dlg .gsrule{border-top:2px solid var(--gs-navy);margin:8px 0}
+.gs-dlg .order.hold{color:#c8102e}.gkv{display:grid;grid-template-columns:110px 1fr;gap:2px 8px;font-size:11.5px;margin:6px 0 10px}
+.gs{min-height:420px}
+.pumpsim svg{max-height:520px}
+.pumpsim .hint > rect{stroke:#2f6f9f !important;stroke-width:3.5 !important;animation:hintpulse 1.2s ease-in-out infinite}
+.pumpsim .hintsoft > rect{stroke:#6aa0c8 !important;stroke-width:2.2 !important}
+@keyframes hintpulse{50%{stroke-opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pumpsim .hint > rect{animation:none}.gs-due .cd.now{animation:none}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;max-width:90vw;z-index:30;display:none}
+#toast.on{display:block}
+</style>
+</head>
 <body>
 <header class="tb"><h1>GlucoStabilizer · insulin drip</h1><span class="sim">Simulation · mock patient</span></header>
 <main class="wrapm">
 <section id="launch" class="launch">
- <div class="scn">Self-paced · about 20 minutes</div>
+ <div class="scn">Self-paced · about 30 minutes</div>
  <h1>GlucoStabilizer insulin drip: one patient, start to finish</h1>
  <p class="lede">For experienced ICU RNs new to Keck. You already know insulin. This covers what's new here: how GlucoStabilizer works, the Keck second-RN check, and moving the number between four systems that don't talk to each other.</p>
  <div class="scns"><div><b>1 · Start the drip</b>Order, priming, BG, GS, pump, BCMA, second RN, chart, start</div><div><b>2 · Titrate</b>A 412 that needs confirming, a new rate, a co-signed change</div><div><b>3 · Hypoglycemia</b>BG 64: hold, D50 per GS, 15-minute recheck</div><div><b>4 · Coming off</b>Transition to SC insulin and stopping the drip</div></div>
  <h2>By the end you will be able to</h2>
  <ol><li>Program the Alaris to match the rate GlucoStabilizer orders.</li><li>Complete an independent second-RN check at setup and every rate change, and refuse to sign a mismatch.</li><li>Confirm a critical POC result per CP 3-402 before acting on it.</li><li>Manage hypoglycemia on a GS drip: hold the insulin, give the D50 GS calculates, recheck in 15 minutes.</li></ol>
  <h2>How it works</h2>
- <ul><li><b>Practice</b> coaches you as you go and lets you try again.</li><li><b>Scored run:</b> one try per decision. Pass = zero critical errors (pump not matching GS, signing a mismatch, hypoglycemia handled wrong).</li><li>At the second-RN steps you switch seats and check the pump yourself. Every run has one planted error somewhere.</li></ul>
+ <ul><li><b>Practice</b> coaches you as you go and lets you try again.</li><li><b>Scored run:</b> one try per decision. Pass = zero critical errors (pump not matching GS, signing a mismatch, hypoglycemia handled wrong).</li><li>You run GlucoStabilizer and program the pump yourself: start the drip, change the rate, hold it.</li><li>At the second-RN steps you switch seats and check the pump yourself. Every run has one planted error somewhere.</li></ul>
  <div class="vbtns"><button type="button" class="go" data-start="practice">Start practice</button><button type="button" class="go alt" data-start="scored">Go straight to the scored run</button></div>
  <p class="muted" style="margin-top:14px">Simulation with a mock patient. Screens are simplified to match Keck's systems in general, not exactly.</p>
 </section>
 <section id="app" hidden aria-live="polite"></section>
 <section id="debrief" hidden></section>
+<div id="toast" role="status" aria-live="polite"></div>
 </main>
 <script src="common.js"></script>
 <script src="screens.js"></script>
@@ -281,6 +349,7 @@ const F=[
 
 </script>
 <script src="frames.js"></script>
+<script src="handson.js"></script>
 <script src="module.js"></script>
 </body>
 </html>
