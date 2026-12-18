@@ -170,8 +170,10 @@ body{font-size:16px}
 .qctl button{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:8px 14px;font-weight:700;min-height:44px}
 .qctl button.on{background:var(--primary);border-color:var(--primary);color:#fff}
 .lobby{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;padding:20px 0}
+@media (max-width:900px){.lobby{grid-template-columns:1fr}}
+.qrsm .qrfail{display:none}
 .qrbig svg{width:380px;height:380px;display:block;background:#fff;border:1px solid var(--hair);border-radius:10px}
-.qrfail{width:360px;padding:20px;border:1px dashed var(--rule);word-break:break-all}
+.qrfail{width:100%;max-width:360px;font-size:13px;padding:20px;border:1px dashed var(--rule);word-break:break-all}
 .url{font-family:Consolas,monospace;font-size:18px;color:var(--ink);word-break:break-all}
 .lede{font-size:20px;max-width:900px}
 .bignum{font:800 64px/1 Montserrat,var(--font);color:var(--ink)}
@@ -294,6 +296,7 @@ const F=[
 
 
 </script>
+<script src="frames.js"></script>
 <script src="live-engine.js"></script>
 </body>
 </html>
