@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZOLL primer · Team phone</title>
+<meta name="claude:search" content="A phone page for one team leader during a live nurse onboarding session on two defibrillator models. The phone shows the mock patient's vitals and story updates, then a chain of locks the team opens by reading values off its real device; each opened lock marks the team's split time on the projector. Swiss-grid layout in deep red and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#990000;--ink:#111;--dim:#6b6b6b;--hair:#E3E3E3;--ok:#1f7a3a;--okbg:#EEF7F0;--nobg:#FBEFEF;--bg:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Source Sans 3','Source Sans Pro','Segoe UI',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.bar{height:6px;background:var(--pri)}
+header{padding:12px 18px 10px;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tm{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em}
+.tm i{font-style:normal;display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;background:var(--pri);color:#fff;margin-right:8px}
+.tm.x i{background:var(--ink)}
+.rc{font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}.dot.off{background:#c33}
+.pt{padding:10px 18px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px 12px}
+.pt .who{grid-column:1/-1;font-size:13px;color:var(--dim)}.pt .who b{color:var(--ink)}
+.pt small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.pt b.v{font-size:19px;font-weight:700}
+.pt .st{grid-column:1/-1;font-size:13px;color:var(--pri);font-weight:600}
+main{padding:16px 18px}
+.eb{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);margin:0 0 6px}
+h1{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:800;font-size:22px;line-height:1.25;margin:0 0 12px}
+p.sub{font-size:16px;color:var(--dim);margin:0 0 14px;line-height:1.4}
+.beat{border-left:4px solid var(--pri);background:#FAFAFA;padding:12px 14px;margin:0 0 16px;font-size:17px;line-height:1.4}
+.beat small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.lk{border:1px solid var(--hair);padding:14px}
+.lkh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dim);margin-bottom:8px}
+.lkh .n{color:var(--pri)}
+.q{font-size:19px;font-weight:700;line-height:1.3;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--hair);background:#fff;font:inherit;font-size:17px;padding:14px 14px;margin:0 0 8px;color:var(--ink);cursor:pointer;border-left:4px solid var(--pri)}
+.opt:disabled{opacity:.55;cursor:default}
+.opt.ok{background:var(--okbg);border-left-color:var(--ok);opacity:1}
+.opt.no{background:var(--nobg);opacity:1}
+.fb{margin:-4px 0 10px;padding:8px 12px;font-size:15px;line-height:1.35}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--pri)}
+.fb .cd{display:block;font-weight:700;margin-top:4px}
+.row{display:flex;gap:8px;align-items:stretch;margin:0 0 8px}
+.row label{flex:1;display:flex;flex-direction:column;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--dim)}
+input{font:inherit;font-size:24px;font-weight:700;padding:10px 12px;border:1px solid #BDBDBD;width:100%;margin-top:4px;color:var(--ink)}
+input:focus{outline:2px solid var(--pri);outline-offset:-1px}
+.go{display:block;width:100%;border:0;background:var(--pri);color:#fff;font:inherit;font-size:18px;font-weight:700;padding:15px;margin:8px 0 0;cursor:pointer}
+.go:disabled{background:#BDBDBD}
+.go.big{font-size:22px;padding:22px}
+.done{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--hair)}
+.done li{font-size:14px;color:var(--dim);padding:7px 0;border-bottom:1px solid var(--hair)}
+.done li b{color:var(--ok);margin-right:6px}
+.wait{text-align:center;padding:40px 10px}
+.wait .big{font-size:46px;margin-bottom:8px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pick button{font:inherit;font-size:22px;font-weight:800;padding:26px 10px;border:0;color:#fff;background:var(--pri);cursor:pointer}
+.pick button+button{background:var(--ink)}
+.err{color:var(--pri);font-size:14px;margin-top:8px;min-height:18px}
+.tg{font-family:'Montserrat','Segoe UI',sans-serif;font-size:23px;line-height:1.25}
+.hint{display:block;width:100%;border:1px dashed #BDBDBD;background:#fff;font:inherit;font-size:16px;font-weight:700;padding:12px;color:var(--ink);cursor:pointer}
+.hint small{color:var(--dim);font-weight:400}
+.stp{margin:0 0 4px;padding:0 0 0 22px;font-size:17px;line-height:1.4}.stp li{margin:0 0 6px}
+.hu{font-size:12px}
+.foot{font-size:11px;color:var(--dim);text-align:center;margin-top:28px;letter-spacing:.06em}
+</style></head>
+<body>
+<div class="bar"></div>
+<header><div class="tm" hidden></div><div class="rc" hidden><span class="dot"></span><span class="ctext"></span></div></header>
+<div class="pt" hidden></div>
+<main id="app"></main>
+<div class="foot">Keck Critical Care · ZOLL R + X primer · mock patient · no names collected</div>
+<script>
+(function(){
+  var DATA={"who": "Bed 12 · 72 M", "whoSub": "direct admit · mock patient", "team": {"w0": {"open": ["Prove your device is ready for a code: defib and pacer.", null], "locks": [{"kind": "pick", "q": "Look at your readiness indicator. What does it show?", "o": ["Green check", "Red X", "Black hourglass", "Wrench"], "a": {"R": 0, "X": 2}, "ms": 0, "ok": "That is your device's \"ready\" sign.", "no": "Not on your device. Look again at the indicator."}, {"kind": "pick", "q": "Run the 30 J defib test. Which message did your screen show?", "o": ["30J TEST OK", "DEFIB SHORT TEST PASSED", "SELF TEST PASSED", "CHECK PADS"], "a": {"R": 0, "X": 1}, "ms": 1, "ok": "Defib passed. Now the pacer.", "no": "That message is not on your screen. Read it word for word."}, {"kind": "pick", "q": {"R": "Pacer test: PACER, 150 ppm, RECORDER, then hold 4:1. How far apart are the pace markers now?", "X": "Pacer test: Fixed, 60 ppm, 100 mA, Start Pacer, then close the dialog. What does the pacer status bar say?"}, "o": {"R": ["About 1 cm", "About 4 cm", "About 25 mm", "No markers"], "X": ["PACING: SHORT DETECTED", "PACING: CHECK THERAPY ELECTRODES", "CHECK PADS", "LEAD FAULT"]}, "a": {"R": 1, "X": 0}, "ok": "Pacer fires on the test load.", "no": "Run the step again and read the strip or the status bar."}, {"kind": "pick", "q": "Pacer still on: disconnect the cable from the test port or test connector. What appears?", "o": ["CHECK PADS / POOR PAD CONTACT", "PACING: CHECK THERAPY ELECTRODES", "LEAD FAULT", "30J TEST FAILED"], "a": {"R": 0, "X": 1}, "ms": 2, "ok": "It tells you when the pads come off. Reconnect and clear the alarm (R) or turn the pacer off (X).", "no": "Not on your device. Unplug it and read the screen."}, {"kind": "pick", "q": "If the test had failed, what is next?", "o": ["Out of service, call Biomed, swap the device", "Run it again tomorrow", "Use it and note it on the log", "Tell the next shift"], "a": 0, "ok": "Biomed now (CP3-114 3.k).", "no": "A failed device does not stay on the cart.", "beat": ["Both devices ready. Bed 12 is admitted.", "admit"]}], "tasks": [{"goal": "Read your readiness indicator.", "steps": {"R": ["Find the Code Readiness indicator on the front panel.", "Green check = ready. Red X = not ready."], "X": ["Find the RFU (ready for use) window, top right.", "Black hourglass = ready. Red X = not ready."]}, "ms": 0}, {"goal": "Run the 30 J defib test.", "steps": {"R": ["Unopened OneStep pads on the cable: they are the test port.", "Off for 10 s. Selector to ON, press Manual Mode (Confirm if asked). Four beeps.", "ENERGY SELECT to 30 J, CHARGE, then SHOCK.", "Look for 30J TEST OK."], "X": ["Cable on the test connector: SHORT DETECTED.", "Energy arrow to 30 J (PADS SHORT DETECTED SELECT 30J TO TEST).", "CHARGE (under 7 s), then press and hold SHOCK.", "Look for DEFIB SHORT TEST PASSED."]}, "ms": 1}, {"goal": "Test the pacer.", "steps": {"R": ["Selector to PACER. RATE to 150 ppm, press RECORDER: a pace marker about every 1 cm.", "Hold 4:1: markers about every 4 cm.", "OUTPUT to 0 mA: no CHECK PADS.", "Unplug the OneStep cable, OUTPUT to 16 mA or more: CHECK PADS / POOR PAD CONTACT and the pace alarm.", "Reconnect, press Clear Pace Alarm."], "X": ["Press PACER: Fixed, 60 ppm, 100 mA, Start Pacer.", "Green pace indicator flashes once a second; markers every 25 mm on the printout.", "Close the dialog: PACING: SHORT DETECTED.", "Disconnect the test connector: PACING: CHECK THERAPY ELECTRODES.", "PACER, then Turn Pacer Off."]}, "ms": 2}, {"goal": "Any test failed?", "steps": ["Out of service, call Biomed, swap the device (CP3-114 3.k)."]}], "mode": "tasks"}, "s1": {"open": ["Dizzy and diaphoretic. Atropine 1 mg given, no change. Order: transcutaneous pacing, rate 70.", "chb"], "locks": [{"kind": "tap", "q": "Pads on and connected?", "btn": "Pads on", "ms": 0}, {"kind": "num", "q": "Pacer on, rate per the order. What rate does your screen show?", "unit": "ppm", "a": 70, "ms": 1, "ok": "Rate 70.", "no": "Read the rate off the pacer screen. The order says 70."}, {"kind": "pace", "q": "Raise output until every spike captures. Then set output 10% over threshold.", "ms": 2, "ok": "Threshold plus 10%. Your sim captures near 45 mA every time; real patients vary.", "no": "Output should be about 10% above the threshold you found."}, {"kind": "pick", "q": "Confirm mechanical capture. Where do you check the pulse?", "o": ["Femoral pulse", "Carotid pulse", "The monitor shows a spike for each beat", "The chest twitches with each spike"], "a": 0, "ms": 3, "ok": "Peripheral pulse, matched to the paced rate.", "no": "That can fool you: pacing makes muscles jerk and spikes show either way. Check a femoral pulse.", "beat": ["Paced at 70, BP 104/62. The patient says: \"That really hurts.\"", "paced"]}, {"kind": "pick", "q": "What do you ask the provider for now?", "o": ["Analgesia or sedation", "Atropine again", "Rate up to 100", "Turn the pacer off"], "a": 0, "ok": "Pacing hurts. Ask for comfort (NA10-104A.1 7j).", "no": "Listen to the patient.", "beat": ["S1 done. Eyes up for the debrief.", null]}], "tasks": [{"goal": "Pads on and connected.", "steps": ["Clip hair, don't shave; clean, dry skin.", "Anterior-posterior or anterolateral; not over a patch or device.", "Connect to the device cable."], "ms": 0}, {"goal": "Start pacing at the ordered rate (70).", "steps": {"R": ["Selector to PACER.", "RATE knob (right) to 70 ppm."], "X": ["Press PACER on the bottom row.", "Set rate to 70 ppm in the PACER window (arrow keys + Select)."]}, "ms": 1}, {"goal": "Find capture, then set output 10% above threshold.", "steps": {"R": ["Turn OUTPUT mA (left knob) up slowly until every spike has a wide QRS.", "Note the threshold, then add 10%.", "Hold 4:1 to see the underlying rhythm."], "X": ["Raise output (mA) in the PACER window until every spike captures.", "Note the threshold, then add 10%."]}, "ms": 2}, {"goal": "Confirm mechanical capture.", "steps": ["Femoral pulse that matches the paced rate.", "Not the carotid: muscle jerk from pacing mimics a pulse."], "ms": 3}, {"goal": "Ask for comfort.", "steps": ["Pacing hurts. Request analgesia or sedation (NA10-104A.1 7j)."]}], "mode": "tasks"}, "s2": {"open": ["Chest pain, short of breath, BP 82/50. Order: synchronized cardioversion, 75 J. Sedation given.", "rvr"], "locks": [{"kind": "pick", "q": "Turn sync on. What marks each R wave on your screen?", "o": ["▼ An arrow above each R wave", "An S on each R wave", "No mark: markers only print", "A red dot on each T wave"], "a": {"R": 0, "X": 1}, "ms": 0, "ok": "Markers on the R waves: sync is on.", "no": "Not on your device. Look closely at the R waves."}, {"kind": "num", "q": "What energy is selected for shock 1?", "unit": "J", "a": 75, "ok": "75 J, per the order.", "no": "Check the energy on your screen against the order."}, {"kind": "tap", "q": "O₂ away, \"All clear\", look. Shock delivered?", "btn": "Shock 1 delivered", "ms": 1, "beat": ["Still AF-RVR, BP 84/52. Order: 120 J synchronized.", "sync1"]}, {"kind": "pick", "q": "Look at your screen right now. Is sync on?", "o": ["Yes, still on", "No: it dropped back to defib"], "a": 1, "ok": "Both devices drop sync after every shock.", "no": "Look again: the sync label and the markers are gone."}, {"kind": "pick", "q": "Reselect sync. What marks the R waves now?", "o": ["▼ An arrow above each R wave", "An S on each R wave", "No mark: markers only print", "A red dot on each T wave"], "a": {"R": 0, "X": 1}, "ms": 2, "ok": "Sync is back. Now 120 J.", "no": "Not on your device. Look at the R waves again.", "beat": ["Deliver shock 2. The facilitator calls the rhythm.", null]}], "tasks": [{"goal": "Sync on and confirm the markers.", "steps": {"R": ["Press the Sync On/Off softkey (rightmost).", "Check for a marker over every R wave."], "X": ["Press the Sync quick-access key (5th).", "Check for an S on every R wave."]}, "ms": 0}, {"goal": "Shock 1 at 75 J.", "steps": {"R": ["Energy arrows to 75 J.", "CHARGE. O₂ away, \"All clear\", look.", "Press and hold SHOCK until it fires."], "X": ["ENERGY SELECT to 75 J.", "CHARGE. O₂ away, \"All clear\", look.", "Press and hold SHOCK until it fires."]}, "ms": 1}, {"goal": "Get ready for shock 2 (order: 120 J).", "steps": {"R": ["Reassess rhythm, pulse, BP.", "Sync dropped after the shock: press Sync On/Off again.", "Markers back on the R waves."], "X": ["Reassess rhythm, pulse, BP.", "Sync dropped after the shock: press the Sync key again.", "S back on the R waves."]}, "ms": 2}, {"goal": "Shock 2 at 120 J.", "steps": {"R": ["Energy arrows to 120 J.", "CHARGE. O₂ away, \"All clear\", look.", "Press and hold SHOCK until it fires."], "X": ["ENERGY SELECT to 120 J.", "CHARGE. O₂ away, \"All clear\", look.", "Press and hold SHOCK until it fires."]}, "ms": 3}], "mode": "locks"}, "s3": {"open": ["Unresponsive, no pulse. Monitor: VF. Go.", "vf"], "locks": [{"kind": "tap", "q": "Compressions going?", "btn": "CPR on", "ms": 0}, {"kind": "tap", "q": "Pads on and connected?", "btn": "Pads on", "ms": 1}, {"kind": "num", "q": "Manual mode. What energy is selected for shock 1?", "unit": "J", "a": 120, "ok": "120 J, the ZOLL default first shock (NASP03).", "no": "Check the energy on your screen."}, {"kind": "tap", "q": "Charge during compressions, clear, look. Shock delivered?", "btn": "Shock 1 delivered", "ms": 2}, {"kind": "pick", "q": "Shock delivered. What now?", "o": ["Compressions, right away, for 2 minutes", "Pulse check", "Rhythm check", "Charge again"], "a": 0, "ms": 3, "ok": "CPR straight back on.", "no": "Every second off the chest costs perfusion.", "beat": ["2 minutes later. Rhythm check: organized rhythm. Pulse check, for your Leader only: NO PULSE.", "pea"]}, {"kind": "pick", "q": "Do you charge?", "o": ["No: PEA. CPR and epinephrine", "Yes, 150 J", "Yes, 200 J", "Sync and cardiovert"], "a": 0, "ms": 4, "ok": "Organized rhythm with no pulse is PEA. Never shocked.", "no": "Organized rhythm plus no pulse: what is that? It never gets a shock."}, {"kind": "pick", "q": "New lab from the 1500 BMP: K⁺ 2.8. Which H or T fits?", "o": ["Hypokalemia", "Hypovolemia", "Hypothermia", "Tension pneumothorax"], "a": 0, "ok": "Hypokalemia. Say it out loud so the provider hears it.", "no": "Read the lab again: K⁺ 2.8.", "beat": ["Keep the code going until the facilitator calls it.", null]}], "tasks": [{"goal": "Start CPR.", "steps": ["Call for help; start compressions.", "CPR sensor on the sternum, under the hands."], "ms": 0}, {"goal": "Pads on with minimal pause.", "steps": ["OneStep CPR pads on, connected to the cable.", "Compressions keep going while you place them."], "ms": 1}, {"goal": "First shock within 2 minutes.", "steps": {"R": ["Selector to DEFIB; Manual Mode softkey, Confirm if asked (CP3-114).", "120 J. CHARGE during compressions.", "Pause, confirm VF, \"Clear\", look, SHOCK."], "X": ["Manual: ENERGY SELECT to 120 J.", "CHARGE during compressions.", "Pause, confirm VF, \"Clear\", look, SHOCK."]}, "ms": 2}, {"goal": "Back on the chest.", "steps": ["Compressions right away, for 2 minutes.", "No pulse or rhythm check first."], "ms": 3}, {"goal": "Rhythm check: organized rhythm, no pulse.", "steps": ["That is PEA: do not charge.", "CPR and epinephrine; look for Hs and Ts (K⁺ 2.8 on the 1500 BMP)."], "ms": 4}], "mode": "locks"}, "s3f": {"open": ["Unresponsive, no pulse. Monitor: VF. Go.", "vff"], "locks": [{"kind": "tap", "q": "Compressions going?", "btn": "CPR on", "ms": 0}, {"kind": "tap", "q": "Pads on and connected?", "btn": "Pads on", "ms": 1}, {"kind": "num", "q": "Manual mode. What energy is selected for shock 1?", "unit": "J", "a": 120, "ok": "120 J, the ZOLL default first shock (NASP03).", "no": "Check the energy on your screen."}, {"kind": "tap", "q": "Charge during compressions, clear, look. Shock delivered?", "btn": "Shock 1 delivered", "ms": 2}, {"kind": "pick", "q": "Shock delivered. What now?", "o": ["Compressions, right away, for 2 minutes", "Pulse check", "Rhythm check", "Charge again"], "a": 0, "ms": 3, "ok": "CPR straight back on.", "no": "Every second off the chest costs perfusion.", "beat": ["2 minutes later. Rhythm check: still VF.", "vf2"]}, {"kind": "num", "q": "Escalate. What energy is selected for shock 2?", "unit": "J", "a": 150, "ok": "150 J, next in the ZOLL sequence.", "no": "Check your screen: the next step up is the order."}, {"kind": "tap", "q": "Clear, look. Shock 2 delivered?", "btn": "Shock 2 delivered", "ms": 4}, {"kind": "pick", "q": "New lab from the 1500 BMP: K⁺ 2.8. Which H or T fits?", "o": ["Hypokalemia", "Hypovolemia", "Hypothermia", "Tension pneumothorax"], "a": 0, "ok": "Hypokalemia. Say it out loud so the provider hears it.", "no": "Read the lab again: K⁺ 2.8.", "beat": ["Keep the code going until the facilitator calls it.", null]}], "tasks": [{"goal": "Start CPR.", "steps": ["Call for help; start compressions.", "CPR sensor on the sternum, under the hands."], "ms": 0}, {"goal": "Pads on with minimal pause.", "steps": ["OneStep CPR pads on, connected to the cable.", "Compressions keep going while you place them."], "ms": 1}, {"goal": "First shock within 2 minutes.", "steps": {"R": ["Selector to DEFIB; Manual Mode softkey, Confirm if asked (CP3-114).", "120 J. CHARGE during compressions.", "Pause, confirm VF, \"Clear\", look, SHOCK."], "X": ["Manual: ENERGY SELECT to 120 J.", "CHARGE during compressions.", "Pause, confirm VF, \"Clear\", look, SHOCK."]}, "ms": 2}, {"goal": "Back on the chest.", "steps": ["Compressions right away, for 2 minutes.", "No pulse or rhythm check first."], "ms": 3}, {"goal": "Still VF: shock 2 at 150 J.", "steps": ["Energy to 150 J; CHARGE during compressions.", "Pause, confirm VF, \"Clear\", look, SHOCK.", "Compressions straight back on."], "ms": 4}], "mode": "locks"}}, "titles": {"w0": "Warm-up race · prove your device is ready", "s1": "S1 · Dizzy, HR 38, BP 78/40", "s2": "S2 · Chest pain, BP 82/50", "s3": "S3 · Unresponsive", "s3f": "S3 · Unresponsive", "s4": "S4 · Flat line?"}, "pts": {"admit": {"t": "0800", "rh": "AF, controlled", "hr": 88, "bp": "128/74", "st": "Admitted · metoprolol on board"}, "chb": {"t": "1015", "rh": "3rd-degree AV block", "hr": 38, "bp": "78/40", "st": "Dizzy, diaphoretic · atropine 1 mg, no response"}, "paced": {"t": "1022", "rh": "Paced, capture", "hr": 70, "bp": "104/62", "st": "TCP 70 ppm · output 10% over threshold"}, "rvr": {"t": "1340", "rh": "AF-RVR", "hr": 168, "bp": "82/50", "st": "Chest pain, SOB · pads still on"}, "sync1": {"t": "1346", "rh": "AF-RVR", "hr": 160, "bp": "84/52", "st": "75 J sync → no conversion"}, "nsr": {"t": "1349", "rh": "Sinus", "hr": 82, "bp": "118/70", "st": "120 J sync, sync reselected → converted"}, "vf": {"t": "1610", "rh": "VF", "hr": "—", "bp": "—", "st": "Unresponsive · K⁺ 2.8 on the 1500 BMP"}, "pea": {"t": "1614", "rh": "PEA", "hr": "—", "bp": "—", "st": "After shock 1, CPR resumed. Do not charge."}, "vff": {"t": "1610", "rh": "VF", "hr": "—", "bp": "—", "st": "Unresponsive · K⁺ 2.8 on the 1500 BMP"}, "vf2": {"t": "1612", "rh": "VF", "hr": "—", "bp": "—", "st": "Still VF after 2 min of CPR · 150 J next"}, "asys": {"t": "1618", "rh": "Asystole?", "hr": "—", "bp": "—", "st": "Flat line after 2 more min of CPR"}, "pea2": {"t": "1619", "rh": "PEA", "hr": "—", "bp": "—", "st": "Organized rhythm, no pulse"}, "rosc": {"t": "1623", "rh": "Sinus tach", "hr": 112, "bp": "96/58", "st": "ROSC → ICU transport on the X"}}};
+  var SB='https://ixzjhchfgicxgaqhmkku.supabase.co/rest/v1/rpc/',KEY='sb_publishable_5MEQDil_WX4DGO0SHK099w_mSYoOMYA';
+  var LOCKOUT=10;
+  var app=document.getElementById('app'),qs=new URLSearchParams(location.search);
+  var code=(qs.get('c')||'').toUpperCase(),T=(qs.get('t')||'').toUpperCase();if(T!=='R'&&T!=='X')T='';
+  var S=null,lastJS='',timer=null,fails=0,view=null,tickT=null;
+  function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+    if(!r.ok)return r.text().then(function(t){throw new Error(t)});return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null})})}
+  var mem={};function gv(k){try{var v=localStorage.getItem(k);return v!=null?v:mem[k]}catch(e){return mem[k]}}
+  function sv(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+  function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
+  var voter=gv('zt_voter');if(!voter){voter=uuid();sv('zt_voter',voter)}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function ans(a){return a&&typeof a==='object'&&!Array.isArray(a)?a[T]:a}
+
+  /* ----- patient strip: the through-line stays visible ----- */
+  function strip(key){
+    var el=document.querySelector('.pt'),p=key&&DATA.pts[key];
+    if(!p){el.hidden=true;return}
+    el.hidden=false;
+    el.innerHTML='<div class="who"><b>'+esc(DATA.who)+'</b> · '+esc(DATA.whoSub)+' · '+esc(p.t)+'</div>'+
+      '<div><small>Rhythm</small><b class="v">'+esc(p.rh)+'</b></div><div><small>HR</small><b class="v">'+esc(p.hr)+'</b></div><div><small>BP</small><b class="v">'+esc(p.bp)+'</b></div>'+
+      (p.st?'<div class="st">'+esc(p.st)+'</div>':'');
+  }
+  function head(){
+    var tm=document.querySelector('.tm');tm.hidden=!T;tm.className='tm'+(T==='X'?' x':'');
+    tm.innerHTML='<i>'+T+'</i>Team '+T+(T==='R'?' · R Series':' · X Series');
+    var rc=document.querySelector('.rc');rc.hidden=!code;document.querySelector('.ctext').textContent=code;
+  }
+
+  /* ----- join ----- */
+  function askCode(msg){
+    strip(null);app.innerHTML='<div class="eb">Team phone</div><h1>Enter the team room code</h1><p class="sub">It is under the team QR codes on the big screen.</p>'+
+      '<input class="ci" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE" value="'+esc(code)+'"><button class="go">Join ▶</button><div class="err">'+esc(msg||'')+'</div>';
+    app.querySelector('.go').onclick=function(){var c=app.querySelector('.ci').value.trim().toUpperCase();if(c.length!==4){app.querySelector('.err').textContent='Codes are 4 letters or numbers.';return}
+      rpc('cw_get_state',{p_code:c}).then(function(s){if(!s){app.querySelector('.err').textContent='No room with that code.';return}code=c;fix();start()}).catch(function(){app.querySelector('.err').textContent='Can’t connect. Try Wi-Fi or cellular.'})};
+  }
+  function askTeam(){
+    app.innerHTML='<div class="eb">Team phone</div><h1>Which team is this phone?</h1><p class="sub">Your facilitator assigned it. One phone per team, held by the Leader / Recorder.</p><div class="pick"><button data-t="R">Team R</button><button data-t="X">Team X</button></div>';
+    app.querySelectorAll('.pick button').forEach(function(b){b.onclick=function(){T=b.getAttribute('data-t');fix();start()}});
+  }
+  function fix(){try{history.replaceState(null,'','?c='+code+'&t='+T)}catch(e){}}
+
+  /* ----- room state ----- */
+  function start(){head();if(!code){askCode();return}if(!T){askTeam();return}poll()}
+  function poll(){
+    clearTimeout(timer);
+    rpc('cw_get_state',{p_code:code}).then(function(s){
+      fails=0;document.querySelector('.dot').className='dot';
+      if(!s){askCode('That team room has ended.');return}
+      var js=JSON.stringify([s.kind,s.sc,s.qkey,s.go,s.q,s.deb,s.pt]);if(js!==lastJS){lastJS=js;S=s;view=null;try{render()}catch(e){console.error('render',e&&e.stack||e)}}
+      timer=setTimeout(poll,document.hidden?5000:1500);
+    }).catch(function(){fails++;document.querySelector('.dot').className='dot off';timer=setTimeout(poll,Math.min(8000,1500*fails))});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&code&&T)poll()});
+
+  /* ----- progress, kept per scenario run, so a reload doesn't lose the team's place ----- */
+  function pk(){return 'zt_'+code+'_'+T+'_'+S.qkey}
+  function solved(){return +(gv(pk())||0)}
+  function lockedUntil(){return +(gv(pk()+'_lo')||0)}
+  function hmask(){return +(gv(pk()+'_h')||0)}
+  var sendQ=null;
+  function send(){sendQ=(T==='X'?1024:0)+hmask()*32+solved();flush()}
+  function flush(){if(sendQ==null)return;var n=sendQ,ch=n;
+    rpc('cw_vote',{p_code:code,p_voter:voter,p_qkey:S.qkey,p_choice:ch}).then(function(){if(sendQ===n)sendQ=null}).catch(function(){setTimeout(flush,3000)})}
+
+  function render(){
+    clearTimeout(tickT);
+    if(!S)return;
+    if(S.kind!=='vote'||!S.sc||!DATA.team[S.sc]){
+      strip(null);
+      app.innerHTML='<div class="wait"><div class="big">'+(S.deb?'💬':'👀')+'</div><h1>'+(S.deb?'Debrief. Phones down, eyes up.':'Eyes on the big screen')+'</h1><p class="sub">'+esc(S.q||'')+'</p><p class="sub">Your locks appear here when a scenario starts.</p></div>';
+      return;
+    }
+    var sc=DATA.team[S.sc],title=DATA.titles[S.sc]||'',TK=S.mode==='tasks';
+    strip(S.pt||sc.open[1]);
+    if(!S.go){
+      app.innerHTML='<div class="eb">'+esc(title)+'</div><h1>Get ready</h1>'+(TK?
+        '<p class="sub">'+sc.tasks.length+' tasks. Read each one out to your team. Stuck? <b>Show steps</b>, or they appear after 30 seconds. Tap <b>Done</b> the moment it is done: that stamps your time.</p><div class="wait"><div class="big">📋</div><p class="sub">Tasks start on Go.</p></div>':
+        '<p class="sub">'+sc.locks.length+' locks. Every answer is on <b>your</b> device. A wrong answer locks this phone for '+LOCKOUT+' seconds.</p><div class="wait"><div class="big">🔒</div><p class="sub">Locks open on Go.</p></div>');
+      return;
+    }
+    if(TK){renderTasks(sc,title);return}
+    var n=solved(),L=sc.locks,h='';
+    h='<div class="eb">'+esc(title)+'</div>';
+    // the newest story beat stays on top: the opening beat, or the beat from the last lock opened
+    var bt=sc.open[0],bl='Patient';for(var k=0;k<n&&k<L.length;k++)if(L[k].beat){bt=L[k].beat[0];bl='Update'}
+    h+='<div class="beat"><small>'+bl+'</small>'+esc(bt)+'</div>';
+    if(view&&view.j===n-1&&view.fb){ // just opened: show the answer + feedback, then move on
+      h+=lockHtml(L[view.j],view.j,L.length,view);
+      h+='<button class="go nx">'+(n<L.length?'Next lock ▶':'Done ▶')+'</button>';
+    }else if(n>=L.length){
+      h+='<div class="wait"><div class="big">🔓</div><h1>All '+L.length+' locks open</h1><p class="sub">Finish on the device. The facilitator calls the end.</p></div>';
+    }else{
+      h+=lockHtml(L[n],n,L.length,view&&view.j===n?view:null);
+    }
+    if(n)h+='<ul class="done">'+L.slice(0,n).map(function(x){return '<li><b>✓</b>'+esc(x.btn||ans(x.q))+'</li>'}).join('')+'</ul>';
+    app.innerHTML=h;wire(L,n);
+    var lo=lockedUntil()-Date.now();if(lo>0)tickT=setTimeout(render,Math.min(1000,lo+50));
+  }
+  /* ----- task mode: goal first, steps on Hint or after 30 s, Done stamps the split ----- */
+  var HINT_S=30;
+  function steps(x){var a=x.steps;return a&&!Array.isArray(a)?a[T]:(a||[])}
+  function renderTasks(sc,title){
+    var L=sc.tasks,n=solved(),h='<div class="eb">'+esc(title)+'</div><div class="beat"><small>Patient</small>'+esc(sc.open[0])+'</div>';
+    if(n>=L.length){h+='<div class="wait"><div class="big">✅</div><h1>All '+L.length+' tasks done</h1><p class="sub">Finish on the device. The facilitator calls the end.</p></div>'}
+    else{
+      var x=L[n],sk=pk()+'_s'+n,t0=+(gv(sk)||0);if(!t0){t0=Date.now();sv(sk,t0)}
+      var shown=(hmask()&(1<<n))||Date.now()-t0>=HINT_S*1000,left=Math.max(0,Math.ceil((t0+HINT_S*1000-Date.now())/1000));
+      h+='<div class="lk"><div class="lkh"><span class="n">TASK '+(n+1)+' OF '+L.length+'</span><span>read it out</span></div><div class="q tg">'+esc(x.goal)+'</div>'+
+        (shown?'<ol class="stp">'+steps(x).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>':'<button class="hint">💡 Show steps <small>('+left+' s)</small></button>')+
+        '<button class="go big dn">Done ✓</button></div>';
+      if(!shown)tickT=setTimeout(render,1000);
+    }
+    if(n)h+='<ul class="done">'+L.slice(0,n).map(function(x,j){return '<li><b>✓</b>'+esc(x.goal)+(hmask()&(1<<j)?' <span class="hu">💡</span>':'')+'</li>'}).join('')+'</ul>';
+    app.innerHTML=h;
+    var hb=app.querySelector('.hint');if(hb)hb.onclick=function(){sv(pk()+'_h',hmask()|(1<<n));send();render()};
+    var db=app.querySelector('.dn');if(db)db.onclick=function(){
+      // auto-revealed steps don't count as a hint; only the button does
+      sv(pk(),n+1);send();render();window.scrollTo(0,0)};
+  }
+  function lockHtml(x,j,tot,v){
+    var lo=Math.max(0,Math.ceil((lockedUntil()-Date.now())/1000)),dis=(v&&v.fb==='ok')||lo>0?' disabled':'';
+    var fb=function(){if(!v||!v.fb)return '';return '<div class="fb '+v.fb+'">'+esc(v.fb==='ok'?(v.msg||x.ok||'Open.'):(x.no||'Not that one.'))+(v.fb==='no'&&lo>0?'<span class="cd">🔒 Locked '+lo+' s</span>':'')+'</div>'};
+    var h='<div class="lk"><div class="lkh"><span class="n">'+(v&&v.fb==='ok'?'🔓':'🔒')+' LOCK '+(j+1)+' OF '+tot+'</span><span>'+(x.kind==='tap'?'tap when done':'read your device')+'</span></div><div class="q">'+esc(ans(x.q))+'</div>';
+    if(x.kind==='tap'){h+='<button class="go big tap"'+dis+'>'+esc(x.btn)+'</button>'+fb()}
+    else if(x.kind==='pick'){ans(x.o).forEach(function(o,k){var cls=v&&v.pick===k?(v.fb==='ok'?' ok':' no'):'';h+='<button class="opt'+cls+'" data-k="'+k+'"'+dis+'>'+esc(o)+'</button>';if(v&&v.pick===k)h+=fb()})}
+    else if(x.kind==='num'){h+='<div class="row"><label>'+esc(x.unit||'')+'<input class="n1" inputmode="numeric" pattern="[0-9]*" value="'+esc(v&&v.val!=null?v.val:'')+'"'+dis+'></label></div>'+fb()+'<button class="go chk"'+dis+'>Unlock</button>'}
+    else if(x.kind==='pace'){h+='<div class="row"><label>Threshold (mA)<input class="n1" inputmode="numeric" pattern="[0-9]*" value="'+esc(v&&v.val!=null?v.val:'')+'"'+dis+'></label><label>Output now (mA)<input class="n2" inputmode="numeric" pattern="[0-9]*" value="'+esc(v&&v.val2!=null?v.val2:'')+'"'+dis+'></label></div>'+fb()+'<button class="go chk"'+dis+'>Unlock</button>'}
+    return h+'</div>';
+  }
+  function wire(L,n){
+    var nx=app.querySelector('.nx');if(nx)nx.onclick=function(){view=null;render();window.scrollTo(0,0)};
+    if(n>=L.length||(view&&view.fb==='ok'))return;
+    var x=L[n];
+    var tap=app.querySelector('.tap');if(tap)tap.onclick=function(){ok(n,{})};
+    app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=+b.getAttribute('data-k');k===ans(x.a)?ok(n,{pick:k}):no(n,{pick:k})}});
+    var chk=app.querySelector('.chk');if(chk)chk.onclick=function(){
+      var a=parseFloat(app.querySelector('.n1').value),b=app.querySelector('.n2')?parseFloat(app.querySelector('.n2').value):null,v={val:isNaN(a)?'':a,val2:b==null||isNaN(b)?'':b};
+      if(x.kind==='num'){Math.abs(a-ans(x.a))<0.5?ok(n,v):no(n,v);return}
+      // pace: threshold found on the device, output about 10% above it (device steps allowed)
+      if(isNaN(a)||isNaN(b)||a<5||a>200){no(n,v);return}
+      if(b>=a*1.08&&b<=a*1.25+2){v.msg='Threshold '+a+' mA → output '+b+' mA. '+x.ok;ok(n,v)}else no(n,v);
+    };
+  }
+  function ok(n,v){v.j=n;v.fb='ok';view=v;sv(pk(),n+1);send();render()}
+  function no(n,v){v.j=n;v.fb='no';view=v;sv(pk()+'_lo',Date.now()+LOCKOUT*1000);render()}
+
+  head();start();
+})();
+</script>
+</body></html>

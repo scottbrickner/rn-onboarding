@@ -112,3 +112,25 @@
 .nav .grp{flex:none;display:flex;gap:8px}
 .nav .btn{white-space:nowrap;flex:none}
 .nav .hint{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+/* team phones */
+.zpg{display:block;margin-top:4px;font-size:11px;color:var(--dim);font-weight:700}
+.zteam{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.zq{display:flex;gap:12px;align-items:center;border:1px solid var(--hair);padding:10px 14px 10px 10px;background:#fff}
+.zqqr{width:112px;height:112px}.zqqr svg{width:100%;height:100%}
+.zq b{display:block;font-family:'Montserrat','Segoe UI',sans-serif;font-size:20px;color:var(--ink)}
+.zq small{display:block;font-size:12px;color:var(--dim)}
+.zq span{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--pri)}
+.zqnote{flex-basis:100%;font-size:13px;color:var(--dim)}
+.zqnote b{color:var(--ink);letter-spacing:.06em}
+.zqnew{border:0;background:none;color:var(--pri);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.zqoff{font-size:14px;color:var(--dim);margin-bottom:14px}
+.zqx{font-size:11px;word-break:break-all}
+.zqov{position:absolute;inset:0;background:rgba(255,255,255,.96);z-index:40;display:none;align-items:center;justify-content:center}
+.zqov.on{display:flex}
+.zqin{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.zqov .zqqr{width:220px;height:220px}
+.zqov .zqbody{display:flex;gap:28px;flex-wrap:wrap;max-width:900px}
+.zhn{margin-top:10px;padding-top:8px;border-top:1px solid var(--hair);font-size:13px;color:var(--dim);display:grid;gap:3px}
+.zhn b{color:var(--ink);font-size:12px;letter-spacing:.06em}
+.zhn i{font-style:normal;font-weight:700;color:var(--ink);display:inline-block;width:18px}
+.zchip.ph::after{content:'📱';font-size:10px;margin-left:3px}

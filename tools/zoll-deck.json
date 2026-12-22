@@ -141,12 +141,12 @@
  "sc": {
   "w0": {
    "title": "Warm-up race · prove your device is ready",
-   "goal": "Prove your device is ready for a code. <b>Go.</b>",
-   "target": "Lanes stop at a PASSED test",
+   "goal": "Prove your device is ready for a code: defib <b>and</b> pacer. <b>Go.</b>",
+   "target": "Lanes stop at a passed pacer test",
    "ms": [
     "Indicator read",
-    "Manual test started",
-    "Test passed"
+    "Defib test passed",
+    "Pacer test passed"
    ],
    "ck": [
     [
@@ -159,6 +159,10 @@
      "30 J test run to a PASSED message",
      "CP3-114 3.i–j",
      1
+    ],
+    [
+     "Pacer test run: markers, 4:1 (R) or status bar (X), pads-off alarm",
+     "CP3-114 3.i–j"
     ],
     [
      "Knows the next step on a fail: Biomed",
@@ -175,6 +179,11 @@
      "X: hourglass in the RFU window each shift; weekly test.",
      "Two beeps → SELF TEST PASSED → 30 J short test → \"DEFIB SHORT TEST PASSED\".",
      "CP3-114 3.j"
+    ],
+    [
+     "Test the pacer, not just the defib.",
+     "R: 150 ppm, RECORDER, hold 4:1, then 0 / 16 mA pads-off check. X: Fixed 60 ppm, 100 mA, SHORT DETECTED, then CHECK THERAPY ELECTRODES.",
+     "CP3-114 3.i–j"
     ],
     [
      "A failed check means Biomed now.",
@@ -546,7 +555,8 @@
    "sec": "Open",
    "l": "How this runs",
    "q": "Two teams. <b>Team R</b> runs the R Series (crash cart). <b>Team X</b> runs the X Series (transport). Every scenario, rotate roles: <b>Device · Compressions · Leader / Recorder</b>.",
-   "z": "Practice, not a grade. Checklist first, time second; a safety miss loses the round."
+   "z": "Practice, not a grade. Checklist first, time second; a safety miss loses the round.",
+   "teamqr": true
   },
   {
    "k": "p1",
@@ -1123,5 +1133,700 @@
    "h": "Validation happens at the annual ZOLL skills station.",
    "s": "Policies: NASP03 · NA10-104A.1 · NA10-129B · CP3-114 · ZOLL R Series and X Series Operator's Guides"
   }
- ]
+ ],
+ "team": {
+  "w0": {
+   "open": [
+    "Prove your device is ready for a code: defib and pacer.",
+    null
+   ],
+   "locks": [
+    {
+     "kind": "pick",
+     "q": "Look at your readiness indicator. What does it show?",
+     "o": [
+      "Green check",
+      "Red X",
+      "Black hourglass",
+      "Wrench"
+     ],
+     "a": {
+      "R": 0,
+      "X": 2
+     },
+     "ms": 0,
+     "ok": "That is your device's \"ready\" sign.",
+     "no": "Not on your device. Look again at the indicator."
+    },
+    {
+     "kind": "pick",
+     "q": "Run the 30 J defib test. Which message did your screen show?",
+     "o": [
+      "30J TEST OK",
+      "DEFIB SHORT TEST PASSED",
+      "SELF TEST PASSED",
+      "CHECK PADS"
+     ],
+     "a": {
+      "R": 0,
+      "X": 1
+     },
+     "ms": 1,
+     "ok": "Defib passed. Now the pacer.",
+     "no": "That message is not on your screen. Read it word for word."
+    },
+    {
+     "kind": "pick",
+     "q": {
+      "R": "Pacer test: PACER, 150 ppm, RECORDER, then hold 4:1. How far apart are the pace markers now?",
+      "X": "Pacer test: Fixed, 60 ppm, 100 mA, Start Pacer, then close the dialog. What does the pacer status bar say?"
+     },
+     "o": {
+      "R": [
+       "About 1 cm",
+       "About 4 cm",
+       "About 25 mm",
+       "No markers"
+      ],
+      "X": [
+       "PACING: SHORT DETECTED",
+       "PACING: CHECK THERAPY ELECTRODES",
+       "CHECK PADS",
+       "LEAD FAULT"
+      ]
+     },
+     "a": {
+      "R": 1,
+      "X": 0
+     },
+     "ok": "Pacer fires on the test load.",
+     "no": "Run the step again and read the strip or the status bar."
+    },
+    {
+     "kind": "pick",
+     "q": "Pacer still on: disconnect the cable from the test port or test connector. What appears?",
+     "o": [
+      "CHECK PADS / POOR PAD CONTACT",
+      "PACING: CHECK THERAPY ELECTRODES",
+      "LEAD FAULT",
+      "30J TEST FAILED"
+     ],
+     "a": {
+      "R": 0,
+      "X": 1
+     },
+     "ms": 2,
+     "ok": "It tells you when the pads come off. Reconnect and clear the alarm (R) or turn the pacer off (X).",
+     "no": "Not on your device. Unplug it and read the screen."
+    },
+    {
+     "kind": "pick",
+     "q": "If the test had failed, what is next?",
+     "o": [
+      "Out of service, call Biomed, swap the device",
+      "Run it again tomorrow",
+      "Use it and note it on the log",
+      "Tell the next shift"
+     ],
+     "a": 0,
+     "ok": "Biomed now (CP3-114 3.k).",
+     "no": "A failed device does not stay on the cart.",
+     "beat": [
+      "Both devices ready. Bed 12 is admitted.",
+      "admit"
+     ]
+    }
+   ],
+   "tasks": [
+    {
+     "goal": "Read your readiness indicator.",
+     "steps": {
+      "R": [
+       "Find the Code Readiness indicator on the front panel.",
+       "Green check = ready. Red X = not ready."
+      ],
+      "X": [
+       "Find the RFU (ready for use) window, top right.",
+       "Black hourglass = ready. Red X = not ready."
+      ]
+     },
+     "ms": 0
+    },
+    {
+     "goal": "Run the 30 J defib test.",
+     "steps": {
+      "R": [
+       "Unopened OneStep pads on the cable: they are the test port.",
+       "Off for 10 s. Selector to ON, press Manual Mode (Confirm if asked). Four beeps.",
+       "ENERGY SELECT to 30 J, CHARGE, then SHOCK.",
+       "Look for 30J TEST OK."
+      ],
+      "X": [
+       "Cable on the test connector: SHORT DETECTED.",
+       "Energy arrow to 30 J (PADS SHORT DETECTED SELECT 30J TO TEST).",
+       "CHARGE (under 7 s), then press and hold SHOCK.",
+       "Look for DEFIB SHORT TEST PASSED."
+      ]
+     },
+     "ms": 1
+    },
+    {
+     "goal": "Test the pacer.",
+     "steps": {
+      "R": [
+       "Selector to PACER. RATE to 150 ppm, press RECORDER: a pace marker about every 1 cm.",
+       "Hold 4:1: markers about every 4 cm.",
+       "OUTPUT to 0 mA: no CHECK PADS.",
+       "Unplug the OneStep cable, OUTPUT to 16 mA or more: CHECK PADS / POOR PAD CONTACT and the pace alarm.",
+       "Reconnect, press Clear Pace Alarm."
+      ],
+      "X": [
+       "Press PACER: Fixed, 60 ppm, 100 mA, Start Pacer.",
+       "Green pace indicator flashes once a second; markers every 25 mm on the printout.",
+       "Close the dialog: PACING: SHORT DETECTED.",
+       "Disconnect the test connector: PACING: CHECK THERAPY ELECTRODES.",
+       "PACER, then Turn Pacer Off."
+      ]
+     },
+     "ms": 2
+    },
+    {
+     "goal": "Any test failed?",
+     "steps": [
+      "Out of service, call Biomed, swap the device (CP3-114 3.k)."
+     ]
+    }
+   ],
+   "mode": "tasks"
+  },
+  "s1": {
+   "open": [
+    "Dizzy and diaphoretic. Atropine 1 mg given, no change. Order: transcutaneous pacing, rate 70.",
+    "chb"
+   ],
+   "locks": [
+    {
+     "kind": "tap",
+     "q": "Pads on and connected?",
+     "btn": "Pads on",
+     "ms": 0
+    },
+    {
+     "kind": "num",
+     "q": "Pacer on, rate per the order. What rate does your screen show?",
+     "unit": "ppm",
+     "a": 70,
+     "ms": 1,
+     "ok": "Rate 70.",
+     "no": "Read the rate off the pacer screen. The order says 70."
+    },
+    {
+     "kind": "pace",
+     "q": "Raise output until every spike captures. Then set output 10% over threshold.",
+     "ms": 2,
+     "ok": "Threshold plus 10%. Your sim captures near 45 mA every time; real patients vary.",
+     "no": "Output should be about 10% above the threshold you found."
+    },
+    {
+     "kind": "pick",
+     "q": "Confirm mechanical capture. Where do you check the pulse?",
+     "o": [
+      "Femoral pulse",
+      "Carotid pulse",
+      "The monitor shows a spike for each beat",
+      "The chest twitches with each spike"
+     ],
+     "a": 0,
+     "ms": 3,
+     "ok": "Peripheral pulse, matched to the paced rate.",
+     "no": "That can fool you: pacing makes muscles jerk and spikes show either way. Check a femoral pulse.",
+     "beat": [
+      "Paced at 70, BP 104/62. The patient says: \"That really hurts.\"",
+      "paced"
+     ]
+    },
+    {
+     "kind": "pick",
+     "q": "What do you ask the provider for now?",
+     "o": [
+      "Analgesia or sedation",
+      "Atropine again",
+      "Rate up to 100",
+      "Turn the pacer off"
+     ],
+     "a": 0,
+     "ok": "Pacing hurts. Ask for comfort (NA10-104A.1 7j).",
+     "no": "Listen to the patient.",
+     "beat": [
+      "S1 done. Eyes up for the debrief.",
+      null
+     ]
+    }
+   ],
+   "tasks": [
+    {
+     "goal": "Pads on and connected.",
+     "steps": [
+      "Clip hair, don't shave; clean, dry skin.",
+      "Anterior-posterior or anterolateral; not over a patch or device.",
+      "Connect to the device cable."
+     ],
+     "ms": 0
+    },
+    {
+     "goal": "Start pacing at the ordered rate (70).",
+     "steps": {
+      "R": [
+       "Selector to PACER.",
+       "RATE knob (right) to 70 ppm."
+      ],
+      "X": [
+       "Press PACER on the bottom row.",
+       "Set rate to 70 ppm in the PACER window (arrow keys + Select)."
+      ]
+     },
+     "ms": 1
+    },
+    {
+     "goal": "Find capture, then set output 10% above threshold.",
+     "steps": {
+      "R": [
+       "Turn OUTPUT mA (left knob) up slowly until every spike has a wide QRS.",
+       "Note the threshold, then add 10%.",
+       "Hold 4:1 to see the underlying rhythm."
+      ],
+      "X": [
+       "Raise output (mA) in the PACER window until every spike captures.",
+       "Note the threshold, then add 10%."
+      ]
+     },
+     "ms": 2
+    },
+    {
+     "goal": "Confirm mechanical capture.",
+     "steps": [
+      "Femoral pulse that matches the paced rate.",
+      "Not the carotid: muscle jerk from pacing mimics a pulse."
+     ],
+     "ms": 3
+    },
+    {
+     "goal": "Ask for comfort.",
+     "steps": [
+      "Pacing hurts. Request analgesia or sedation (NA10-104A.1 7j)."
+     ]
+    }
+   ],
+   "mode": "tasks"
+  },
+  "s2": {
+   "open": [
+    "Chest pain, short of breath, BP 82/50. Order: synchronized cardioversion, 75 J. Sedation given.",
+    "rvr"
+   ],
+   "locks": [
+    {
+     "kind": "pick",
+     "q": "Turn sync on. What marks each R wave on your screen?",
+     "o": [
+      "▼ An arrow above each R wave",
+      "An S on each R wave",
+      "No mark: markers only print",
+      "A red dot on each T wave"
+     ],
+     "a": {
+      "R": 0,
+      "X": 1
+     },
+     "ms": 0,
+     "ok": "Markers on the R waves: sync is on.",
+     "no": "Not on your device. Look closely at the R waves."
+    },
+    {
+     "kind": "num",
+     "q": "What energy is selected for shock 1?",
+     "unit": "J",
+     "a": 75,
+     "ok": "75 J, per the order.",
+     "no": "Check the energy on your screen against the order."
+    },
+    {
+     "kind": "tap",
+     "q": "O₂ away, \"All clear\", look. Shock delivered?",
+     "btn": "Shock 1 delivered",
+     "ms": 1,
+     "beat": [
+      "Still AF-RVR, BP 84/52. Order: 120 J synchronized.",
+      "sync1"
+     ]
+    },
+    {
+     "kind": "pick",
+     "q": "Look at your screen right now. Is sync on?",
+     "o": [
+      "Yes, still on",
+      "No: it dropped back to defib"
+     ],
+     "a": 1,
+     "ok": "Both devices drop sync after every shock.",
+     "no": "Look again: the sync label and the markers are gone."
+    },
+    {
+     "kind": "pick",
+     "q": "Reselect sync. What marks the R waves now?",
+     "o": [
+      "▼ An arrow above each R wave",
+      "An S on each R wave",
+      "No mark: markers only print",
+      "A red dot on each T wave"
+     ],
+     "a": {
+      "R": 0,
+      "X": 1
+     },
+     "ms": 2,
+     "ok": "Sync is back. Now 120 J.",
+     "no": "Not on your device. Look at the R waves again.",
+     "beat": [
+      "Deliver shock 2. The facilitator calls the rhythm.",
+      null
+     ]
+    }
+   ],
+   "tasks": [
+    {
+     "goal": "Sync on and confirm the markers.",
+     "steps": {
+      "R": [
+       "Press the Sync On/Off softkey (rightmost).",
+       "Check for a marker over every R wave."
+      ],
+      "X": [
+       "Press the Sync quick-access key (5th).",
+       "Check for an S on every R wave."
+      ]
+     },
+     "ms": 0
+    },
+    {
+     "goal": "Shock 1 at 75 J.",
+     "steps": {
+      "R": [
+       "Energy arrows to 75 J.",
+       "CHARGE. O₂ away, \"All clear\", look.",
+       "Press and hold SHOCK until it fires."
+      ],
+      "X": [
+       "ENERGY SELECT to 75 J.",
+       "CHARGE. O₂ away, \"All clear\", look.",
+       "Press and hold SHOCK until it fires."
+      ]
+     },
+     "ms": 1
+    },
+    {
+     "goal": "Get ready for shock 2 (order: 120 J).",
+     "steps": {
+      "R": [
+       "Reassess rhythm, pulse, BP.",
+       "Sync dropped after the shock: press Sync On/Off again.",
+       "Markers back on the R waves."
+      ],
+      "X": [
+       "Reassess rhythm, pulse, BP.",
+       "Sync dropped after the shock: press the Sync key again.",
+       "S back on the R waves."
+      ]
+     },
+     "ms": 2
+    },
+    {
+     "goal": "Shock 2 at 120 J.",
+     "steps": {
+      "R": [
+       "Energy arrows to 120 J.",
+       "CHARGE. O₂ away, \"All clear\", look.",
+       "Press and hold SHOCK until it fires."
+      ],
+      "X": [
+       "ENERGY SELECT to 120 J.",
+       "CHARGE. O₂ away, \"All clear\", look.",
+       "Press and hold SHOCK until it fires."
+      ]
+     },
+     "ms": 3
+    }
+   ],
+   "mode": "locks"
+  },
+  "s3": {
+   "open": [
+    "Unresponsive, no pulse. Monitor: VF. Go.",
+    "vf"
+   ],
+   "locks": [
+    {
+     "kind": "tap",
+     "q": "Compressions going?",
+     "btn": "CPR on",
+     "ms": 0
+    },
+    {
+     "kind": "tap",
+     "q": "Pads on and connected?",
+     "btn": "Pads on",
+     "ms": 1
+    },
+    {
+     "kind": "num",
+     "q": "Manual mode. What energy is selected for shock 1?",
+     "unit": "J",
+     "a": 120,
+     "ok": "120 J, the ZOLL default first shock (NASP03).",
+     "no": "Check the energy on your screen."
+    },
+    {
+     "kind": "tap",
+     "q": "Charge during compressions, clear, look. Shock delivered?",
+     "btn": "Shock 1 delivered",
+     "ms": 2
+    },
+    {
+     "kind": "pick",
+     "q": "Shock delivered. What now?",
+     "o": [
+      "Compressions, right away, for 2 minutes",
+      "Pulse check",
+      "Rhythm check",
+      "Charge again"
+     ],
+     "a": 0,
+     "ms": 3,
+     "ok": "CPR straight back on.",
+     "no": "Every second off the chest costs perfusion.",
+     "beat": [
+      "2 minutes later. Rhythm check: organized rhythm. Pulse check, for your Leader only: NO PULSE.",
+      "pea"
+     ]
+    },
+    {
+     "kind": "pick",
+     "q": "Do you charge?",
+     "o": [
+      "No: PEA. CPR and epinephrine",
+      "Yes, 150 J",
+      "Yes, 200 J",
+      "Sync and cardiovert"
+     ],
+     "a": 0,
+     "ms": 4,
+     "ok": "Organized rhythm with no pulse is PEA. Never shocked.",
+     "no": "Organized rhythm plus no pulse: what is that? It never gets a shock."
+    },
+    {
+     "kind": "pick",
+     "q": "New lab from the 1500 BMP: K⁺ 2.8. Which H or T fits?",
+     "o": [
+      "Hypokalemia",
+      "Hypovolemia",
+      "Hypothermia",
+      "Tension pneumothorax"
+     ],
+     "a": 0,
+     "ok": "Hypokalemia. Say it out loud so the provider hears it.",
+     "no": "Read the lab again: K⁺ 2.8.",
+     "beat": [
+      "Keep the code going until the facilitator calls it.",
+      null
+     ]
+    }
+   ],
+   "tasks": [
+    {
+     "goal": "Start CPR.",
+     "steps": [
+      "Call for help; start compressions.",
+      "CPR sensor on the sternum, under the hands."
+     ],
+     "ms": 0
+    },
+    {
+     "goal": "Pads on with minimal pause.",
+     "steps": [
+      "OneStep CPR pads on, connected to the cable.",
+      "Compressions keep going while you place them."
+     ],
+     "ms": 1
+    },
+    {
+     "goal": "First shock within 2 minutes.",
+     "steps": {
+      "R": [
+       "Selector to DEFIB; Manual Mode softkey, Confirm if asked (CP3-114).",
+       "120 J. CHARGE during compressions.",
+       "Pause, confirm VF, \"Clear\", look, SHOCK."
+      ],
+      "X": [
+       "Manual: ENERGY SELECT to 120 J.",
+       "CHARGE during compressions.",
+       "Pause, confirm VF, \"Clear\", look, SHOCK."
+      ]
+     },
+     "ms": 2
+    },
+    {
+     "goal": "Back on the chest.",
+     "steps": [
+      "Compressions right away, for 2 minutes.",
+      "No pulse or rhythm check first."
+     ],
+     "ms": 3
+    },
+    {
+     "goal": "Rhythm check: organized rhythm, no pulse.",
+     "steps": [
+      "That is PEA: do not charge.",
+      "CPR and epinephrine; look for Hs and Ts (K⁺ 2.8 on the 1500 BMP)."
+     ],
+     "ms": 4
+    }
+   ],
+   "mode": "locks"
+  },
+  "s3f": {
+   "open": [
+    "Unresponsive, no pulse. Monitor: VF. Go.",
+    "vff"
+   ],
+   "locks": [
+    {
+     "kind": "tap",
+     "q": "Compressions going?",
+     "btn": "CPR on",
+     "ms": 0
+    },
+    {
+     "kind": "tap",
+     "q": "Pads on and connected?",
+     "btn": "Pads on",
+     "ms": 1
+    },
+    {
+     "kind": "num",
+     "q": "Manual mode. What energy is selected for shock 1?",
+     "unit": "J",
+     "a": 120,
+     "ok": "120 J, the ZOLL default first shock (NASP03).",
+     "no": "Check the energy on your screen."
+    },
+    {
+     "kind": "tap",
+     "q": "Charge during compressions, clear, look. Shock delivered?",
+     "btn": "Shock 1 delivered",
+     "ms": 2
+    },
+    {
+     "kind": "pick",
+     "q": "Shock delivered. What now?",
+     "o": [
+      "Compressions, right away, for 2 minutes",
+      "Pulse check",
+      "Rhythm check",
+      "Charge again"
+     ],
+     "a": 0,
+     "ms": 3,
+     "ok": "CPR straight back on.",
+     "no": "Every second off the chest costs perfusion.",
+     "beat": [
+      "2 minutes later. Rhythm check: still VF.",
+      "vf2"
+     ]
+    },
+    {
+     "kind": "num",
+     "q": "Escalate. What energy is selected for shock 2?",
+     "unit": "J",
+     "a": 150,
+     "ok": "150 J, next in the ZOLL sequence.",
+     "no": "Check your screen: the next step up is the order."
+    },
+    {
+     "kind": "tap",
+     "q": "Clear, look. Shock 2 delivered?",
+     "btn": "Shock 2 delivered",
+     "ms": 4
+    },
+    {
+     "kind": "pick",
+     "q": "New lab from the 1500 BMP: K⁺ 2.8. Which H or T fits?",
+     "o": [
+      "Hypokalemia",
+      "Hypovolemia",
+      "Hypothermia",
+      "Tension pneumothorax"
+     ],
+     "a": 0,
+     "ok": "Hypokalemia. Say it out loud so the provider hears it.",
+     "no": "Read the lab again: K⁺ 2.8.",
+     "beat": [
+      "Keep the code going until the facilitator calls it.",
+      null
+     ]
+    }
+   ],
+   "tasks": [
+    {
+     "goal": "Start CPR.",
+     "steps": [
+      "Call for help; start compressions.",
+      "CPR sensor on the sternum, under the hands."
+     ],
+     "ms": 0
+    },
+    {
+     "goal": "Pads on with minimal pause.",
+     "steps": [
+      "OneStep CPR pads on, connected to the cable.",
+      "Compressions keep going while you place them."
+     ],
+     "ms": 1
+    },
+    {
+     "goal": "First shock within 2 minutes.",
+     "steps": {
+      "R": [
+       "Selector to DEFIB; Manual Mode softkey, Confirm if asked (CP3-114).",
+       "120 J. CHARGE during compressions.",
+       "Pause, confirm VF, \"Clear\", look, SHOCK."
+      ],
+      "X": [
+       "Manual: ENERGY SELECT to 120 J.",
+       "CHARGE during compressions.",
+       "Pause, confirm VF, \"Clear\", look, SHOCK."
+      ]
+     },
+     "ms": 2
+    },
+    {
+     "goal": "Back on the chest.",
+     "steps": [
+      "Compressions right away, for 2 minutes.",
+      "No pulse or rhythm check first."
+     ],
+     "ms": 3
+    },
+    {
+     "goal": "Still VF: shock 2 at 150 J.",
+     "steps": [
+      "Energy to 150 J; CHARGE during compressions.",
+      "Pause, confirm VF, \"Clear\", look, SHOCK.",
+      "Compressions straight back on."
+     ],
+     "ms": 4
+    }
+   ],
+   "mode": "locks"
+  }
+ }
 }

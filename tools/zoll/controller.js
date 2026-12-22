@@ -46,7 +46,8 @@
     var s=CUR,box=card.querySelector('.zlanes');if(!box)return;var r=race(s.sc),sc=D.sc[s.sc];
     box.innerHTML=['R','X'].map(function(k){var nx=r[k].indexOf(null);
       return '<div class="zlane'+(nx<0?' done':'')+'"><div class="zid">'+k+'</div><div><b>Team '+k+'</b><small>'+(k==='R'?'R Series · crash cart':'X Series · transport')+'</small><div class="zms">'+
-      sc.ms.map(function(m,j){var v=r[k][j];return '<button type="button" class="zchip'+(v!==null?' done':j===nx?' nx':'')+'" data-k="'+k+'" data-m="'+j+'">'+m+(v!==null?'<i>'+fmt(v)+'</i>':'')+'</button>'}).join('')+
+      sc.ms.map(function(m,j){var v=r[k][j],ph=v!==null&&r.ph&&r.ph[k][j];return '<button type="button" class="zchip'+(v!==null?' done':j===nx?' nx':'')+(ph?' ph':'')+'" data-k="'+k+'" data-m="'+j+'">'+m+(v!==null?'<i>'+fmt(v)+'</i>':'')+'</button>'}).join('')+
+      (ZT&&ZT.on()&&ZT.has(s.sc)?'<small class="zpg">📱 '+((r.pg||{})[k]||0)+' / '+ZT.items(s.sc).length+' '+ZT.mode(s.sc)+'</small>':'')+
       '</div></div><div class="zt">'+(lastT(r[k])===null?'—':fmt(lastT(r[k])))+'</div></div>'}).join('');
   }
   function setPt(key){
@@ -61,9 +62,9 @@
   /* Facilitator overlay (F): the simulator cue now and next. Hidden unless asked for. */
   function facPaint(){
     if(!FAC)return;var s=CUR;
-    if(!s||!s.sc||!D.sc[s.sc].steps){FAC.innerHTML='<b>Facilitator</b><p>No simulator cue on this slide.</p><p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · V checklist · W all actions · F hide</p>';return}
+    if(!s||!s.sc||!D.sc[s.sc].steps){FAC.innerHTML='<b>Facilitator</b><p>No simulator cue on this slide.</p>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · V checklist · W all actions · T team phones · F hide</p>';return}
     var sc=D.sc[s.sc],r=race(s.sc),p=D.pts[sc.steps[r.step]],n=sc.steps[r.step+1];
-    FAC.innerHTML='<b>Facilitator · '+(s.m||s.sc)+'</b><div class="fc">'+(p&&p.cue||'')+'</div><small>Next cue (N)</small><div class="fn2">'+(n?D.pts[n].cue:'— end of scenario')+'</div><p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · Z reset · F hide</p>';
+    FAC.innerHTML='<b>Facilitator · '+(s.m||s.sc)+'</b><div class="fc">'+(p&&p.cue||'')+'</div><small>Next cue (N)</small><div class="fn2">'+(n?D.pts[n].cue:'— end of scenario')+'</div>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · Z reset · K tasks/locks · T team phones · F hide</p>';
   }
   function facToggle(){if(!FAC){FAC=document.createElement('div');FAC.className='zfac';stage.appendChild(FAC)}FAC.classList.toggle('on');facPaint()}
   /* ---------- debrief ---------- */
@@ -80,6 +81,7 @@
       return '<div class="zsp"><span class="nm">'+m+'</span><i class="br" style="width:'+(a===null?0:Math.max(2,a/mx*100))+'%"></i><span class="tv">R '+(a===null?'—':fmt(a))+'</span><i class="br x" style="width:'+(b===null?0:Math.max(2,b/mx*100))+'%"></i><span class="tv">X '+(b===null?'—':fmt(b))+(gap!==null&&Math.abs(gap)>=15?' <em>Δ'+Math.abs(gap)+'s</em>':'')+'</span></div>'}).join('');
     var vs=best&&Math.abs(best.g)>=1?'Biggest gap: <b>'+best.m+'</b>. Team '+(best.g>0?'X':'R')+' was '+Math.abs(best.g)+' s later. The device or the team?':'Fills in from the race splits.';
     card.querySelector('.zp2').innerHTML=vs;
+    var hn=card.querySelector('.zhn');if(hn)hn.remove();if(ZT&&ZT.hints(s.sc))card.querySelector('.zspl').insertAdjacentHTML('afterend',ZT.hints(s.sc));
     var ck=function(k){var n=r.tk[k].filter(Boolean).length,miss=sc.ck.some(function(c,j){return c[2]&&!r.tk[k][j]});return{n:n,miss:miss}},K={R:ck('R'),X:ck('X')};
     var fin=function(k){var v=r[k][sc.ms.length-1];return v===null?9999:v},rank=function(k){return (K[k].miss?-1e5:0)+K[k].n*1e4-fin(k)};
     var w=!r.shown?'Checklist hidden · '+sc.ck.length+' actions, '+sc.ck.filter(function(c){return c[2]}).length+' safety ✱ · press V':(K.R.miss&&K.X.miss)?'No winner: both teams had a safety miss':'Round: '+(rank('R')===rank('X')?'Tie':rank('R')>rank('X')?'Team R':'Team X')+' · checklist first, time second';
@@ -98,7 +100,7 @@
     }else if(s.t==='title'){
       h='<div class="tt"><div class="hl">'+(s.l||'')+'</div><div class="th">'+s.h+'</div><div class="ts">'+(s.s||'')+'</div>'+(s.len?'<div class="zlen">Run length: <a href="?len=core'+location.hash+'"'+(LEN==='core'?' class="on"':'')+'>45 min · core</a><a href="?len=full'+location.hash+'"'+(LEN==='full'?' class="on"':'')+'>60 min · full</a></div>':'')+'</div>';
     }else if(s.t==='prompt'){
-      h='<div class="pr"><div class="hl">'+(s.l||'Discuss')+'</div><div class="pq">'+s.q+'</div>'+(s.z?'<div class="zing" data-st="1"><b class="ml">So what</b>'+s.z+'</div>':'')+'</div>';
+      h='<div class="pr"><div class="hl">'+(s.l||'Discuss')+'</div><div class="pq">'+s.q+'</div>'+(s.teamqr?'<div class="zteam"></div>':'')+(s.z?'<div class="zing" data-st="1"><b class="ml">So what</b>'+s.z+'</div>':'')+'</div>';
     }else if(s.t==='poll'||s.t==='trivia'){
       var lab=s.l||'📱 Your call';if(s.conf)lab+=' <span class="ch">· then: sure or guessing?</span>';
       h='<div class="qrow"><div><div class="hl">'+lab+'</div><div class="q">'+s.q+'</div></div></div><div class="tiles'+(s.o.length<=4?' two':'')+'">';
@@ -127,7 +129,7 @@
       h='<div class="lh">'+s.h+'</div><div class="zpr"><div><small>1 · Reactions</small><p>One word per team: how did that feel?</p></div><div class="lead"><small>2 · R vs X</small><p class="zp2"></p></div><div><small>3 · Take-home</small><p><b>'+sc2.take+'</b></p></div></div>'+
         '<div class="zdb"><div class="zdl2"><b class="ml">Splits · time from Go</b><div class="zspl"></div></div><div class="zdr"><div class="zwin"></div><div class="zck"></div><div class="ztp" data-st="2"><b class="ml">Teaching points</b>'+sc2.pts.map(function(p){return '<div class="row"><span><b>'+p[0]+'</b> '+p[1]+'</span><span class="r">'+p[2]+'</span></div>'}).join('')+'</div></div></div>';
     }
-    card.innerHTML=h;furniture(s);strip(ptk);
+    card.innerHTML=h;furniture(s);strip(ptk);if(s.teamqr&&ZT)ZT.paint();
     if(s.t==='device'){VIZ=ZDEV.mount(card.querySelector('.zdhost'),s.dev||{})}
     if(s.t==='scenario'){
       var sc3=D.sc[s.sc];
@@ -151,12 +153,14 @@
     if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
     var k=e.key.toLowerCase(),s=CUR;if(!s)return;
     if(k==='f'){facToggle();return}
+    if(k==='t'&&ZT){ZT.toggle();return}
     if(!s.sc)return;var r=race(s.sc);
     if(s.t==='scenario'){
-      if(k==='g'){if(r.run){r.acc=now(r);r.run=false}else{r.t0=performance.now();r.run=true}}
+      if(k==='g'){if(r.run){r.acc=now(r);r.run=false}else{r.t0=performance.now();r.run=true}if(ZT)ZT.push()}
       else if(k==='r'||k==='x'){e.shiftKey?undo(r,k.toUpperCase()):mark(r,k.toUpperCase())}
-      else if(k==='n')nextCue();
-      else if(k==='z'){r.run=false;r.acc=0;r.R=r.R.map(function(){return null});r.X=r.X.map(function(){return null});paintLanes()}
+      else if(k==='n'){nextCue();if(ZT)ZT.push()}
+      else if(k==='k'&&ZT)ZT.flip(s.sc);
+      else if(k==='z'){r.run=false;r.acc=0;r.R=r.R.map(function(){return null});r.X=r.X.map(function(){return null});if(ZT)ZT.reset(s.sc);paintLanes()}
     }else if(s.t==='debrief'){
       if(k==='v'){r.shown=!r.shown;r.all=false;paintDebrief()}
       else if(k==='w'&&r.shown){r.all=!r.all;paintDebrief()}
@@ -197,4 +201,5 @@
     $('.sec').textContent=s.sec||'';
     $('.sec').style.display='none';
     if(window.CWLIVE)CWLIVE.sync();
+    if(ZT)ZT.push();
   }
