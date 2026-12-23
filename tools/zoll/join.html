@@ -145,7 +145,7 @@ button.all{display:block;width:100%;margin-top:10px;font:inherit;font-size:19px;
       fails=0;document.querySelector('.dot').className='dot';
       if(!s){askCode('That session has ended.');return}
       if(!T)return;
-      var js=JSON.stringify([s.kind,s.sc,s.qkey,s.go,s.q,s.pt,s.t0,s.el,s.open,s.reveal,s.i]);if(js!==lastJS){lastJS=js;S=s;view=null;try{render()}catch(e){console.error('render',e&&e.stack||e)}}
+      var js=JSON.stringify([s.kind,s.sc,s.qkey,s.go,s.q,s.pt,s.open,s.reveal,s.i]);if(js===lastJS&&S){S.t0=s.t0;S.el=s.el}if(js!==lastJS){lastJS=js;S=s;view=null;try{render()}catch(e){console.error('render',e&&e.stack||e)}}
       timer=setTimeout(poll,document.hidden?5000:1500);
     }).catch(function(){fails++;document.querySelector('.dot').className='dot off';timer=setTimeout(poll,Math.min(8000,1500*fails))});
   }
@@ -163,10 +163,23 @@ button.all{display:block;width:100%;margin-top:10px;font:inherit;font-size:19px;
   function stampOf(j){var v=gv(pk()+'_t'+j);return v==null?'':fmt(+v)}
   function clockHtml(){return '<div class="clk"><span>Time from Go</span><b class="ck">'+fmt(elapsed())+'</b>'+(S.t0?'':'<em>paused</em>')+'</div>'}
   setInterval(function(){var el=document.querySelector('.ck');if(el&&S)el.textContent=fmt(elapsed())},500);
-  var sendQ=null;
-  function send(){sendQ=(T==='X'?1024:0)+hmask()*32+solved();flush()}
-  function flush(){if(sendQ==null)return;var n=sendQ,ch=n;
-    rpc('cw_vote',{p_code:code,p_voter:voter,p_qkey:S.qkey,p_choice:ch}).then(function(){if(sendQ===n)sendQ=null}).catch(function(){setTimeout(flush,3000)})}
+  /* The server takes one vote per voter per question, choice 0-9. So each finished item is its own vote from its own voter id:
+     choice 0 = a Team R item done, 1 = a Team X item done; 2-5 = R hint on task 1-4, 6-9 = X hint on task 1-4. */
+  var queue=[];
+  function vid(tag){var k='zt_id_'+code+'_'+S.qkey+'_'+tag,v=gv(k);if(!v){v=uuid();sv(k,v)}return v}
+  function send(){
+    var tm=T==='X'?1:0,n=solved(),h=hmask();
+    for(var j=0;j<n;j++)queue.push({v:vid('d'+j),c:tm,q:S.qkey});
+    for(var j2=0;j2<4;j2++)if(h&(1<<j2))queue.push({v:vid('h'+j2),c:2+tm*4+j2,q:S.qkey});
+    flush();
+  }
+  var sending=false;
+  function flush(){
+    if(sending||!queue.length)return;sending=true;
+    var seen={},q=queue;queue=[];q=q.filter(function(x){var k=x.v+x.c;if(seen[k])return false;seen[k]=1;return gv('zt_sent_'+x.q+x.v)!==String(x.c)});
+    Promise.all(q.map(function(x){return rpc('cw_vote',{p_code:code,p_voter:x.v,p_qkey:x.q,p_choice:x.c}).then(function(){sv('zt_sent_'+x.q+x.v,String(x.c))},function(){queue.push(x)})}))
+      .then(function(){sending=false;if(queue.length)setTimeout(flush,3000)});
+  }
 
   function render(){
     clearTimeout(tickT);
@@ -220,9 +233,11 @@ button.all{display:block;width:100%;margin-top:10px;font:inherit;font-size:19px;
     if(conf&&idx!=null)h+='<div class="cf"><div class="ch">How sure are you?</div><button class="cb'+(cf===0?' sel':'')+'" data-c="0"'+(S.reveal?' disabled':'')+'>😎 Sure</button><button class="cb'+(cf===1?' sel':'')+'" data-c="1"'+(S.reveal?' disabled':'')+'>🤔 Guessing</button></div>';
     if(S.reveal&&S.answer!=null)h+='<div class="fb '+(idx===S.answer?'ok':'no')+'">'+(idx==null?'Answer is on the big screen.':idx===S.answer?(cf===0?'Right, and you knew it.':'Right. Trust that gut next time.'):(cf===0?'Confident, but not this time. This is the one to remember.':'Not this time. Check the big screen.'))+'</div>';
     else if(S.reveal)h+='<div class="fb no">Results are on the big screen.</div>';
-    h+='<div class="note">'+(S.reveal?'':idx==null?(S.hold?'Pick one. No answer reveal yet; we come back to it.':'Tap your answer'):conf&&cf===2?'Got it. Now: how sure are you?':(S.hold?'Locked in. We come back to this one.':'Locked in. You can change it until the reveal.'))+'</div>';
+    h+='<div class="note">'+(S.reveal?'':idx==null?(S.hold?'Pick one. No answer reveal yet; we come back to it.':'Tap your answer'):conf&&cf===2?'Now tap Sure or Guessing to send it.':(S.hold?'Locked in. We come back to this one.':'Locked in. You can change it until the reveal.'))+'</div>';
     app.innerHTML=h;
-    function sendV(){var ch=conf?idx+n*cf:idx;sv(vk,ch);var nt=app.querySelector('.note');if(nt)nt.textContent='Sending…';
+    /* The server only stores choices 0-9, so a confidence vote is sent once Sure or Guessing is tapped (answer + n * 0 or 1). */
+    function sendV(){if(conf&&cf===2){sv(vk,idx+n*2);renderVote();return}
+      var ch=conf?idx+n*cf:idx;sv(vk,ch);var nt=app.querySelector('.note');if(nt)nt.textContent='Sending…';
       rpc('cw_vote',{p_code:code,p_voter:voter,p_qkey:S.qkey,p_choice:ch}).then(function(){renderVote()}).catch(function(e){var nt=app.querySelector('.note');if(nt)nt.textContent=/closed/.test(e.message)?'Voting just closed.':'Couldn\'t send. Tap again.'})}
     if(S.reveal)return;
     app.querySelectorAll('.vo').forEach(function(b){b.onclick=function(){if(!S.open)return;idx=+b.getAttribute('data-k');if(!conf)cf=2;sendV()}});

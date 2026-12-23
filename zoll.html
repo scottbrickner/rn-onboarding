@@ -1173,11 +1173,12 @@ return{destroy(){alive=false;host.innerHTML='';}};
        tasks: goal prompt read aloud; Hint (or 30 s) shows the button steps; Done asks a device-read proof check.
        locks: questions answered by reading the team's own device; a wrong answer locks the phone for 10 s.
      The R / X keys stay as the manual fallback. crowd-work is untouched.
-     Leader vote on a run: team * 1024 + hint mask * 32 + items done (R = 0, X = 1). One vote key per run, mode and reset. ---------- */
+     Leader votes on a run (server stores choices 0-9, one per voter): each finished item is a separate vote from its own voter id,
+     choice 0 = Team R item, 1 = Team X item; 2-5 = R hint on task 1-4, 6-9 = X hint on task 1-4. One vote key per run, mode and reset. ---------- */
   var ZT=(function(){
     var SB='https://ixzjhchfgicxgaqhmkku.supabase.co/rest/v1/rpc/',KEY='sb_publishable_5MEQDil_WX4DGO0SHK099w_mSYoOMYA';
     var last='',lastAt=0,pollT=null,busy=false,OPTS=[];
-    for(var n=0;n<2048;n++)OPTS.push('');
+    for(var n=0;n<10;n++)OPTS.push('');  /* the server stores choices 0-9 only */
     function ON(){return !!window.ZT_ON}  /* set by the live build's loader script, which runs after this one */
     /* The live layer saves its room as cw_host_<room>; read it fresh, since P can open or replace it at any time. */
     function room(){try{var r=JSON.parse(localStorage.getItem('cw_host_'+D.room)||'null');if(r&&r.code&&r.key&&Date.now()-r.at<4*3600e3)return r}catch(e){}return null}
@@ -1191,7 +1192,7 @@ return{destroy(){alive=false;host.innerHTML='';}};
     function stateFor(){
       var s=CUR,r=race(s.sc);
       return {deck:'zoll-team',teams:0,i:i,q:label(s),kind:'vote',open:true,hold:true,sc:s.sc,mode:mode(s.sc),qkey:qkey(s.sc),pt:curStep(),
-        t0:r.run?Math.round(Date.now()-now(r)*1000):null,el:Math.round(now(r)),opts:OPTS,nopt:OPTS.length,go:!!(r.run||r.acc>0)};
+        t0:r.run?Math.round(performance.timeOrigin+r.t0-r.acc*1000):null,el:Math.round(now(r)),opts:OPTS,nopt:OPTS.length,go:!!(r.run||r.acc>0)};
     }
     /* Only on a scenario slide; every other slide belongs to the live layer. Re-sent every 4 s in case the live layer wrote over it. */
     function push(force){
@@ -1210,8 +1211,8 @@ return{destroy(){alive=false;host.innerHTML='';}};
     /* Highest count per team wins (a second Leader phone on the same team can't move it backwards); hint bits add up. */
     function take(s,r,c){
       var L=items(s.sc),pg={R:0,X:0},hm={R:0,X:0},ch=false;
-      Object.keys((c&&c.counts)||{}).forEach(function(k){var v=+k,t=Math.floor(v/1024),rem=v%1024,T=t===0?'R':t===1?'X':null;if(!T)return;
-        if(rem%32>pg[T])pg[T]=rem%32;hm[T]|=Math.floor(rem/32)});
+      var cn=(c&&c.counts)||{};pg.R=Math.min(L.length,+cn['0']||0);pg.X=Math.min(L.length,+cn['1']||0);
+      for(var v=2;v<=9;v++)if(+cn[v]>0){var T=v<6?'R':'X';hm[T]|=1<<((v-2)%4)}
       r.ph=r.ph||{R:{},X:{}};r.hint=r.hint||{R:0,X:0};
       ['R','X'].forEach(function(T){
         if(pg[T]!==(r.pg||{})[T]||(r.hint[T]|hm[T])!==r.hint[T])ch=true;
