@@ -164,7 +164,7 @@ class Dev{
   if(s.flash>0){c.fillStyle='rgba(255,255,255,'+(s.flash/.18)+')';c.fillRect(0,0,W,H);}}
 }
 // ---------- R Series (labels from the R Series Operator's Guide, Fig 2-1) ----------
-const R=new Dev('R',{lay:{tr:[.11,.70],msgY:.18,msgAlign:'right',info:.775,time:.855},screen:[295,215,651,440],chargeSec:5,bootMsg:'SELF TEST… ♪♪♪♪',aedStart:true,syncName:'SYNC ON/OFF',
+const R=new Dev('R',{lay:{tr:[.11,.70],msgY:.18,msgAlign:'right',info:.775,time:.855},screen:[295,215,651,440],chargeSec:5,bootMsg:'SELF TEST… ♪♪♪♪',aedStart:false,syncName:'SYNC ON/OFF',
  knob:{x:1183,y:520,pos:{OFF:-90,MONITOR:-55,DEFIB:50,PACER:-114}},
  ctl:[
   {a:'shock',hold:1,x:1191,y:148,r:40,lab:{t:'SHOCK',x:1191,y:148,s:17,c:'#fff'},d:'SHOCK'},
@@ -325,7 +325,7 @@ $('#thr-sim').onclick=()=>{room.thr=45;thrDraw();};
 $('#thr-rnd').onclick=()=>{room.thr=50+2*Math.floor(Math.random()*21);room.thrShow=false;thrDraw();};thrDraw();tog('#lv-ready','ready','Readiness: pass','Readiness: fail');tog('#lv-lbl','lbl','Labels on','Labels off');tog('#lv-snd','snd','Sound on','Sound off');
 function stopDrill(){drill=null;$('#lv-q').textContent='';$('#lv-fb').textContent='';$('#lv-drill').setAttribute('aria-pressed',false);$('#lv-drill').textContent='Find-it drill';host.classList.toggle('nolbl',!room.lbl);}
 $('#lv-drill').addEventListener('click',()=>{if(drill){stopDrill();return;}const it=DRILL[curD].slice().sort(()=>Math.random()-.5);drill={dev:curD,items:it,i:0,ok:0,tries:0};$('#lv-drill').setAttribute('aria-pressed',true);$('#lv-drill').textContent='Stop drill';host.classList.add('nolbl');$('#lv-fb').textContent='';askDrill();});
-const TRY={R:['Knob → MONITOR or DEFIB: four-beep self test','DEFIB starts in AED (Keck config ⚑). Manual Mode → Confirm','ENERGY SELECT ▲▼ · CHARGE · SHOCK glows · press and hold SHOCK','AF 168 → Sync On/Off (rightmost softkey) → markers → charge → hold SHOCK: fires on the next R wave, then sync drops','PACER → OUTPUT mA (right half raises) until capture (sim default 45 mA; Random for drills) · RATE ppm · hold 4:1','VF + CPR good → FIL trace (See-Thru CPR) and the diamond fill; CPR shallow → PUSH HARDER, DEPTH; CPR off → idle timer','ANALYZE during CPR → NOISY ECG · ANALYZE with sync on → REMOVE SYNC · Pads off → CHECK PADS'],
+const TRY={R:['Knob → MONITOR or DEFIB: four-beep self test','DEFIB opens in manual mode (Keck default) · BLS staff press ANALYZE','ENERGY SELECT ▲▼ · CHARGE · SHOCK glows · press and hold SHOCK','AF 168 → Sync On/Off (rightmost softkey) → markers → charge → hold SHOCK: fires on the next R wave, then sync drops','PACER → OUTPUT mA (right half raises) until capture (sim default 45 mA; Random for drills) · RATE ppm · hold 4:1','VF + CPR good → FIL trace (See-Thru CPR) and the diamond fill; CPR shallow → PUSH HARDER, DEPTH; CPR off → idle timer','ANALYZE during CPR → NOISY ECG · ANALYZE with sync on → REMOVE SYNC · Pads off → CHECK PADS'],
  X:['POWER (top of unit) → two beeps','ENERGY SELECT opens manual defib · CHARGE (both devices: under 7 s per the manuals) · hold SHOCK','Sync key (5th) → S markers → shock → sync drops; Disarm appears while charged','PACER opens settings: NAV ▲▼ to move, SELECT to edit, Start Pacer','RFU shows the hourglass; toggle Readiness: fail']};
 function drawTry(){}
 if(opt.rh){const b=host.querySelector('#lv-rh button[data-r="'+opt.rh+'"]');if(b)b.click();}

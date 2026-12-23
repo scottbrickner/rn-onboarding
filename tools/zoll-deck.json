@@ -1257,7 +1257,7 @@
      "steps": {
       "R": [
        "Unopened OneStep pads on the cable: they are the test port.",
-       "Off for 10 s. Selector to ON, press Manual Mode (Confirm if asked). Four beeps.",
+       "Off for 10 s. Selector to ON: four beeps. It opens in manual mode.",
        "ENERGY SELECT to 30 J, CHARGE, then SHOCK.",
        "Look for 30J TEST OK."
       ],
@@ -1662,7 +1662,7 @@
      "goal": "First shock within 2 minutes.",
      "steps": {
       "R": [
-       "Selector to DEFIB; Manual Mode softkey, Confirm if asked (CP3-114).",
+       "Selector to DEFIB: it opens in manual mode, 120 J.",
        "120 J. CHARGE during compressions.",
        "Pause, confirm VF, \"Clear\", look, SHOCK."
       ],
@@ -1796,7 +1796,7 @@
      "goal": "First shock within 2 minutes.",
      "steps": {
       "R": [
-       "Selector to DEFIB; Manual Mode softkey, Confirm if asked (CP3-114).",
+       "Selector to DEFIB: it opens in manual mode, 120 J.",
        "120 J. CHARGE during compressions.",
        "Pause, confirm VF, \"Clear\", look, SHOCK."
       ],
