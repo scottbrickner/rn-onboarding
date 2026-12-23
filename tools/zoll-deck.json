@@ -1250,7 +1250,20 @@
        "Black hourglass = ready. Red X = not ready."
       ]
      },
-     "ms": 0
+     "ms": 0,
+     "chk": {
+      "q": "What does your indicator show?",
+      "o": [
+       "Green check",
+       "Black hourglass",
+       "Red X",
+       "Wrench"
+      ],
+      "a": {
+       "R": 0,
+       "X": 1
+      }
+     }
     },
     {
      "goal": "Run the 30 J defib test.",
@@ -1268,7 +1281,20 @@
        "Look for DEFIB SHORT TEST PASSED."
       ]
      },
-     "ms": 1
+     "ms": 1,
+     "chk": {
+      "q": "Which message did you get?",
+      "o": [
+       "30J TEST OK",
+       "DEFIB SHORT TEST PASSED",
+       "30J TEST FAILED",
+       "CHECK PADS"
+      ],
+      "a": {
+       "R": 0,
+       "X": 1
+      }
+     }
     },
     {
      "goal": "Test the pacer.",
@@ -1288,13 +1314,47 @@
        "PACER, then Turn Pacer Off."
       ]
      },
-     "ms": 2
+     "ms": 2,
+     "chk": {
+      "q": {
+       "R": "Holding 4:1, how far apart are the pace markers?",
+       "X": "With the test connector on, what does the pacer status bar say?"
+      },
+      "o": {
+       "R": [
+        "About 1 cm",
+        "About 4 cm",
+        "About 25 mm",
+        "No markers"
+       ],
+       "X": [
+        "PACING: SHORT DETECTED",
+        "PACING: CHECK THERAPY ELECTRODES",
+        "CHECK PADS",
+        "LEAD FAULT"
+       ]
+      },
+      "a": {
+       "R": 1,
+       "X": 0
+      }
+     }
     },
     {
      "goal": "Any test failed?",
      "steps": [
       "Out of service, call Biomed, swap the device (CP3-114 3.k)."
-     ]
+     ],
+     "chk": {
+      "q": "A test fails. You:",
+      "o": [
+       "Take it out of service, call Biomed, swap",
+       "Run it again tomorrow",
+       "Use it and note it on the log",
+       "Tell the next shift"
+      ],
+      "a": 0
+     }
     }
    ],
    "mode": "tasks"
@@ -1371,7 +1431,17 @@
       "Anterior-posterior or anterolateral; not over a patch or device.",
       "Connect to the device cable."
      ],
-     "ms": 0
+     "ms": 0,
+     "chk": {
+      "q": "Where can the pads NOT go?",
+      "o": [
+       "Over a med patch or implanted device",
+       "Anterior-posterior",
+       "Anterolateral",
+       "On clipped skin"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "Start pacing at the ordered rate (70).",
@@ -1385,7 +1455,17 @@
        "Set rate to 70 ppm in the PACER window (arrow keys + Select)."
       ]
      },
-     "ms": 1
+     "ms": 1,
+     "chk": {
+      "q": "What rate is on your screen?",
+      "o": [
+       "60 ppm",
+       "70 ppm",
+       "80 ppm",
+       "100 ppm"
+      ],
+      "a": 1
+     }
     },
     {
      "goal": "Find capture, then set output 10% above threshold.",
@@ -1400,7 +1480,17 @@
        "Note the threshold, then add 10%."
       ]
      },
-     "ms": 2
+     "ms": 2,
+     "chk": {
+      "q": "Where is your output now?",
+      "o": [
+       "About 10% above the threshold",
+       "Exactly at the threshold",
+       "At maximum mA",
+       "Below the threshold"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "Confirm mechanical capture.",
@@ -1408,13 +1498,34 @@
       "Femoral pulse that matches the paced rate.",
       "Not the carotid: muscle jerk from pacing mimics a pulse."
      ],
-     "ms": 3
+     "ms": 3,
+     "chk": {
+      "q": "Where did you confirm the pulse?",
+      "o": [
+       "Femoral",
+       "Carotid",
+       "On the monitor",
+       "By the chest twitching"
+      ],
+      "a": 0,
+      "no": "Pacing makes muscles jerk; the carotid and the monitor can fool you."
+     }
     },
     {
      "goal": "Ask for comfort.",
      "steps": [
       "Pacing hurts. Request analgesia or sedation (NA10-104A.1 7j)."
-     ]
+     ],
+     "chk": {
+      "q": "What did you ask for?",
+      "o": [
+       "Analgesia or sedation",
+       "Atropine again",
+       "Rate up to 100",
+       "Pacer off"
+      ],
+      "a": 0
+     }
     }
    ],
    "mode": "tasks"
@@ -1506,7 +1617,20 @@
        "Check for an S on every R wave."
       ]
      },
-     "ms": 0
+     "ms": 0,
+     "chk": {
+      "q": "What marks the R waves on your screen?",
+      "o": [
+       "▼ An arrow above each R wave",
+       "An S on each R wave",
+       "No mark: markers only print",
+       "A red dot on each T wave"
+      ],
+      "a": {
+       "R": 0,
+       "X": 1
+      }
+     }
     },
     {
      "goal": "Shock 1 at 75 J.",
@@ -1522,7 +1646,16 @@
        "Press and hold SHOCK until it fires."
       ]
      },
-     "ms": 1
+     "ms": 1,
+     "chk": {
+      "q": "After the shock, is sync still on?",
+      "o": [
+       "Yes, still on",
+       "No: back to defib"
+      ],
+      "a": 1,
+      "ok": "Both devices drop sync after every shock."
+     }
     },
     {
      "goal": "Get ready for shock 2 (order: 120 J).",
@@ -1538,7 +1671,20 @@
        "S back on the R waves."
       ]
      },
-     "ms": 2
+     "ms": 2,
+     "chk": {
+      "q": "What marks the R waves now?",
+      "o": [
+       "▼ An arrow above each R wave",
+       "An S on each R wave",
+       "No mark: markers only print",
+       "A red dot on each T wave"
+      ],
+      "a": {
+       "R": 0,
+       "X": 1
+      }
+     }
     },
     {
      "goal": "Shock 2 at 120 J.",
@@ -1554,7 +1700,17 @@
        "Press and hold SHOCK until it fires."
       ]
      },
-     "ms": 3
+     "ms": 3,
+     "chk": {
+      "q": "What energy did you deliver?",
+      "o": [
+       "75 J",
+       "120 J",
+       "150 J",
+       "200 J"
+      ],
+      "a": 1
+     }
     }
    ],
    "mode": "locks"
@@ -1648,7 +1804,17 @@
       "Call for help; start compressions.",
       "CPR sensor on the sternum, under the hands."
      ],
-     "ms": 0
+     "ms": 0,
+     "chk": {
+      "q": "Compression target?",
+      "o": [
+       "100–120 a minute, at least 2 in (5 cm)",
+       "60–80 a minute, about 1 in",
+       "As fast as possible",
+       "120–140 a minute, 3 in"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "Pads on with minimal pause.",
@@ -1656,7 +1822,17 @@
       "OneStep CPR pads on, connected to the cable.",
       "Compressions keep going while you place them."
      ],
-     "ms": 1
+     "ms": 1,
+     "chk": {
+      "q": "When do the pads go on?",
+      "o": [
+       "While compressions keep going",
+       "After you stop CPR",
+       "After the first shock",
+       "After the pulse check"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "First shock within 2 minutes.",
@@ -1672,7 +1848,18 @@
        "Pause, confirm VF, \"Clear\", look, SHOCK."
       ]
      },
-     "ms": 2
+     "ms": 2,
+     "chk": {
+      "q": "What energy did you deliver?",
+      "o": [
+       "120 J",
+       "150 J",
+       "200 J",
+       "75 J"
+      ],
+      "a": 0,
+      "ok": "120 J, the ZOLL default first shock."
+     }
     },
     {
      "goal": "Back on the chest.",
@@ -1680,7 +1867,17 @@
       "Compressions right away, for 2 minutes.",
       "No pulse or rhythm check first."
      ],
-     "ms": 3
+     "ms": 3,
+     "chk": {
+      "q": "Right after the shock, first thing?",
+      "o": [
+       "Compressions, 2 minutes",
+       "Pulse check",
+       "Rhythm check",
+       "Charge again"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "Rhythm check: organized rhythm, no pulse.",
@@ -1688,7 +1885,17 @@
       "That is PEA: do not charge.",
       "CPR and epinephrine; look for Hs and Ts (K⁺ 2.8 on the 1500 BMP)."
      ],
-     "ms": 4
+     "ms": 4,
+     "chk": {
+      "q": "Organized rhythm, no pulse. Do you charge?",
+      "o": [
+       "No: PEA. CPR and epinephrine",
+       "Yes, 150 J",
+       "Sync and cardiovert",
+       "Yes, 200 J"
+      ],
+      "a": 0
+     }
     }
    ],
    "mode": "locks"
@@ -1782,7 +1989,17 @@
       "Call for help; start compressions.",
       "CPR sensor on the sternum, under the hands."
      ],
-     "ms": 0
+     "ms": 0,
+     "chk": {
+      "q": "Compression target?",
+      "o": [
+       "100–120 a minute, at least 2 in (5 cm)",
+       "60–80 a minute, about 1 in",
+       "As fast as possible",
+       "120–140 a minute, 3 in"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "Pads on with minimal pause.",
@@ -1790,7 +2007,17 @@
       "OneStep CPR pads on, connected to the cable.",
       "Compressions keep going while you place them."
      ],
-     "ms": 1
+     "ms": 1,
+     "chk": {
+      "q": "When do the pads go on?",
+      "o": [
+       "While compressions keep going",
+       "After you stop CPR",
+       "After the first shock",
+       "After the pulse check"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "First shock within 2 minutes.",
@@ -1806,7 +2033,18 @@
        "Pause, confirm VF, \"Clear\", look, SHOCK."
       ]
      },
-     "ms": 2
+     "ms": 2,
+     "chk": {
+      "q": "What energy did you deliver?",
+      "o": [
+       "120 J",
+       "150 J",
+       "200 J",
+       "75 J"
+      ],
+      "a": 0,
+      "ok": "120 J, the ZOLL default first shock."
+     }
     },
     {
      "goal": "Back on the chest.",
@@ -1814,7 +2052,17 @@
       "Compressions right away, for 2 minutes.",
       "No pulse or rhythm check first."
      ],
-     "ms": 3
+     "ms": 3,
+     "chk": {
+      "q": "Right after the shock, first thing?",
+      "o": [
+       "Compressions, 2 minutes",
+       "Pulse check",
+       "Rhythm check",
+       "Charge again"
+      ],
+      "a": 0
+     }
     },
     {
      "goal": "Still VF: shock 2 at 150 J.",
@@ -1823,7 +2071,17 @@
       "Pause, confirm VF, \"Clear\", look, SHOCK.",
       "Compressions straight back on."
      ],
-     "ms": 4
+     "ms": 4,
+     "chk": {
+      "q": "What energy for shock 2?",
+      "o": [
+       "150 J",
+       "120 J",
+       "200 J",
+       "75 J"
+      ],
+      "a": 0
+     }
     }
    ],
    "mode": "locks"

@@ -61,6 +61,7 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
 .hint small{color:var(--dim);font-weight:400}
 .stp{margin:0 0 4px;padding:0 0 0 22px;font-size:17px;line-height:1.4}.stp li{margin:0 0 6px}
 .hu{font-size:12px}
+.pq2{font-size:17px;font-weight:700;margin:12px 0 10px;padding-top:12px;border-top:1px solid var(--hair)}
 .clk{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding:8px 0;border-bottom:1px solid var(--hair)}
 .clk span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .clk b{font-family:'Montserrat','Segoe UI',sans-serif;font-size:28px;color:var(--pri);font-variant-numeric:tabular-nums}
@@ -188,21 +189,41 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
   function steps(x){var a=x.steps;return a&&!Array.isArray(a)?a[T]:(a||[])}
   function renderTasks(sc,title){
     var L=sc.tasks,n=solved(),h='<div class="eb">'+esc(title)+'</div>'+clockHtml()+'<div class="beat"><small>Patient</small>'+esc(sc.open[0])+'</div>';
-    if(n>=L.length){h+='<div class="wait"><div class="big">✅</div><h1>All '+L.length+' tasks done</h1><p class="sub">Finish on the device. The facilitator calls the end.</p></div>'}
-    else{
-      var x=L[n],sk=pk()+'_s'+n,t0=+(gv(sk)||0);if(!t0){t0=Date.now();sv(sk,t0)}
-      var shown=(hmask()&(1<<n))||Date.now()-t0>=HINT_S*1000,left=Math.max(0,Math.ceil((t0+HINT_S*1000-Date.now())/1000));
-      h+='<div class="lk"><div class="lkh"><span class="n">TASK '+(n+1)+' OF '+L.length+'</span><span>read it out</span></div><div class="q tg">'+esc(x.goal)+'</div>'+
-        (shown?'<ol class="stp">'+steps(x).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>':'<button class="hint">💡 Show steps <small>('+left+' s)</small></button>')+
-        '<button class="go big dn">Done ✓</button></div>';
-      if(!shown)tickT=setTimeout(render,1000);
-    }
+    var v=view&&view.task?view:null;
+    if(v&&v.fb==='ok'&&v.j===n-1){ // just proved: show the check, the feedback and the logged time
+      h+=taskHtml(L[v.j],v.j,L.length,v)+'<button class="go nx">'+(n<L.length?'Next task ▶':'Done ▶')+'</button>';
+    }else if(n>=L.length){h+='<div class="wait"><div class="big">✅</div><h1>All '+L.length+' tasks done</h1><p class="sub">Finish on the device. The facilitator calls the end.</p></div>'}
+    else h+=taskHtml(L[n],n,L.length,v&&v.j===n?v:null);
     if(n)h+='<ul class="done">'+L.slice(0,n).map(function(x,j){return '<li><b>✓</b>'+esc(x.goal)+(hmask()&(1<<j)?' <span class="hu">💡</span>':'')+'<i>'+stampOf(j)+'</i></li>'}).join('')+'</ul>';
     app.innerHTML=h;
+    var nx=app.querySelector('.nx');if(nx)nx.onclick=function(){view=null;render();window.scrollTo(0,0)};
+    if(n>=L.length||(v&&v.fb==='ok'))return;
+    var x=L[n];
     var hb=app.querySelector('.hint');if(hb)hb.onclick=function(){sv(pk()+'_h',hmask()|(1<<n));send();render()};
     var db=app.querySelector('.dn');if(db)db.onclick=function(){
-      // auto-revealed steps don't count as a hint; only the button does
-      stamp(n);sv(pk(),n+1);send();render();window.scrollTo(0,0)};
+      if(!x.chk){stamp(n);sv(pk(),n+1);send();view=null;render();window.scrollTo(0,0);return}
+      view={task:1,j:n,chk:1};render()};
+    app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=+b.getAttribute('data-k');
+      if(k===ans(x.chk.a)){stamp(n);view={task:1,j:n,chk:1,pick:k,fb:'ok'};sv(pk(),n+1);send()}
+      else{view={task:1,j:n,chk:1,pick:k,fb:'no'};sv(pk()+'_lo',Date.now()+LOCKOUT*1000)}
+      render()}});
+  }
+  /* A task: goal first; steps on Hint or after 30 s; Done opens a one-question proof check read off the device. */
+  function taskHtml(x,j,tot,v){
+    var sk=pk()+'_s'+j,t0=+(gv(sk)||0);if(!t0){t0=Date.now();sv(sk,t0)}
+    var shown=(hmask()&(1<<j))||Date.now()-t0>=HINT_S*1000,left=Math.max(0,Math.ceil((t0+HINT_S*1000-Date.now())/1000));
+    var lo=Math.max(0,Math.ceil((lockedUntil()-Date.now())/1000)),ok=v&&v.fb==='ok';
+    var h='<div class="lk"><div class="lkh"><span class="n">'+(ok?'✓ ':'')+'TASK '+(j+1)+' OF '+tot+'</span><span>'+(v&&v.chk?'prove it':'read it out')+'</span></div><div class="q tg">'+esc(x.goal)+'</div>'+
+      (shown?'<ol class="stp">'+steps(x).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>':(v&&v.chk?'':'<button class="hint">💡 Show steps <small>('+left+' s)</small></button>'));
+    if(v&&v.chk&&x.chk){
+      var c=x.chk,dis=ok||lo>0?' disabled':'';
+      h+='<div class="pq2">'+esc(ans(c.q))+'</div>';
+      ans(c.o).forEach(function(o,k){var cls=v.pick===k?(v.fb==='ok'?' ok':' no'):'';h+='<button class="opt'+cls+'" data-k="'+k+'"'+dis+'>'+esc(o)+'</button>';
+        if(v.pick===k&&v.fb)h+='<div class="fb '+v.fb+'">'+esc(v.fb==='ok'?(c.ok||'Proved.'):(c.no||'Not on your device. Look again.'))+
+          (v.fb==='ok'?'<span class="cd">⏱ Logged at '+stampOf(j)+'</span>':(lo>0?'<span class="cd">🔒 Locked '+lo+' s</span>':''))+'</div>'});
+    }else h+='<button class="go big dn">Done ✓</button>';
+    if(!shown||lo>0)tickT=setTimeout(render,1000);
+    return h+'</div>';
   }
   function lockHtml(x,j,tot,v){
     var lo=Math.max(0,Math.ceil((lockedUntil()-Date.now())/1000)),dis=(v&&v.fb==='ok')||lo>0?' disabled':'';
