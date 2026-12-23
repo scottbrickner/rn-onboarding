@@ -61,6 +61,11 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
 .hint small{color:var(--dim);font-weight:400}
 .stp{margin:0 0 4px;padding:0 0 0 22px;font-size:17px;line-height:1.4}.stp li{margin:0 0 6px}
 .hu{font-size:12px}
+.clk{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.clk span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.clk b{font-family:'Montserrat','Segoe UI',sans-serif;font-size:28px;color:var(--pri);font-variant-numeric:tabular-nums}
+.clk em{font-style:normal;font-size:12px;color:var(--dim)}
+.done li{display:flex;gap:6px}.done li i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .foot{font-size:11px;color:var(--dim);text-align:center;margin-top:28px;letter-spacing:.06em}
 </style></head>
 <body>
@@ -121,7 +126,7 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
     rpc('cw_get_state',{p_code:code}).then(function(s){
       fails=0;document.querySelector('.dot').className='dot';
       if(!s){askCode('That team room has ended.');return}
-      var js=JSON.stringify([s.kind,s.sc,s.qkey,s.go,s.q,s.deb,s.pt]);if(js!==lastJS){lastJS=js;S=s;view=null;try{render()}catch(e){console.error('render',e&&e.stack||e)}}
+      var js=JSON.stringify([s.kind,s.sc,s.qkey,s.go,s.q,s.deb,s.pt,s.t0,s.el]);if(js!==lastJS){lastJS=js;S=s;view=null;try{render()}catch(e){console.error('render',e&&e.stack||e)}}
       timer=setTimeout(poll,document.hidden?5000:1500);
     }).catch(function(){fails++;document.querySelector('.dot').className='dot off';timer=setTimeout(poll,Math.min(8000,1500*fails))});
   }
@@ -132,6 +137,13 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
   function solved(){return +(gv(pk())||0)}
   function lockedUntil(){return +(gv(pk()+'_lo')||0)}
   function hmask(){return +(gv(pk()+'_h')||0)}
+  /* Scenario clock from the deck: same zero as the projector's lanes (time from Go). */
+  function elapsed(){if(!S)return 0;return S.t0?Math.max(0,(Date.now()-S.t0)/1000):(S.el||0)}
+  function fmt(x){x=Math.round(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+  function stamp(j){sv(pk()+'_t'+j,Math.round(elapsed()))}
+  function stampOf(j){var v=gv(pk()+'_t'+j);return v==null?'':fmt(+v)}
+  function clockHtml(){return '<div class="clk"><span>Time from Go</span><b class="ck">'+fmt(elapsed())+'</b>'+(S.t0?'':'<em>paused</em>')+'</div>'}
+  setInterval(function(){var el=document.querySelector('.ck');if(el&&S)el.textContent=fmt(elapsed())},500);
   var sendQ=null;
   function send(){sendQ=(T==='X'?1024:0)+hmask()*32+solved();flush()}
   function flush(){if(sendQ==null)return;var n=sendQ,ch=n;
@@ -155,7 +167,7 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
     }
     if(TK){renderTasks(sc,title);return}
     var n=solved(),L=sc.locks,h='';
-    h='<div class="eb">'+esc(title)+'</div>';
+    h='<div class="eb">'+esc(title)+'</div>'+clockHtml();
     // the newest story beat stays on top: the opening beat, or the beat from the last lock opened
     var bt=sc.open[0],bl='Patient';for(var k=0;k<n&&k<L.length;k++)if(L[k].beat){bt=L[k].beat[0];bl='Update'}
     h+='<div class="beat"><small>'+bl+'</small>'+esc(bt)+'</div>';
@@ -167,7 +179,7 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
     }else{
       h+=lockHtml(L[n],n,L.length,view&&view.j===n?view:null);
     }
-    if(n)h+='<ul class="done">'+L.slice(0,n).map(function(x){return '<li><b>✓</b>'+esc(x.btn||ans(x.q))+'</li>'}).join('')+'</ul>';
+    if(n)h+='<ul class="done">'+L.slice(0,n).map(function(x,j){return '<li><b>✓</b>'+esc(x.btn||ans(x.q))+'<i>'+stampOf(j)+'</i></li>'}).join('')+'</ul>';
     app.innerHTML=h;wire(L,n);
     var lo=lockedUntil()-Date.now();if(lo>0)tickT=setTimeout(render,Math.min(1000,lo+50));
   }
@@ -175,7 +187,7 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
   var HINT_S=30;
   function steps(x){var a=x.steps;return a&&!Array.isArray(a)?a[T]:(a||[])}
   function renderTasks(sc,title){
-    var L=sc.tasks,n=solved(),h='<div class="eb">'+esc(title)+'</div><div class="beat"><small>Patient</small>'+esc(sc.open[0])+'</div>';
+    var L=sc.tasks,n=solved(),h='<div class="eb">'+esc(title)+'</div>'+clockHtml()+'<div class="beat"><small>Patient</small>'+esc(sc.open[0])+'</div>';
     if(n>=L.length){h+='<div class="wait"><div class="big">✅</div><h1>All '+L.length+' tasks done</h1><p class="sub">Finish on the device. The facilitator calls the end.</p></div>'}
     else{
       var x=L[n],sk=pk()+'_s'+n,t0=+(gv(sk)||0);if(!t0){t0=Date.now();sv(sk,t0)}
@@ -185,16 +197,16 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
         '<button class="go big dn">Done ✓</button></div>';
       if(!shown)tickT=setTimeout(render,1000);
     }
-    if(n)h+='<ul class="done">'+L.slice(0,n).map(function(x,j){return '<li><b>✓</b>'+esc(x.goal)+(hmask()&(1<<j)?' <span class="hu">💡</span>':'')+'</li>'}).join('')+'</ul>';
+    if(n)h+='<ul class="done">'+L.slice(0,n).map(function(x,j){return '<li><b>✓</b>'+esc(x.goal)+(hmask()&(1<<j)?' <span class="hu">💡</span>':'')+'<i>'+stampOf(j)+'</i></li>'}).join('')+'</ul>';
     app.innerHTML=h;
     var hb=app.querySelector('.hint');if(hb)hb.onclick=function(){sv(pk()+'_h',hmask()|(1<<n));send();render()};
     var db=app.querySelector('.dn');if(db)db.onclick=function(){
       // auto-revealed steps don't count as a hint; only the button does
-      sv(pk(),n+1);send();render();window.scrollTo(0,0)};
+      stamp(n);sv(pk(),n+1);send();render();window.scrollTo(0,0)};
   }
   function lockHtml(x,j,tot,v){
     var lo=Math.max(0,Math.ceil((lockedUntil()-Date.now())/1000)),dis=(v&&v.fb==='ok')||lo>0?' disabled':'';
-    var fb=function(){if(!v||!v.fb)return '';return '<div class="fb '+v.fb+'">'+esc(v.fb==='ok'?(v.msg||x.ok||'Open.'):(x.no||'Not that one.'))+(v.fb==='no'&&lo>0?'<span class="cd">🔒 Locked '+lo+' s</span>':'')+'</div>'};
+    var fb=function(){if(!v||!v.fb)return '';return '<div class="fb '+v.fb+'">'+esc(v.fb==='ok'?(v.msg||x.ok||'Open.'):(x.no||'Not that one.'))+(v.fb==='ok'?'<span class="cd">⏱ Logged at '+stampOf(j)+'</span>':'')+(v.fb==='no'&&lo>0?'<span class="cd">🔒 Locked '+lo+' s</span>':'')+'</div>'};
     var h='<div class="lk"><div class="lkh"><span class="n">'+(v&&v.fb==='ok'?'🔓':'🔒')+' LOCK '+(j+1)+' OF '+tot+'</span><span>'+(x.kind==='tap'?'tap when done':'read your device')+'</span></div><div class="q">'+esc(ans(x.q))+'</div>';
     if(x.kind==='tap'){h+='<button class="go big tap"'+dis+'>'+esc(x.btn)+'</button>'+fb()}
     else if(x.kind==='pick'){ans(x.o).forEach(function(o,k){var cls=v&&v.pick===k?(v.fb==='ok'?' ok':' no'):'';h+='<button class="opt'+cls+'" data-k="'+k+'"'+dis+'>'+esc(o)+'</button>';if(v&&v.pick===k)h+=fb()})}
@@ -216,7 +228,7 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
       if(b>=a*1.08&&b<=a*1.25+2){v.msg='Threshold '+a+' mA → output '+b+' mA. '+x.ok;ok(n,v)}else no(n,v);
     };
   }
-  function ok(n,v){v.j=n;v.fb='ok';view=v;sv(pk(),n+1);send();render()}
+  function ok(n,v){stamp(n);v.j=n;v.fb='ok';view=v;sv(pk(),n+1);send();render()}
   function no(n,v){v.j=n;v.fb='no';view=v;sv(pk()+'_lo',Date.now()+LOCKOUT*1000);render()}
 
   head();start();

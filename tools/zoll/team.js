@@ -21,7 +21,7 @@
     function stateFor(){
       var s=CUR,base={deck:'zoll-team',teams:0,i:i,q:s?label(s):''};
       if(s&&s.t==='scenario'&&team(s.sc)){var r=race(s.sc);
-        return Object.assign(base,{kind:'vote',open:true,hold:true,sc:s.sc,mode:mode(s.sc),qkey:qkey(s.sc),pt:curStep(),opts:OPTS,nopt:OPTS.length,go:!!(r.run||r.acc>0)})}
+        return Object.assign(base,{kind:'vote',open:true,hold:true,sc:s.sc,mode:mode(s.sc),qkey:qkey(s.sc),pt:curStep(),t0:r.run?Math.round(Date.now()-now(r)*1000):null,el:Math.round(now(r)),opts:OPTS,nopt:OPTS.length,go:!!(r.run||r.acc>0)})}
       return Object.assign(base,{kind:'wait',open:false,deb:!!(s&&s.t==='debrief')});
     }
     function push(){if(!ON()||!room)return;var st=stateFor(),js=JSON.stringify(st);if(js===last)return;last=js;
