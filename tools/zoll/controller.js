@@ -62,9 +62,9 @@
   /* Facilitator overlay (F): the simulator cue now and next. Hidden unless asked for. */
   function facPaint(){
     if(!FAC)return;var s=CUR;
-    if(!s||!s.sc||!D.sc[s.sc].steps){FAC.innerHTML='<b>Facilitator</b><p>No simulator cue on this slide.</p>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · V checklist · W all actions · T team phones · F hide</p>';return}
+    if(!s||!s.sc||!D.sc[s.sc].steps){FAC.innerHTML='<b>Facilitator</b><p>No simulator cue on this slide.</p>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · V checklist · W all actions · F hide</p>';return}
     var sc=D.sc[s.sc],r=race(s.sc),p=D.pts[sc.steps[r.step]],n=sc.steps[r.step+1];
-    FAC.innerHTML='<b>Facilitator · '+(s.m||s.sc)+'</b><div class="fc">'+(p&&p.cue||'')+'</div><small>Next cue (N)</small><div class="fn2">'+(n?D.pts[n].cue:'— end of scenario')+'</div>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · Z reset · K tasks/locks · T team phones · F hide</p>';
+    FAC.innerHTML='<b>Facilitator · '+(s.m||s.sc)+'</b><div class="fc">'+(p&&p.cue||'')+'</div><small>Next cue (N)</small><div class="fn2">'+(n?D.pts[n].cue:'— end of scenario')+'</div>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · Z reset · K tasks/locks · F hide</p>';
   }
   function facToggle(){if(!FAC){FAC=document.createElement('div');FAC.className='zfac';stage.appendChild(FAC)}FAC.classList.toggle('on');facPaint()}
   /* ---------- debrief ---------- */
@@ -153,7 +153,6 @@
     if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
     var k=e.key.toLowerCase(),s=CUR;if(!s)return;
     if(k==='f'){facToggle();return}
-    if(k==='t'&&ZT){ZT.toggle();return}
     if(!s.sc)return;var r=race(s.sc);
     if(s.t==='scenario'){
       if(k==='g'){if(r.run){r.acc=now(r);r.run=false}else{r.t0=performance.now();r.run=true}if(ZT)ZT.push()}

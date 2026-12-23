@@ -6,9 +6,9 @@ Forked from make_pacer.py: same shell, menu, keys and live layer, Swiss Grid (KE
 tools/pacer/pacer.css plus tools/zoll/zoll.css. Swaps in tools/zoll/controller.js (scenario + race,
 debrief, live device and pads slide types) and inlines tools/zoll/monitor.js and tools/zoll/device.js.
 ?len=full gives the 60-minute run; the default is the 45-minute core. --offline drops the live layer.
-Also writes zoll-team.html (team Leader phone: locks read off the device; solved locks mark the team's
-split) next to the output, from tools/zoll/team.html + the deck's "team" locks; tools/zoll/team.js is
-the deck side (T opens the team room and its two QR codes).
+Also writes zoll-join.html next to the output (from tools/zoll/join.html + the deck's "team" data): the one
+phone page P's QR opens. Everyone votes there; Team R / Team X Leaders also get each run's tasks or locks.
+tools/zoll/team.js is the deck side (writes the room state on scenario slides, reads the Leaders' progress).
 Don't hand-edit zoll.html; edit these files and regenerate.
 """
 import base64, json, os, sys
@@ -54,17 +54,18 @@ if offline:
     rep('</style></head>', '.pbtn,.bbtn{display:none!important}</style></head>')
 else:
     CW = 'https://scottbrickner.github.io/crowd-work/'
+    JOIN = 'https://scottbrickner.github.io/rn-onboarding/zoll-join.html'  # P's QR opens the ZOLL phone page, not crowd-work's
     rep('<script src="vendor/qrcode.js"></script><script src="live.js"></script>',
-        '<script>window.CW_JOIN=%r;window.ZT_ON=true;</script><script src="%svendor/qrcode.js"></script><script src="%slive.js?v=4"></script>' % (CW + 'join.html', CW, CW))
+        '<script>window.CW_JOIN=%r;window.ZT_ON=true;</script><script src="%svendor/qrcode.js"></script><script src="%slive.js?v=4"></script>' % (JOIN, CW, CW))
 open(out, 'w', encoding='utf-8').write(s)
 print('wrote', out, len(s), 'bytes')
 
-# Team phone page (one per team Leader), written next to the deck. Same lock data as the deck.
+# Phone page for everyone (P's QR): votes, plus tasks or locks for the two team Leaders. Same data as the deck.
 if not offline:
     data = {'who': deck['who'], 'whoSub': deck['whoSub'], 'team': deck['team'],
             'titles': {k: v['title'] for k, v in deck['sc'].items()},
             'pts': {k: {f: v[f] for f in ('t', 'rh', 'hr', 'bp', 'st') if f in v} for k, v in deck['pts'].items()}}
-    tp = rd('zoll', 'team.html').replace('__DATA__', json.dumps(data, ensure_ascii=False))
-    tout = os.path.join(os.path.dirname(os.path.abspath(out)), 'zoll-team.html')
+    tp = rd('zoll', 'join.html').replace('__DATA__', json.dumps(data, ensure_ascii=False))
+    tout = os.path.join(os.path.dirname(os.path.abspath(out)), 'zoll-join.html')
     open(tout, 'w', encoding='utf-8').write(tp)
     print('wrote', tout, len(tp), 'bytes')

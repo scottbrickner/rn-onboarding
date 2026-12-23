@@ -554,6 +554,11 @@ html,body{background:#fff}
 .zhn b{color:var(--ink);font-size:12px;letter-spacing:.06em}
 .zhn i{font-style:normal;font-weight:700;color:var(--ink);display:inline-block;width:18px}
 .zchip.ph::after{content:'📱';font-size:10px;margin-left:3px}
+.zqsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);width:100%}
+.zqsteps div{background:#fff;padding:12px 14px;font-size:16px;line-height:1.35;color:var(--ink)}
+.zqsteps b{display:block;font-family:'Montserrat','Segoe UI',sans-serif;font-size:22px;color:var(--pri);margin-bottom:4px}
+.zqsteps em{font-style:normal;font-weight:700;color:var(--pri)}
+.zqsteps small{display:block;margin-top:4px;font-size:13px;color:var(--dim)}
 </style></head><body>
 <div class="stage"><div class="glow"></div>
 <div class="top"><div class="kick">ZOLL R + X primer · ICU + PCO</div><div class="pills"><span class="pill sec"></span><span class="pill tpill">45 MIN</span><span class="pill votes" style="display:none"></span><span class="pill livepill" style="display:none;cursor:pointer"></span><span class="pill count"></span></div></div>
@@ -1020,9 +1025,9 @@ return{destroy(){alive=false;host.innerHTML='';}};
   /* Facilitator overlay (F): the simulator cue now and next. Hidden unless asked for. */
   function facPaint(){
     if(!FAC)return;var s=CUR;
-    if(!s||!s.sc||!D.sc[s.sc].steps){FAC.innerHTML='<b>Facilitator</b><p>No simulator cue on this slide.</p>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · V checklist · W all actions · T team phones · F hide</p>';return}
+    if(!s||!s.sc||!D.sc[s.sc].steps){FAC.innerHTML='<b>Facilitator</b><p>No simulator cue on this slide.</p>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · V checklist · W all actions · F hide</p>';return}
     var sc=D.sc[s.sc],r=race(s.sc),p=D.pts[sc.steps[r.step]],n=sc.steps[r.step+1];
-    FAC.innerHTML='<b>Facilitator · '+(s.m||s.sc)+'</b><div class="fc">'+(p&&p.cue||'')+'</div><small>Next cue (N)</small><div class="fn2">'+(n?D.pts[n].cue:'— end of scenario')+'</div>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · Z reset · K tasks/locks · T team phones · F hide</p>';
+    FAC.innerHTML='<b>Facilitator · '+(s.m||s.sc)+'</b><div class="fc">'+(p&&p.cue||'')+'</div><small>Next cue (N)</small><div class="fn2">'+(n?D.pts[n].cue:'— end of scenario')+'</div>'+(ZT?'<p class="fk">'+ZT.line()+'</p>':'')+'<p class="fk">G clock · R / X milestone (Shift undoes) · N next cue · Z reset · K tasks/locks · F hide</p>';
   }
   function facToggle(){if(!FAC){FAC=document.createElement('div');FAC.className='zfac';stage.appendChild(FAC)}FAC.classList.toggle('on');facPaint()}
   /* ---------- debrief ---------- */
@@ -1111,7 +1116,6 @@ return{destroy(){alive=false;host.innerHTML='';}};
     if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
     var k=e.key.toLowerCase(),s=CUR;if(!s)return;
     if(k==='f'){facToggle();return}
-    if(k==='t'&&ZT){ZT.toggle();return}
     if(!s.sc)return;var r=race(s.sc);
     if(s.t==='scenario'){
       if(k==='g'){if(r.run){r.acc=now(r);r.run=false}else{r.t0=performance.now();r.run=true}if(ZT)ZT.push()}
@@ -1161,42 +1165,49 @@ return{destroy(){alive=false;host.innerHTML='';}};
     if(window.CWLIVE)CWLIVE.sync();
     if(ZT)ZT.push();
   }
-  /* ---------- Team phones: this deck also hosts a second room for zoll-team.html. One Leader phone per team (R / X)
-     scans its own QR code. Each run is in one of two modes, flipped live with K on the scenario slide:
-       tasks: goal prompts the Leader reads aloud; Hint (or 30 s) shows the button steps; Done stamps the split.
+  /* ---------- Phones: ONE room, the one P opens. Its QR points at zoll-join.html (make_zoll.py sets CW_JOIN), where each
+     person taps Team R Leader, Team X Leader or Everyone else. Pretest and revote run through the crowd-work live layer as
+     usual. On a scenario slide this module writes the room's state itself (same host key, read from the live layer's
+     saved room), so the two Leader phones get the run's tasks or locks; everyone else sees "eyes on your team".
+     Each run is in one of two modes, flipped live with K on the scenario slide:
+       tasks: goal prompt read aloud; Hint (or 30 s) shows the button steps; Done asks a device-read proof check.
        locks: questions answered by reading the team's own device; a wrong answer locks the phone for 10 s.
-     The R / X keys stay as the manual fallback. Same cw_* RPCs as the crowd-work live layer; crowd-work is untouched.
-     Choice on the team room: team * 1024 + hint mask * 32 + items done (R = 0, X = 1). One vote key per run, mode and reset. ---------- */
+     The R / X keys stay as the manual fallback. crowd-work is untouched.
+     Leader vote on a run: team * 1024 + hint mask * 32 + items done (R = 0, X = 1). One vote key per run, mode and reset. ---------- */
   var ZT=(function(){
     var SB='https://ixzjhchfgicxgaqhmkku.supabase.co/rest/v1/rpc/',KEY='sb_publishable_5MEQDil_WX4DGO0SHK099w_mSYoOMYA';
-    var RK='zoll_team_room',room=null,last='',pollT=null,busy=false,OPTS=[],ov=null;
+    var last='',lastAt=0,pollT=null,busy=false,OPTS=[];
     for(var n=0;n<2048;n++)OPTS.push('');
     function ON(){return !!window.ZT_ON}  /* set by the live build's loader script, which runs after this one */
+    /* The live layer saves its room as cw_host_<room>; read it fresh, since P can open or replace it at any time. */
+    function room(){try{var r=JSON.parse(localStorage.getItem('cw_host_'+D.room)||'null');if(r&&r.code&&r.key&&Date.now()-r.at<4*3600e3)return r}catch(e){}return null}
     function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
       if(!r.ok)return r.text().then(function(t){throw new Error(t)});return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null})})}
-    function save(){try{room?localStorage.setItem(RK,JSON.stringify(room)):localStorage.removeItem(RK)}catch(e){}}
-    function load(){try{var r=JSON.parse(localStorage.getItem(RK)||'null');if(r&&Date.now()-r.at<4*3600e3)return r}catch(e){}return null}
-    function hostKey(){var a=new Uint8Array(18);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
     function team(sc){return D.team&&D.team[sc]}
     function mode(sc){var r=race(sc);if(!r.mode)r.mode=team(sc).mode||'locks';return r.mode}
     function items(sc){return team(sc)[mode(sc)]}
     function qkey(sc){return 'zoll-t:'+sc+':'+mode(sc)+':'+(race(sc).gen||0)}
+    function onRun(){var s=CUR;return !!(s&&s.t==='scenario'&&team(s.sc))}
     function stateFor(){
-      var s=CUR,base={deck:'zoll-team',teams:0,i:i,q:s?label(s):''};
-      if(s&&s.t==='scenario'&&team(s.sc)){var r=race(s.sc);
-        return Object.assign(base,{kind:'vote',open:true,hold:true,sc:s.sc,mode:mode(s.sc),qkey:qkey(s.sc),pt:curStep(),t0:r.run?Math.round(Date.now()-now(r)*1000):null,el:Math.round(now(r)),opts:OPTS,nopt:OPTS.length,go:!!(r.run||r.acc>0)})}
-      return Object.assign(base,{kind:'wait',open:false,deb:!!(s&&s.t==='debrief')});
+      var s=CUR,r=race(s.sc);
+      return {deck:'zoll-team',teams:0,i:i,q:label(s),kind:'vote',open:true,hold:true,sc:s.sc,mode:mode(s.sc),qkey:qkey(s.sc),pt:curStep(),
+        t0:r.run?Math.round(Date.now()-now(r)*1000):null,el:Math.round(now(r)),opts:OPTS,nopt:OPTS.length,go:!!(r.run||r.acc>0)};
     }
-    function push(){if(!ON()||!room)return;var st=stateFor(),js=JSON.stringify(st);if(js===last)return;last=js;
-      rpc('cw_set_state',{p_code:room.code,p_host_key:room.key,p_state:st}).catch(function(){last=''})}
+    /* Only on a scenario slide; every other slide belongs to the live layer. Re-sent every 4 s in case the live layer wrote over it. */
+    function push(force){
+      var rm=room();if(!ON()||!rm||!onRun()){last='';return}
+      var js=JSON.stringify(stateFor());if(js===last&&!force)return;last=js;lastAt=Date.now();
+      rpc('cw_set_state',{p_code:rm.code,p_host_key:rm.key,p_state:JSON.parse(js)}).catch(function(){last=''});
+    }
     function poll(){
       clearTimeout(pollT);pollT=setTimeout(poll,1500);
-      var s=CUR;if(!room||busy||!s||s.t!=='scenario'||!team(s.sc))return;
+      var s=CUR,rm=room();if(s&&s.teamqr)paint();if(!rm||busy||!onRun())return;
+      if(Date.now()-lastAt>4000)push(true);
       var r=race(s.sc);if(!(r.run||r.acc>0))return;
       busy=true;var qk=qkey(s.sc);
-      rpc('cw_counts',{p_code:room.code,p_qkey:qk}).then(function(c){busy=false;if(CUR===s&&qkey(s.sc)===qk)take(s,r,c)}).catch(function(){busy=false});
+      rpc('cw_counts',{p_code:rm.code,p_qkey:qk}).then(function(c){busy=false;if(CUR===s&&qkey(s.sc)===qk)take(s,r,c)}).catch(function(){busy=false});
     }
-    /* Highest count per team wins (a second phone on the same team can't move it backwards); hint bits add up. */
+    /* Highest count per team wins (a second Leader phone on the same team can't move it backwards); hint bits add up. */
     function take(s,r,c){
       var L=items(s.sc),pg={R:0,X:0},hm={R:0,X:0},ch=false;
       Object.keys((c&&c.counts)||{}).forEach(function(k){var v=+k,t=Math.floor(v/1024),rem=v%1024,T=t===0?'R':t===1?'X':null;if(!T)return;
@@ -1209,43 +1220,22 @@ return{destroy(){alive=false;host.innerHTML='';}};
       });
       r.pg=pg;if(ch){paintLanes();facPaint()}
     }
-    function url(t){return location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'')+'zoll-team.html?c='+room.code+'&t='+t}
-    function qr(u){try{var q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:6,margin:1,scalable:true})}catch(e){return '<div class="zqx">'+u+'</div>'}}
+    /* Roles slide: plain instructions, no extra QR codes. */
     function panel(){
-      if(!ON())return '<div class="zqoff">Team phones need the live version of this deck (Wi-Fi). Run the races with the R / X keys.</div>';
-      if(!room)return '<button type="button" class="btn zqopen">📱 Open team phones (T)</button><div class="zqnote">One phone per team, held by the Leader / Recorder.</div>';
-      return ['R','X'].map(function(t){return '<div class="zq"><div class="zqqr">'+qr(url(t))+'</div><div><b>Team '+t+'</b><small>'+(t==='R'?'R Series · crash cart':'X Series · transport')+'</small><span>Leader scans this one</span></div></div>'}).join('')+
-        '<div class="zqnote">Team room <b>'+room.code+'</b> · prompts or locks open on Go · <button type="button" class="zqnew">new room</button></div>';
+      var rm=room();
+      if(!ON())return '<div class="zqnote">Phones need the live version of this deck (Wi-Fi). Run the races with the R / X keys.</div>';
+      return '<div class="zqsteps"><div><b>1</b>Everyone scans the room code'+(rm?' <em>'+rm.code+'</em>':'')+'<small>'+(rm?'P shows it again':'Press P to open the room')+'</small></div>'+
+        '<div><b>2</b>Each team\'s Leader taps <em>Team R Leader</em> or <em>Team X Leader</em><small>Everyone else taps Everyone else</small></div>'+
+        '<div><b>3</b>Leaders read each task out<small>Hands stay on the device</small></div></div>';
     }
-    function paint(){
-      card.querySelectorAll('.zteam').forEach(function(el){el.innerHTML=panel()});
-      if(ov)ov.querySelector('.zqbody').innerHTML=panel();
-    }
-    function open(fresh){
-      if(!ON())return;
-      if(room&&!fresh){paint();return}
-      var k=hostKey();
-      rpc('cw_create_room',{p_host_key:k}).then(function(code){
-        room={code:code,key:k,at:Date.now()};save();last='';push();poll();paint();
-      }).catch(function(){alert('Couldn’t reach the voting server. Run the races with the R / X keys.')});
-    }
-    function toggle(){
-      if(!ov){ov=document.createElement('div');ov.className='zqov';ov.innerHTML='<div class="zqin"><div class="lh">Team phones</div><div class="zqbody"></div><button type="button" class="btn zqclose">Close</button></div>';stage.appendChild(ov)}
-      var on=ov.classList.toggle('on');if(on){if(!room)open(false);paint()}
-    }
-    stage.addEventListener('click',function(e){
-      var b=e.target.closest('button');if(!b)return;
-      if(b.classList.contains('zqopen')){e.stopPropagation();open(false)}
-      else if(b.classList.contains('zqnew')){e.stopPropagation();if(confirm('Start a new team room? Phones will need to scan again.'))open(true)}
-      else if(b.classList.contains('zqclose')){e.stopPropagation();ov.classList.remove('on')}
-    },true);
+    function paint(){card.querySelectorAll('.zteam').forEach(function(el){el.innerHTML=panel()})}
     function reset(sc){var r=race(sc);r.gen=(r.gen||0)+1;r.ph={R:{},X:{}};r.pg={R:0,X:0};r.hint={R:0,X:0};push()}
-    /* K: flip this run between tasks and locks. Splits already stamped stay; the phones start the new mode from item 1. */
+    /* K: flip this run between tasks and locks. Splits already stamped stay; the Leader phones start the new mode from item 1. */
     function flip(sc){if(!team(sc))return;var r=race(sc);r.mode=mode(sc)==='tasks'?'locks':'tasks';r.pg={R:0,X:0};r.ph={R:{},X:{}};push();paintLanes();facPaint()}
     function line(){
-      if(!ON())return 'Team phones: live deck only';if(!room)return 'Team phones: off (T opens them)';
+      if(!ON())return 'Phones: live deck only';var rm=room();if(!rm)return 'Phones: off (P opens the room)';
       var s=CUR,L=s&&s.sc&&team(s.sc),r=L?race(s.sc):null;
-      return 'Team room '+room.code+(L?' · phones: <b>'+mode(s.sc).toUpperCase()+'</b> (K flips)'+(r.pg?' · R '+r.pg.R+'/'+items(s.sc).length+' · X '+r.pg.X+'/'+items(s.sc).length:''):'');
+      return 'Room '+rm.code+(L?' · Leader phones: <b>'+mode(s.sc).toUpperCase()+'</b> (K flips)'+(r.pg?' · R '+r.pg.R+'/'+items(s.sc).length+' · X '+r.pg.X+'/'+items(s.sc).length:''):'');
     }
     /* Debrief: which tasks each team opened the steps for. */
     function hints(sc){
@@ -1253,9 +1243,9 @@ return{destroy(){alive=false;host.innerHTML='';}};
       var f=function(T){var a=L.filter(function(x,j){return r.hint[T]&(1<<j)}).map(function(x){return x.goal.replace(/[.(].*$/,'').trim()});return a.length?a.join(' · '):'none'};
       return '<div class="zhn"><b>💡 Hints used</b><span><i>R</i>'+f('R')+'</span><span><i>X</i>'+f('X')+'</span></div>';
     }
-    room=load();setTimeout(function(){if(ON()&&room){push();poll()}},0);
-    return {push:push,toggle:toggle,paint:paint,reset:reset,flip:flip,line:line,hints:hints,mode:mode,items:items,
-      on:function(){return ON()&&!!room},has:function(sc){return ON()&&!!team(sc)}};
+    setTimeout(poll,0);
+    return {push:push,paint:paint,reset:reset,flip:flip,line:line,hints:hints,mode:mode,items:items,
+      on:function(){return ON()&&!!room()},has:function(sc){return ON()&&!!team(sc)}};
   })();
   function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
   function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else if(!HASPARTS||PART==='all')openMenu()}
@@ -1288,4 +1278,4 @@ return{destroy(){alive=false;host.innerHTML='';}};
   });
   go(0);
 })();
-</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script><script>window.CW_JOIN='https://scottbrickner.github.io/crowd-work/join.html';window.ZT_ON=true;</script><script src="https://scottbrickner.github.io/crowd-work/vendor/qrcode.js"></script><script src="https://scottbrickner.github.io/crowd-work/live.js?v=4"></script></body></html>
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script><script>window.CW_JOIN='https://scottbrickner.github.io/rn-onboarding/zoll-join.html';window.ZT_ON=true;</script><script src="https://scottbrickner.github.io/crowd-work/vendor/qrcode.js"></script><script src="https://scottbrickner.github.io/crowd-work/live.js?v=4"></script></body></html>

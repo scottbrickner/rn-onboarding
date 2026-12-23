@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZOLL primer · Team phone</title>
-<meta name="claude:search" content="A phone page for one team leader during a live nurse onboarding session on two defibrillator models. The phone shows the mock patient's vitals and story updates, then a chain of locks the team opens by reading values off its real device; each opened lock marks the team's split time on the projector. Swiss-grid layout in deep red and white.">
+<title>ZOLL primer · Join</title>
+<meta name="claude:search" content="The phone page for a live nurse onboarding session on two defibrillator models. Everyone votes on the pretest and revote here; each team's Leader also gets the scenario tasks or locks, opened by reading values off the team's real device, and each one completed marks the team's split time on the projector. Swiss-grid layout in deep red and white.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -67,6 +67,18 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
 .clk b{font-family:'Montserrat','Segoe UI',sans-serif;font-size:28px;color:var(--pri);font-variant-numeric:tabular-nums}
 .clk em{font-style:normal;font-size:12px;color:var(--dim)}
 .done li{display:flex;gap:6px}.done li i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tm{cursor:pointer}.tm u{font-size:11px;font-weight:600;color:var(--dim);text-decoration:underline}
+.tm.a{padding-left:2px}
+button.all{display:block;width:100%;margin-top:10px;font:inherit;font-size:19px;font-weight:700;padding:18px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.sub.sm{font-size:13px;margin-top:14px}
+.opt.sel{border-color:var(--ink);border-left-color:var(--ink);background:#F3F3F3;font-weight:700}
+.opt.right{background:var(--okbg);border-left-color:var(--ok);opacity:1}
+.opt.dim{opacity:.4}
+.lt{display:inline-block;width:26px;font-weight:800;color:var(--pri)}
+.cf{margin:6px 0 10px}.ch{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--dim);margin-bottom:6px}
+.cb{font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--hair);background:#fff;margin-right:8px;cursor:pointer}
+.cb.sel{border-color:var(--ink);background:#F3F3F3;font-weight:700}
+.note{font-size:14px;color:var(--dim);margin-top:8px}
 .foot{font-size:11px;color:var(--dim);text-align:center;margin-top:28px;letter-spacing:.06em}
 </style></head>
 <body>
@@ -81,7 +93,7 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
   var SB='https://ixzjhchfgicxgaqhmkku.supabase.co/rest/v1/rpc/',KEY='sb_publishable_5MEQDil_WX4DGO0SHK099w_mSYoOMYA';
   var LOCKOUT=10;
   var app=document.getElementById('app'),qs=new URLSearchParams(location.search);
-  var code=(qs.get('c')||'').toUpperCase(),T=(qs.get('t')||'').toUpperCase();if(T!=='R'&&T!=='X')T='';
+  var code=(qs.get('c')||'').toUpperCase(),T='';
   var S=null,lastJS='',timer=null,fails=0,view=null,tickT=null;
   function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
     if(!r.ok)return r.text().then(function(t){throw new Error(t)});return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null})})}
@@ -102,32 +114,38 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
       (p.st?'<div class="st">'+esc(p.st)+'</div>':'');
   }
   function head(){
-    var tm=document.querySelector('.tm');tm.hidden=!T;tm.className='tm'+(T==='X'?' x':'');
-    tm.innerHTML='<i>'+T+'</i>Team '+T+(T==='R'?' · R Series':' · X Series');
+    var tm=document.querySelector('.tm');tm.hidden=!T;tm.className='tm'+(T==='X'?' x':T==='A'?' a':'');
+    tm.innerHTML=T==='A'?'Everyone · <u>change</u>':'<i>'+T+'</i>Team '+T+' Leader · <u>change</u>';
+    tm.onclick=function(){if(!code)return;T='';sv('zj_role_'+code,'');head();askRole()};
     var rc=document.querySelector('.rc');rc.hidden=!code;document.querySelector('.ctext').textContent=code;
   }
 
   /* ----- join ----- */
   function askCode(msg){
-    strip(null);app.innerHTML='<div class="eb">Team phone</div><h1>Enter the team room code</h1><p class="sub">It is under the team QR codes on the big screen.</p>'+
+    strip(null);app.innerHTML='<div class="eb">ZOLL R + X primer</div><h1>Join the session</h1><p class="sub">Enter the code on the big screen.</p>'+
       '<input class="ci" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE" value="'+esc(code)+'"><button class="go">Join ▶</button><div class="err">'+esc(msg||'')+'</div>';
     app.querySelector('.go').onclick=function(){var c=app.querySelector('.ci').value.trim().toUpperCase();if(c.length!==4){app.querySelector('.err').textContent='Codes are 4 letters or numbers.';return}
-      rpc('cw_get_state',{p_code:c}).then(function(s){if(!s){app.querySelector('.err').textContent='No room with that code.';return}code=c;fix();start()}).catch(function(){app.querySelector('.err').textContent='Can’t connect. Try Wi-Fi or cellular.'})};
+      rpc('cw_get_state',{p_code:c}).then(function(s){if(!s){app.querySelector('.err').textContent='No room with that code.';return}code=c;fix();T=gv('zj_role_'+code)||'';start()}).catch(function(){app.querySelector('.err').textContent='Can’t connect. Try Wi-Fi or cellular.'})};
   }
-  function askTeam(){
-    app.innerHTML='<div class="eb">Team phone</div><h1>Which team is this phone?</h1><p class="sub">Your facilitator assigned it. One phone per team, held by the Leader / Recorder.</p><div class="pick"><button data-t="R">Team R</button><button data-t="X">Team X</button></div>';
-    app.querySelectorAll('.pick button').forEach(function(b){b.onclick=function(){T=b.getAttribute('data-t');fix();start()}});
+  /* One code for everyone; the role decides what this phone shows during the scenarios. */
+  function askRole(){
+    strip(null);
+    app.innerHTML='<div class="eb">ZOLL R + X primer</div><h1>Who are you this round?</h1><p class="sub">Everyone votes on the questions. Each team\'s Leader also gets the scenario tasks.</p>'+
+      '<div class="pick"><button data-t="R">Team R Leader</button><button data-t="X">Team X Leader</button></div><button class="all" data-t="A">Everyone else</button>'+
+      '<p class="sub sm">Roles rotate? Tap your name chip at the top to change.</p>';
+    app.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){T=b.getAttribute('data-t');sv('zj_role_'+code,T);lastJS='';start()}});
   }
-  function fix(){try{history.replaceState(null,'','?c='+code+'&t='+T)}catch(e){}}
+  function fix(){try{history.replaceState(null,'','?c='+code)}catch(e){}}
 
   /* ----- room state ----- */
-  function start(){head();if(!code){askCode();return}if(!T){askTeam();return}poll()}
+  function start(){if(code&&!T)T=gv('zj_role_'+code)||'';head();if(!code){askCode();return}if(!T){askRole();return}poll()}
   function poll(){
     clearTimeout(timer);
     rpc('cw_get_state',{p_code:code}).then(function(s){
       fails=0;document.querySelector('.dot').className='dot';
-      if(!s){askCode('That team room has ended.');return}
-      var js=JSON.stringify([s.kind,s.sc,s.qkey,s.go,s.q,s.deb,s.pt,s.t0,s.el]);if(js!==lastJS){lastJS=js;S=s;view=null;try{render()}catch(e){console.error('render',e&&e.stack||e)}}
+      if(!s){askCode('That session has ended.');return}
+      if(!T)return;
+      var js=JSON.stringify([s.kind,s.sc,s.qkey,s.go,s.q,s.pt,s.t0,s.el,s.open,s.reveal,s.i]);if(js!==lastJS){lastJS=js;S=s;view=null;try{render()}catch(e){console.error('render',e&&e.stack||e)}}
       timer=setTimeout(poll,document.hidden?5000:1500);
     }).catch(function(){fails++;document.querySelector('.dot').className='dot off';timer=setTimeout(poll,Math.min(8000,1500*fails))});
   }
@@ -153,9 +171,16 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
   function render(){
     clearTimeout(tickT);
     if(!S)return;
-    if(S.kind!=='vote'||!S.sc||!DATA.team[S.sc]){
+    var run=S.kind==='vote'&&S.deck==='zoll-team'&&S.sc&&DATA.team[S.sc];
+    if(run&&T==='A'){
+      strip(S.pt||DATA.team[S.sc].open[1]);
+      app.innerHTML='<div class="eb">'+esc(DATA.titles[S.sc]||'')+'</div><div class="wait"><div class="big">🩺</div><h1>'+(S.go?'Scenario on. Eyes on your team.':'Scenario coming up')+'</h1><p class="sub">Your Leader has the tasks on their phone. Hands on the device.</p></div>';
+      return;
+    }
+    if(!run&&S.kind==='vote'){strip(null);renderVote();return}
+    if(!run){
       strip(null);
-      app.innerHTML='<div class="wait"><div class="big">'+(S.deb?'💬':'👀')+'</div><h1>'+(S.deb?'Debrief. Phones down, eyes up.':'Eyes on the big screen')+'</h1><p class="sub">'+esc(S.q||'')+'</p><p class="sub">Your locks appear here when a scenario starts.</p></div>';
+      app.innerHTML='<div class="wait"><div class="big">👀</div><h1>Eyes on the big screen</h1><p class="sub">'+esc(S.q||'')+'</p><p class="sub">'+(T==='A'?'Questions pop up here when it\'s time to vote.':'Questions pop up here; your scenario tasks appear when a run starts.')+'</p></div>';
       return;
     }
     var sc=DATA.team[S.sc],title=DATA.titles[S.sc]||'',TK=S.mode==='tasks';
@@ -184,6 +209,26 @@ input:focus{outline:2px solid var(--pri);outline-offset:-1px}
     app.innerHTML=h;wire(L,n);
     var lo=lockedUntil()-Date.now();if(lo>0)tickT=setTimeout(render,Math.min(1000,lo+50));
   }
+  /* ----- votes (pretest, revote): same encoding as crowd-work's join page, so the deck's counts and tally read them unchanged ----- */
+  function renderVote(){
+    var n=S.nopt||S.opts.length,conf=!!(S.conf||S.hold),vk='zj_v_'+code+'_'+S.qkey,raw=gv(vk);raw=raw==null||raw===''?null:+raw;
+    var idx=raw==null?null:(conf?raw%n:raw),cf=raw==null?2:(conf?Math.floor(raw/n):2);
+    var h='<div class="eb">'+(S.hold?'Pretest · no answer yet':'Your vote')+'</div><div class="q">'+esc(S.q)+'</div>';
+    if(!S.open&&!S.reveal){app.innerHTML=h+'<p class="sub">Get ready… answers coming up.</p>';return}
+    S.opts.slice(0,n).forEach(function(o,j){var cls=j===idx?' sel':'';if(S.reveal&&S.answer!=null)cls+=j===S.answer?' right':(j===idx?'':' dim');
+      h+='<button class="opt vo'+cls+'" data-k="'+j+'"'+(S.reveal?' disabled':'')+'>'+(S.letters?'<span class="lt">'+'ABCDEFGHIJ'[j]+'</span>':'')+esc(o)+'</button>'});
+    if(conf&&idx!=null)h+='<div class="cf"><div class="ch">How sure are you?</div><button class="cb'+(cf===0?' sel':'')+'" data-c="0"'+(S.reveal?' disabled':'')+'>😎 Sure</button><button class="cb'+(cf===1?' sel':'')+'" data-c="1"'+(S.reveal?' disabled':'')+'>🤔 Guessing</button></div>';
+    if(S.reveal&&S.answer!=null)h+='<div class="fb '+(idx===S.answer?'ok':'no')+'">'+(idx==null?'Answer is on the big screen.':idx===S.answer?(cf===0?'Right, and you knew it.':'Right. Trust that gut next time.'):(cf===0?'Confident, but not this time. This is the one to remember.':'Not this time. Check the big screen.'))+'</div>';
+    else if(S.reveal)h+='<div class="fb no">Results are on the big screen.</div>';
+    h+='<div class="note">'+(S.reveal?'':idx==null?(S.hold?'Pick one. No answer reveal yet; we come back to it.':'Tap your answer'):conf&&cf===2?'Got it. Now: how sure are you?':(S.hold?'Locked in. We come back to this one.':'Locked in. You can change it until the reveal.'))+'</div>';
+    app.innerHTML=h;
+    function sendV(){var ch=conf?idx+n*cf:idx;sv(vk,ch);var nt=app.querySelector('.note');if(nt)nt.textContent='Sending…';
+      rpc('cw_vote',{p_code:code,p_voter:voter,p_qkey:S.qkey,p_choice:ch}).then(function(){renderVote()}).catch(function(e){var nt=app.querySelector('.note');if(nt)nt.textContent=/closed/.test(e.message)?'Voting just closed.':'Couldn\'t send. Tap again.'})}
+    if(S.reveal)return;
+    app.querySelectorAll('.vo').forEach(function(b){b.onclick=function(){if(!S.open)return;idx=+b.getAttribute('data-k');if(!conf)cf=2;sendV()}});
+    app.querySelectorAll('.cb').forEach(function(b){b.onclick=function(){if(!S.open||idx==null)return;cf=+b.getAttribute('data-c');sendV()}});
+  }
+
   /* ----- task mode: goal first, steps on Hint or after 30 s, Done stamps the split ----- */
   var HINT_S=30;
   function steps(x){var a=x.steps;return a&&!Array.isArray(a)?a[T]:(a||[])}
