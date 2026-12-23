@@ -250,6 +250,17 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
                 'Roles rotate every scenario: Device, Compressions, Leader/Recorder. Give the BLS-only nurse Device for one arrest round.',
                 'The critical-action checklist is formative, not a skills validation.'] }
     ]},
+    { name: 'Monitoring', items: [
+      { title: 'Alarm management: Your limits, your shift', href: 'alarm.html', short: 'alarm.html?len=short', tags: ['PCO', 'ICU + PCO', 'In build'], len: '18 or 45 min', room: 'alarm',
+        blurb: 'The room sets a patient\'s alarm limits, then lives with them. Tight limits cry wolf, wide ones stay silent, and four rooms go off at once.',
+        facts: '32 slides · 13 votes · 3 patients · Round 1 vs Round 2 score · simulated monitor with sound',
+        notes: ['Turn the room speakers on and test the volume first. The alarm noise is the lesson.',
+                'Everyone votes on their own phone, then the room huddles. The huddle starts on the winning vote; click to change it.',
+                'During the shift: R runs or pauses, G goes to see the patient, Z silences, V turns sound off.',
+                'Round 1 is built to go badly. Say so up front.',
+                'Run short is the 18-minute cut: Patient 2 is dropped, both scored rounds stay.',
+                'Only an RN with a current ACLS card sets limits (NA 10-129A). Practice, not a skills validation.'] }
+    ]},
     { name: 'Emergency response', items: [
       { title: 'PCO emergency response', tags: ['PCO', 'Day 1', 'Teams on', 'Genially'], len: 'Inside the deck', room: 'pco', genially: true,
         blurb: 'Crowd-work embeds for the PCO code primer in Genially: warm-up, vibe check, team picks, ZOLL patrol and the CPR-confidence wrap.',
@@ -284,8 +295,7 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
 
   var SOON = [
     ['EVD / lumbar drain', 'Leveling, clamping, drainage and when to call.', 'Neuro'],
-    ['Rapid infusers', 'Belmont and Level One setup, alarms and troubleshooting.', 'Massive transfusion'],
-    ['Alarm management', 'Parameters, alarm fatigue and what to customize.', 'Monitoring']
+    ['Rapid infusers', 'Belmont and Level One setup, alarms and troubleshooting.', 'Massive transfusion']
   ];
 
   /* Fallback warm-up list; replaced by the live crowd-work catalog when it loads. */
@@ -328,6 +338,7 @@ kbd{font-family:var(--f);font-weight:700;font-size:13px;border:1px solid var(--r
     if (m.href) {
       h += '<div class="act"><a class="btn" href="' + esc(m.href) + '">Run ▶</a>' +
         (m.full ? '<a class="btn ghost" href="' + esc(m.full) + '">Run full ▶</a>' : '') +
+        (m.short ? '<a class="btn ghost" href="' + esc(m.short) + '">Run short ▶</a>' : '') +
         '<button class="btn ghost cpy" data-link="' + esc(abs(m.href)) + '">Copy link</button></div>';
     }
     if (m.segs) {

@@ -1,0 +1,759 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your limits, your shift: alarm game</title><meta name="claude:search" content="A facilitator-led alarm management training game for nurses. The room sets heart rate and MAP alarm limits for a mock patient, plays a compressed four-hour shift on a simulated bedside monitor with sound, then debriefs on a timeline of alarms. White slide-deck layout with a dark monitor screen."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Montserrat:wght@700;800&family=Oswald:wght@700&display=swap" rel="stylesheet"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#5c1420}
+*{box-sizing:border-box}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#2a0a12,#5c1420 55%,#8b2525);overflow:hidden;user-select:none}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,204,77,.26),transparent 70%);top:-240px;right:-170px;pointer-events:none}
+.top{position:absolute;left:56px;right:56px;top:32px;height:40px;display:flex;justify-content:space-between;align-items:center}
+.kick{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#ffcc4d;font-weight:800}
+.pills{display:flex;gap:8px}
+.pill{font-size:15px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-weight:700}
+.pill.sec{background:#ffcc4d;color:#2a0a12}
+.card{position:absolute;left:56px;right:56px;top:92px;bottom:104px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
+.card.anim{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+[data-st]{transition:opacity .35s ease,transform .35s ease}
+.off{opacity:0 !important;transform:translateY(12px);pointer-events:none}
+.hl{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#ffcc4d}
+.zing{margin-top:auto;font-size:22px;font-style:italic;opacity:.92;line-height:1.35}
+/* title */
+.tt{margin:auto;text-align:center}
+.tem{font-size:110px;line-height:1}
+.th{font-size:68px;font-weight:900;margin-top:14px;letter-spacing:-.01em}
+.ts{font-size:26px;opacity:.85;margin-top:10px}
+/* prompt */
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pe{font-size:92px;line-height:1;margin:26px 0 18px}
+.pq{font-size:50px;font-weight:850;line-height:1.2;max-width:1040px}
+.pr .zing{text-align:center}
+/* poll + trivia */
+.qrow{display:flex;gap:22px;align-items:center}
+.qe{font-size:66px;line-height:1}
+.q{font-size:40px;font-weight:850;line-height:1.18;margin-top:4px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:22px 0 18px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #ffcc4d;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:center;transition:all .35s ease}
+.tile .e{font-size:30px;flex-shrink:0}
+.tile{position:relative;overflow:hidden}
+.tile>span{position:relative;z-index:1}
+.tile .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
+.tile.right .fill{background:rgba(0,0,0,.16)}
+.tile .pct{margin-left:auto;font-size:26px;font-weight:900;text-align:right;line-height:1.05}
+.tile .pct small{display:block;font-size:13px;font-weight:700;opacity:.75}
+.tile.wrong .pct{opacity:1}
+.livepill{background:#ffcc4d !important;color:#2a0a12}
+.votes{background:rgba(255,255,255,.22) !important}
+.livestat{position:absolute;left:56px;bottom:10px;font-size:12px;opacity:.7}
+.join{position:absolute;inset:0;background:rgba(8,4,12,.96);z-index:10;display:none;align-items:center;justify-content:center;gap:56px;padding:40px 70px}
+.join.on{display:flex;animation:pop .25s ease}
+.jqr{width:400px;height:400px;background:#fff;border-radius:22px;padding:14px;flex-shrink:0}
+.jqr svg{width:100%;height:100%}
+.jt{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffcc4d}
+.jh{font-size:52px;font-weight:900;margin:8px 0 18px;line-height:1.1}
+.jl{font-size:22px;opacity:.85}
+.jurl{font-size:26px;font-weight:700;margin:4px 0 18px}
+.jcode{font-size:96px;font-weight:900;letter-spacing:.16em;color:#ffcc4d;line-height:1}
+.jbtns{display:flex;gap:10px;margin-top:28px}
+.qbig{font-size:76px !important;letter-spacing:.06em;line-height:1.1 !important}
+.sb{flex:1;display:flex;flex-direction:column}
+.ssub{font-size:19px;opacity:.8;margin:6px 0 18px}
+.bars{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.brow{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 18px;position:relative;overflow:hidden;transition:all .5s}
+.brow .bf{position:absolute;left:0;top:0;bottom:0;background:var(--tc);opacity:.28;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.brow>*:not(.bf){position:relative}
+.brow .be{font-size:40px}
+.brow .bn{font-size:28px;font-weight:850;flex:1}
+.brow .bn small{display:block;font-size:15px;font-weight:600;opacity:.75}
+.brow .bp{font-size:40px;font-weight:900}
+.brow.lead{outline:3px solid #ffcc4d}
+.bnote{font-size:18px;opacity:.75;text-align:center}
+.board{position:absolute;inset:0;background:rgba(8,4,12,.96);z-index:10;display:none;padding:40px 70px}
+.board.on{display:block;animation:pop .25s ease}
+.bwrap{height:100%;display:flex;flex-direction:column}
+.bwrap .lh{font-size:40px}
+.tiles.two .tile .e{font-size:24px;font-weight:900;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.tile.right .e{background:rgba(0,0,0,.15)}
+.tile.right{background:#ffcc4d;color:#2a0a12;border-color:#ffcc4d;transform:scale(1.03);font-weight:850}
+.tile.wrong{opacity:.3}
+.ans{margin-top:auto;font-size:23px;font-weight:700;line-height:1.35;background:rgba(0,0,0,.22);border-left:5px solid #ffcc4d;border-radius:12px;padding:12px 18px}
+/* list */
+.lh{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:900}
+.lh .e{font-size:44px}
+.rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 14px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 20px;font-size:23px}
+.row .r{opacity:.88;white-space:nowrap;font-size:20px}
+.rows.big .row{padding:18px 24px;font-size:27px}
+.rows.big .row .r{font-size:23px}
+.row.top1{background:rgba(255,204,77,.18);border-left:6px solid #ffcc4d}
+.row.bad{background:rgba(0,0,0,.25)}
+/* nav */
+.nav{position:absolute;left:56px;right:56px;bottom:34px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.grp{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.14);color:#fff}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.go{background:#ffcc4d;color:#2a0a12;min-width:150px}
+.hint{font-size:12px;opacity:.5}
+.foot{position:absolute;right:56px;bottom:10px;font-size:11px;opacity:.45}
+/* menu */
+.menu{position:absolute;inset:0;background:rgba(8,4,12,.95);padding:32px 56px;display:none;z-index:9}
+.menu.on{display:block;animation:pop .25s ease}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mh b{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mi{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;font-family:inherit;min-height:96px;display:flex;flex-direction:column;gap:6px}
+.mi:hover{background:rgba(255,255,255,.15)}
+.mi .n{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffcc4d}
+.mi .l{font-size:15px;font-weight:700;line-height:1.25}
+.mi.seen{opacity:.5}
+.mi.seen .n:after{content:' ✓'}
+.mi.cur{outline:3px solid #ffcc4d;opacity:1}
+
+/* ===== Alarm game (base copied from pac.css) · Swiss Grid, BRAND MODE: KECK (overrides the shared shell look) ===== */
+:root{--pri:#990000;--ink:#000;--body:#333;--dim:#757575;--faint:#A6A6A6;--hair:#E7E7E7;--rule:#CCCCCC;--good:#00695C;--goodf:#DFF1F1;--caut:#9A7B00;--cautf:#FFF4CC;--dang:#990000;--dangf:#F7E4E4}
+html,body{background:#fff}
+.stage{background:#fff;color:var(--body);font-family:'Source Sans 3','Source Sans Pro','Segoe UI',system-ui,sans-serif}
+.glow{display:none}
+/* rail + rule + top bar */
+.rail{position:absolute;left:0;top:0;bottom:0;width:192px}
+.rail .eb{position:absolute;left:28px;right:16px;top:30px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);line-height:1.25}
+.rail .ix{position:absolute;left:24px;bottom:58px;font-family:'Oswald','Archivo Black','Roboto Condensed','Arial Black',sans-serif;font-weight:700;font-size:112px;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.rail .tk{position:absolute;left:28px;bottom:44px;width:40px;height:4px;background:var(--pri)}
+.rdiv{position:absolute;left:192px;top:18px;bottom:18px;width:1px;background:var(--rule)}
+.topbar{position:absolute;left:222px;right:40px;top:0;height:6px;background:var(--pri)}
+.top{left:222px;right:40px;top:20px;height:34px}
+.kick{font-size:13px;letter-spacing:.1em;color:var(--dim);font-weight:700}
+.pill{font-size:12px;background:#fff;color:var(--body);border:1px solid var(--rule);padding:5px 10px;border-radius:999px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.pill.tpill{background:var(--pri);border-color:var(--pri);color:#fff}
+.pill.tpill.alt{background:var(--dim);border-color:var(--dim)}
+.livepill{background:#fff !important;color:var(--pri);border-color:var(--pri) !important}
+.votes{background:#fff !important}
+/* patient strip */
+.pstrip{position:absolute;left:222px;right:40px;top:60px;height:50px;display:none;align-items:stretch;gap:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.haspt .pstrip{display:flex}
+.pstrip .sid{display:flex;flex-direction:column;justify-content:center;padding:0 16px 0 0;min-width:190px;border-right:1px solid var(--hair)}
+.pstrip .sid b{font-size:16px;color:var(--ink);font-weight:900}
+.pstrip .sid span{font-size:11px;color:var(--dim)}
+.pstrip .sc{display:flex;flex-direction:column;justify-content:center;padding:0 12px;border-right:1px solid var(--hair);min-width:64px}
+.pstrip .sc small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.pstrip .sc b{font-size:16px;font-weight:900;color:var(--ink);white-space:nowrap}
+.pstrip .sc.wide{flex:1;min-width:0}
+.pstrip .sc.wide b{font-size:13px;font-weight:700;white-space:normal;line-height:1.15}
+.pstrip .sc.tm b{color:var(--pri)}
+.pstrip .sc.st{border-right:0}
+.pstrip .sc.st b{font-size:13px;color:var(--pri)}
+/* card */
+.card{left:222px;right:40px;top:68px;bottom:88px;background:none;border:0;border-radius:0;padding:0}
+.haspt .card{top:124px}
+.hl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--pri)}
+.hl .ch{color:var(--dim);opacity:1}
+.ml{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pri);margin-bottom:2px}
+.zing{font-style:normal;font-size:19px;color:var(--body);background:#F7F7F7;border-left:5px solid var(--pri);padding:10px 16px;line-height:1.35;margin-top:auto}
+/* title */
+.tt{margin:auto 0;text-align:left;max-width:960px}
+.th{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:800;font-size:50px;line-height:1.12;color:var(--ink);letter-spacing:-.01em;margin-top:10px}
+.ts{font-size:21px;color:var(--dim);margin-top:16px;line-height:1.4;opacity:1}
+/* prompt */
+.pr{align-items:flex-start;text-align:left;justify-content:center}
+.pq{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:700;font-size:31px;line-height:1.3;color:var(--ink);max-width:960px;margin:12px 0 24px}
+.pr .zing{text-align:left;margin-top:0;align-self:stretch}
+/* vote slides */
+.qrow{gap:0}
+.q{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:700;font-size:28px;line-height:1.22;color:var(--ink);margin-top:4px}
+.tiles{gap:10px;margin:16px 0 12px}
+.card>.tiles{flex:0 0 auto;grid-auto-rows:minmax(72px,auto)}
+.card>.tiles+.cwrong,.card>.tiles+.ans{margin-top:auto}
+.tile{background:#fff;border:1px solid var(--hair);border-left:4px solid var(--pri);border-radius:2px;color:var(--body);font-size:19px;font-weight:600;padding:10px 14px}
+.tiles.two .tile .e,.tile .e{font-size:15px;font-weight:900;width:30px;height:30px;border-radius:2px;background:#fff;border:1px solid var(--rule);color:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tile .fill{background:rgba(153,0,0,.08)}
+.tile.right{background:var(--goodf);color:#00332c;border-color:var(--good);border-left-color:var(--good);transform:none;font-weight:700}
+.tile.right .e{background:var(--good);color:#fff;border-color:var(--good)}
+.tile.right .fill{background:rgba(0,105,92,.14)}
+.tile.wrong{opacity:.38}
+.tile .pct{font-size:22px;color:var(--ink)}
+.tile .pct small{color:var(--dim);opacity:1}
+.ans{font-size:18px;font-weight:400;color:var(--body);background:#F7F7F7;border-left:5px solid var(--pri);border-radius:0;padding:9px 14px;line-height:1.38;margin-top:auto}
+.ans b{color:var(--ink)}
+.cwrong{font-size:16px;color:#5a4800;background:var(--cautf);border-left:5px solid var(--caut);border-radius:0;padding:6px 12px;margin-top:6px}
+.fn{font-size:13px;color:var(--dim);opacity:1;margin-top:6px;line-height:1.35}
+/* lists */
+.lh{display:block;font-family:'Montserrat','Segoe UI',sans-serif;font-weight:800;font-size:28px;color:var(--ink);line-height:1.2}
+.rows{gap:0;margin:12px 0 10px}
+.row{background:none;border-radius:0;border-top:1px solid var(--hair);padding:9px 0 9px 20px;font-size:19px;color:var(--body);position:relative;line-height:1.3}
+.row:before{content:'';position:absolute;left:2px;top:16px;width:8px;height:8px;background:var(--pri)}
+.row:last-child{border-bottom:1px solid var(--hair)}
+.row .r{color:var(--dim);font-size:14px;white-space:normal;text-align:right;max-width:44%}
+.row b{color:var(--ink)}
+/* split: viz panel + side */
+.split{flex:1;display:flex;gap:26px;min-height:0}
+.viz{flex:0 0 540px;display:flex;flex-direction:column;min-height:0}
+.split.wide .viz{flex-basis:470px}
+.side{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.side .q{font-size:23px}
+.side .lh{font-size:24px}
+.side .tiles.one{grid-template-columns:1fr;flex:1 1 0;min-height:0;grid-auto-rows:minmax(0,1fr);gap:7px;margin:12px 0 8px}
+.side .tile{font-size:16px;padding:6px 12px;min-height:0}
+.side .ans{font-size:15.5px;padding:8px 12px}
+.side .row{font-size:16px;padding:7px 0 7px 18px}
+.side .row:before{top:13px}
+.side .row .r{font-size:12.5px}
+.steps .row .r{white-space:nowrap;max-width:none}
+.side .zing{font-size:16px}
+/* monitor card (Pattern G) */
+.mcard{border:1px solid var(--hair);border-top:4px solid var(--pri);background:#fff;padding:8px;display:flex;flex-direction:column;flex:1;min-height:0}
+.meyb{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:0 2px 6px}
+.meyb .mstate{color:var(--pri)}
+.scr{flex:1;display:flex;background:#000;position:relative;min-height:0}
+.scr .cw{flex:1;min-width:0;position:relative}
+.scr canvas,.cbox canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.mnum{flex:0 0 132px;border-left:1px solid #222;padding:8px 10px;display:flex;flex-direction:column;gap:10px;font-family:'Source Sans 3','Segoe UI',sans-serif}
+.mnum small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em}
+.nhr{color:#3BE03B}.nhr b{font-size:40px;font-weight:900;line-height:1}
+.npap b{display:block;font-size:30px;font-weight:900;line-height:1.05}
+.npap .nm{font-size:20px;font-weight:700}
+.nnote{margin-top:auto;font-size:10px;color:#6f7a70}
+.malarm{position:absolute;left:0;top:0;background:#C21E1E;color:#fff;font-size:12px;font-weight:900;letter-spacing:.04em;padding:3px 8px;z-index:2;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{opacity:.55}}
+.cgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0}
+.cbox{position:relative;background:#000;min-height:0}
+
+.cbox .cl{position:absolute;left:8px;top:6px;color:#fff;font-weight:900;font-size:18px;z-index:1}
+.mcard.light .psvg{width:100%;height:auto;flex:1}
+.psvg .hub{transition:opacity .3s}
+/* level / balloon controls */
+.ctl{margin:10px 0 4px}
+.ctl .lv{font-size:16px;padding:8px 12px;border-left:5px solid var(--rule);background:#F7F7F7;line-height:1.3}
+.ctl .lv.ok{border-color:var(--good);background:var(--goodf)}
+.ctl .lv.warn{border-color:var(--caut);background:var(--cautf)}
+.ctl .lv.bad{border-color:var(--dang);background:var(--dangf)}
+.cbtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cbtns .btn{font-size:14px;padding:8px 12px}
+.syr{position:relative;height:16px;border:1px solid var(--rule);margin-top:8px;display:flex;justify-content:space-between;font-size:10px;color:var(--dim);align-items:center;padding:0 4px}
+.syr i{position:absolute;left:0;top:0;bottom:0;background:rgba(194,30,30,.25)}
+.syr span{position:relative}
+/* tally */
+.tally{flex:1;display:flex;flex-direction:column}
+.tsplit{flex:1;display:flex;gap:36px;margin-top:16px;min-height:0}
+.tsplit>div:first-child{flex:0 0 300px}
+.tbig:empty{display:none}
+.tbig{font-family:'Oswald','Archivo Black','Arial Black',sans-serif;font-size:120px;font-weight:700;color:var(--ink);line-height:1}
+.tsw{font-size:16px;color:var(--body);margin-top:14px;line-height:1.4}
+.tbars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;overflow:hidden}
+.trow{display:flex;align-items:center;gap:12px;border-top:1px solid var(--hair);padding:5px 0;font-size:14px}
+.trow .tl{flex:1;color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tb{flex:0 0 200px;height:10px;background:var(--hair);position:relative}
+.trow .tb i{position:absolute;left:0;top:0;bottom:0;background:var(--good)}
+.trow .tp{flex:0 0 44px;text-align:right;font-weight:900;color:var(--ink)}
+.bnote{font-size:16px;color:var(--dim);opacity:1;text-align:left}
+/* nav + footer */
+.nav{left:222px;right:40px;bottom:30px;height:40px}
+.btn{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:2px;font-size:15px;padding:9px 16px}
+.btn:hover{background:#F7F7F7}
+.btn.go{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.go:hover{background:#7a0000}
+.hint{color:var(--dim);opacity:1;font-size:11px}
+.foot{left:222px;right:40px;bottom:8px;text-align:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);opacity:1}
+.livestat{left:222px;color:var(--dim)}
+/* overlays */
+.join,.board,.menu{background:rgba(255,255,255,.98);color:var(--body)}
+.jt,.mi .n{color:var(--pri)}
+.jh{color:var(--ink);font-family:'Montserrat','Segoe UI',sans-serif}
+.jcode{color:var(--pri)}
+.jqr{border:1px solid var(--hair);border-radius:2px}
+.mh b{color:var(--ink)}
+.mi{background:#fff;border:1px solid var(--hair);border-radius:2px;color:var(--body)}
+.mi:hover{background:#F7F7F7}
+.mi.cur{outline:3px solid var(--pri)}
+
+/* IntelliVue C.O. + Hemo Calc panel */
+.coscr{flex:1;background:#000;color:#E8E8E8;display:flex;flex-direction:column;padding:8px 10px;gap:6px;min-height:0;font-family:'Source Sans 3','Segoe UI',sans-serif}
+.cohd{display:flex;justify-content:space-between;font-size:12px;color:#9fb0a0;font-weight:700;letter-spacing:.04em}
+.cohd span:first-child{color:#3BE03B;font-size:14px}
+.cocv{position:relative;height:110px;flex:0 0 110px;border:1px solid #1d3320;overflow:hidden}
+.cocv canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.viz{min-width:0;overflow:hidden}
+.cotb{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.cotb th,.cotb td{border:1px solid #1f2a20;padding:3px 2px;cursor:pointer;color:#3BE03B;font-weight:700}
+.cotb th{color:#9fb0a0;font-size:12px}
+.cotb .rl{color:#9fb0a0;text-align:left;cursor:default;font-weight:600;width:52px}
+.cotb .sel{background:#123a5a;outline:1px solid #4FA3FF}
+.cotb .rej{color:#666;text-decoration:line-through}
+.coavg{font-size:15px;color:#ddd}.coavg b{color:#3BE03B;font-size:18px}.coavg .ok{color:#7FBBBE;font-weight:700}
+.comsg{font-size:13px;color:#F2E600;min-height:18px}
+.cokeys{display:flex;gap:6px;margin-top:auto}
+.cokeys button{flex:1;background:#1e2a36;color:#fff;border:1px solid #3a4a5a;border-radius:3px;font:700 13px 'Source Sans 3','Segoe UI',sans-serif;padding:8px 4px;cursor:pointer}
+.cokeys button:hover{background:#2b3c4d}.cokeys button:disabled{opacity:.35;cursor:default}
+.hcgrid,.hcout{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.hcgrid div,.hcout div{border:1px solid #1f2a20;padding:3px 6px;display:flex;flex-direction:column}
+.hcgrid small,.hcout small{font-size:10px;color:#9fb0a0;font-weight:700;letter-spacing:.05em}
+.hcgrid b{font-size:16px;color:#E8E8E8}.hcgrid i,.hcout i{font-style:normal;font-size:10px;color:#6f7a70}
+.hcout b{font-size:17px;color:#3BE03B}.hcout .ab b{color:#FF8080}
+
+/* catheter-type toggle */
+.ptog{display:flex;gap:6px;margin:0 0 6px}
+.ptog button{flex:1;font:700 12px 'Source Sans 3','Segoe UI',sans-serif;padding:6px 4px;border:1px solid var(--rule);background:#fff;color:var(--body);border-radius:2px;cursor:pointer}
+.ptog button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.psvgw{flex:1;min-height:0;display:flex;align-items:center}
+.psvgw .psvg{width:100%;max-height:100%}
+
+/* ===== Alarm game additions ===== */
+/* No cardinal on any screen where an alarm can fire: red means alarm there. */
+.stage.armed{--pri:#333}
+.pstrip .sid{min-width:250px}
+.pstrip .sc.lm b{font-variant-numeric:tabular-nums}
+.tile.pick{outline:3px solid var(--ink);outline-offset:-1px}
+.tile[data-c]{cursor:pointer}
+.tile .fb{display:block;font-size:15px;font-weight:400;margin-top:3px;line-height:1.3}
+.tile.wrong{opacity:.62}
+.tile.fbk{align-items:flex-start}
+/* huddle */
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:18px 0 12px}
+.hc{border-top:4px solid var(--pri);padding-top:10px}
+.hc h3{margin:0;font-size:19px;color:var(--ink)}
+.hc p{margin:2px 0 10px;font-size:14px;color:var(--dim)}
+.ho{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:2px;padding:9px 14px;margin-bottom:8px;font:700 24px 'Source Sans 3','Segoe UI',sans-serif;color:var(--ink);cursor:pointer}
+.ho span{display:block;font-size:14px;font-weight:400;color:var(--body);line-height:1.3}
+.ho.on{background:#F2F2F2;border-color:var(--ink);box-shadow:inset 5px 0 0 var(--ink)}
+.ho:focus-visible,.pbt:focus-visible,.btn:focus-visible{outline:3px solid #2FA5E7;outline-offset:2px}
+.ho.good{background:var(--goodf);border-color:var(--good);box-shadow:inset 5px 0 0 var(--good)}
+.ho .yr{float:right;font-size:12px;font-weight:700;margin-top:8px}
+div.ho{cursor:default}
+.pre{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-top:auto}
+.pre .btn{font-size:14px;padding:7px 12px}
+/* play */
+.play{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.ms{flex:1;display:flex;background:#000;min-height:0;position:relative}
+.ms canvas{flex:1;min-width:0;height:100%}
+.ab{position:absolute;left:0;top:0;padding:5px 14px;font-size:17px;font-weight:900;color:#000;background:#FFD21F;display:none;z-index:2}
+.ab.on{display:block}
+.ab.q{background:#5b5b5b;color:#fff}
+.mc{position:absolute;right:252px;top:6px;color:#cfcfcf;font-size:15px;font-weight:700}
+.mn{flex:0 0 240px;border-left:1px solid #222;display:flex;flex-direction:column}
+.mn>div{flex:1;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c1c1c}
+.mn small{display:block;font-size:14px;font-weight:700}
+.mn b{font-size:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.mn i{font-style:normal;font-size:15px;line-height:1.5;text-align:right;color:#cfcfcf}
+.mn .h{color:#3BE03B}.mn .m{color:#FF6B6B}.mn .s{color:#4FD8E8}
+.mn .s b{font-size:36px}
+.mn .al{background:#FFD21F;color:#000}.mn .al i{color:#000}
+.pc{display:flex;gap:8px;align-items:center;min-height:42px}
+.pbt{border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:2px;font:700 15px 'Source Sans 3','Segoe UI',sans-serif;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.pbt.k{background:#222;color:#fff;border-color:#222}
+.pbt:disabled{opacity:.4;cursor:default}
+.pm{flex:1;font-size:15px;line-height:1.25;color:var(--body);padding-left:8px}
+.pm b{color:var(--ink)}
+.tl{display:block;width:100%;height:auto}
+.tl text{font-family:'Source Sans 3','Segoe UI',sans-serif}
+.tl .gr{stroke:#E7E7E7}.tl .ax{font-size:12px;fill:#595959}.tl .lb{font-size:13px;font-weight:700;fill:#333}
+.tl .lim{stroke:#757575;stroke-dasharray:5 4}.tl .ll{font-size:12px;font-weight:700;fill:#595959}
+.tl .hr,.tl .mp{fill:none;stroke:#222;stroke-width:1.8}
+.tl .tn{stroke:#C79A00;stroke-width:3}.tl .tr{stroke:#00695C;stroke-width:4}
+.tl .und{fill:#F7E4E4}.tl .uL{font-size:13px;font-weight:700;fill:#990000}
+.tl .go{stroke:#00695C;stroke-width:2}.tl .gl{font-size:13px;font-weight:700;fill:#00695C}
+/* debrief */
+.ks{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:10px 0}
+.ks div{padding:8px 14px;border-right:1px solid var(--hair)}.ks div:last-child{border:0}
+.ks b{display:block;font-size:32px;font-weight:900;color:var(--ink);line-height:1.1}
+.ks span{font-size:14px;line-height:1.25;display:block}
+.ks .bad b{color:var(--pri)}
+.key{display:flex;gap:18px;font-size:13px;color:var(--body);margin-top:2px}
+.key i{display:inline-block;width:4px;height:14px;margin-right:6px;vertical-align:-2px}
+.ct{width:100%;border-collapse:collapse;font-size:18px;margin:14px 0}
+.ct th{text-align:left;font-size:14px;color:var(--dim);padding:6px 10px;border-bottom:2px solid var(--ink)}
+.ct td{padding:12px 10px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.ct td:first-child,.ct th:first-child{padding-left:0}
+.ct tr.you td{background:#F2F2F2;font-weight:700}
+/* 20% ruler */
+.rul{display:flex;flex-direction:column;gap:22px;margin:24px 0}
+.rl{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.rl h3{margin:0;font-size:20px;color:var(--ink)}.rl p{margin:0;font-size:14px;color:var(--dim)}
+.rl svg{width:100%;height:96px;overflow:visible}
+.rl text{font-family:'Source Sans 3','Segoe UI',sans-serif;font-size:15px}
+.tiles.big .tile{font-size:44px;font-weight:900;color:var(--ink);min-height:170px;padding:10px 26px}
+.pstrip .sc.lm:last-child{border:0}
+.tl .if{stroke:#8a8a8a;stroke-dasharray:3 4}
+/* unit view */
+.ug{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1;min-height:0;margin:16px 0 14px}
+.ur{border:1px solid var(--rule);border-top:14px solid #BDBDBD;border-radius:2px;background:#fff;color:var(--ink);text-align:left;font:400 17px/1.35 'Source Sans 3','Segoe UI',sans-serif;padding:12px 16px;display:flex;flex-direction:column;cursor:pointer}
+.ur:disabled{cursor:default;color:var(--ink)}
+.uh{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:18px}
+.uh em{font-style:normal;font-size:24px;font-weight:900;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ur.sel .uh em{background:#222;color:#fff}
+.ua{font-size:27px;line-height:1.12;font-weight:900;margin:8px 0;visibility:hidden}
+.ud{color:var(--body);visibility:hidden}
+.lit .ua,.lit .ud{visibility:visible}
+.ur.y.lit{border-top-color:#FFD21F}.ur.r.lit{border-top-color:#D7191C}
+.ur.y.lit .ua{background:#FFD21F;margin-inline:-16px;padding:8px 16px}.ur.r.lit .ua{background:#D7191C;color:#fff;margin-inline:-16px;padding:8px 16px}
+.uf{margin-top:auto;padding-top:10px;font-size:17px}
+.shown .uf{border-top:1px solid var(--rule)}
+.ur.ok .uh em{background:var(--good)}
+.ur:focus-visible{outline:3px solid #2FA5E7;outline-offset:2px}
+/* results */
+.tbox{flex:1;display:flex}.tw2{flex:1;display:grid;grid-template-columns:330px 1fr;gap:48px;align-items:center}
+.tn2>b{font-size:64px;font-weight:900;color:var(--ink);white-space:nowrap;line-height:1}.tn2 span{color:var(--dim);margin:0 10px;font-weight:400}
+.tn2 p{font-size:20px;margin:12px 0 0}.tn2 .sm{font-size:15px;color:#595959}
+.tq{border-top:1px solid var(--rule);padding:10px 0 12px}.tq h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.tb2{display:grid;grid-template-columns:72px 1fr 60px;gap:12px;align-items:center;font-size:15px;margin-top:4px}
+.tb2 i{height:14px;background:#EFEFEF}.tb2 u{display:block;height:100%;background:#8a8a8a}.tb2.r2 u{background:var(--good)}.tb2 b{text-align:right;font-size:17px;color:var(--ink)}
+.mgrid{grid-template-columns:repeat(6,1fr);gap:8px}.mi{min-height:82px;padding:9px 12px}.mi .l{font-size:16px}
+.bbtn{display:none!important}</style></head><body>
+<div class="stage"><div class="glow"></div>
+<div class="top"><div class="kick">Your limits, your shift</div><div class="pills"><span class="pill sec"></span><span class="pill tpill">CORE</span><span class="pill votes" style="display:none"></span><span class="pill livepill" style="display:none;cursor:pointer"></span><span class="pill count"></span></div></div>
+<div class="rail"><div class="eb"></div><div class="ix"></div><div class="tk"></div></div><div class="rdiv"></div><div class="topbar"></div><div class="pstrip"></div><div class="card"></div>
+<div class="nav">
+  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button><button class="btn pbtn">📱 Phones</button><button class="btn bbtn" title="Scoreboard (S)">🏆</button></div>
+  <div class="hint">Space/→ next · ← back · M menu · in the shift: R run, G go see, Z silence, V sound</div>
+  <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
+</div>
+<div class="foot">Keck Medicine of USC · Alarm management · NA 10-129A, CP 3-104 · mock patient · simulated monitor · not a skill validation</div>
+<div class="livestat"></div>
+<div class="board"><div class="bwrap"><div class="lh"><span class="e">🏆</span><span>Team Standings</span></div><div class="ssub">Points = each team’s % correct on every revealed question</div><div class="bars"></div><div class="jbtns"><button class="btn go bclose">Back ▶</button></div></div></div>
+<div class="join"><div class="jqr"></div><div><div class="jt">📱 Join on your phone</div><div class="jh">Scan the code,<br>or go to:</div><div class="jurl"></div><div class="jl">and enter</div><div class="jcode"></div>
+<div class="jbtns"><button class="btn go jclose">Let’s go ▶</button><button class="btn jnew">New room</button></div></div></div>
+<div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
+</div>
+<script>/* Alarm game engine: scripted patients, alarms calculated from whatever limits win.
+   Simulated, education only. Mock patient data. Tones are generic, not device recordings. */
+window.ALSIM = (function () {
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function lerp(pts, m) { for (var i = 1; i < pts.length; i++) if (m <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
+  var N = 241;
+  /* One patient = one scripted four hours. cfg: start (min), onset, hr/map curves, jitter, y ranges. */
+  function make(cfg) {
+  var ONSET = cfg.onset, START = cfg.start, GOAL = 65, HR = [], MAP = [], lost = -1, YH = cfg.yh, YM = cfg.ym;
+  (function () {
+    var r = rng(cfg.seed);
+    for (var m = 0; m < N; m++) {
+      var h = cfg.jh * (9 * Math.sin(m / 4.1) + 6 * Math.sin(m / 1.9 + 1) + (r() - .5) * 8), k = m < ONSET ? 1 : Math.max(.22, 1 - (m - ONSET) / 45), c = 17 * cfg.jh;
+      HR.push(Math.round(lerp(cfg.hr, m) + Math.max(-c, Math.min(c, h)) * k));
+      MAP.push(Math.round(lerp(cfg.map, m) + cfg.jm * (Math.sin(m / 3.3) * 1.6 + (r() - .5) * 2) * (m < ONSET ? 1 : .5)));
+    }
+  })();
+  for (var i = ONSET; i < N; i++) if (MAP[i] < GOAL) { lost = i; break; }
+  function clock(m) { var t = START + m, h = Math.floor(t / 60), n = t % 60; return ('0' + h).slice(-2) + ('0' + n).slice(-2); }
+  function out(L, m, hr, mp) { hr = hr == null ? HR[m] : hr; mp = mp == null ? MAP[m] : mp; var o = []; if (hr > L.hh) o.push('hh'); if (hr < L.hl) o.push('hl'); if (mp < L.ml) o.push('ml'); return o; }
+  /* One alarm = one crossing. It has to be back in range 2 minutes before it can fire again. */
+  function run(L, stop) {
+    var ev = [], live = {}, back = {}, end = stop == null ? N - 1 : stop;
+    for (var m = 0; m <= end; m++) { var o = out(L, m);
+      ['hh', 'hl', 'ml'].forEach(function (k) { if (o.indexOf(k) >= 0) { if (!live[k]) { live[k] = 1; ev.push({ m: m, k: k, real: m >= ONSET && k !== 'hl' }); } back[k] = 0; } else if (live[k] && ++back[k] >= 2) live[k] = 0; }); }
+    var nu = ev.filter(function (e) { return !e.real; }).length, fr = ev.filter(function (e) { return e.real; })[0] || null;
+    return { ev: ev, total: ev.length, noise: nu, first: fr, nth: fr ? ev.indexOf(fr) + 1 : null, late: fr ? fr.m - lost : null };
+  }
+  /* ---------- timeline SVG ---------- */
+  function timeline(L, res, o) {
+    o = o || {}; var W = 1018, H = o.h || 250, l = 46, rt = 12, top = 8, tk = 30, ph = (H - tk - 24 - top - 10) / 2, X = function (m) { return l + (W - l - rt) * m / (N - 1); };
+    var y1 = function (v) { return top + ph * (1 - (Math.max(YH[0], Math.min(YH[1], v)) - YH[0]) / (YH[1] - YH[0])); }, y2 = function (v) { return top + ph + 10 + ph * (1 - (Math.max(YM[0], Math.min(YM[1], v)) - YM[0]) / (YM[1] - YM[0])); };
+    var path = function (A, y, a, b) { for (var s = '', m = a; m <= b; m++) s += (m === a ? 'M' : 'L') + X(m).toFixed(1) + ' ' + y(A[m]).toFixed(1); return s; };
+    var end = o.now == null ? N - 1 : o.now, s = '<svg class="tl" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Heart rate, MAP and alarms over the four hours">';
+    if (o.debrief && (res.go == null || res.go > lost)) { s += '<rect x="' + X(lost) + '" y="' + top + '" width="' + (X(res.go != null ? Math.max(lost, res.go) : N - 1) - X(lost)) + '" height="' + (ph * 2 + 10) + '" class="und"/>';
+      s += '<text x="' + (X(lost) + 6) + '" y="' + (top + ph + 24) + '" class="uL">MAP under goal</text>'; }
+    [0, 60, 120, 180, 240].forEach(function (m) { s += '<line x1="' + X(m) + '" x2="' + X(m) + '" y1="' + top + '" y2="' + (H - 20) + '" class="gr"/><text x="' + X(m) + '" y="' + (H - 5) + '" class="ax" text-anchor="' + (m ? m === 240 ? 'end' : 'middle' : 'start') + '">' + clock(m) + '</text>'; });
+    s += '<text x="0" y="' + (top + 14) + '" class="lb">HR</text><text x="0" y="' + (top + ph + 24) + '" class="lb">MAP</text><text x="0" y="' + (H - 34) + '" class="lb">Alarms</text>';
+    [[L.hh, y1, -3], [L.hl, y1, 12], [L.ml, y2, 12]].forEach(function (q) { var off = q[1] === y1 && (q[0] < YH[0] ? 1 : q[0] > YH[1] ? 2 : 0), y = q[1](q[0]); if (!off) s += '<line x1="' + l + '" x2="' + (W - rt) + '" y1="' + y + '" y2="' + y + '" class="lim"/>'; s += '<text x="' + (W - rt) + '" y="' + (off === 2 ? y + 10 : off ? y : y + q[2]) + '" class="ll" text-anchor="end">' + q[0] + (off ? ' is off the chart ' + (off === 2 ? '↑' : '↓') : '') + '</text>'; });
+    var cut = res.go != null ? res.go : end; s += '<path d="' + path(HR, y1, 0, cut) + '" class="hr"/><path d="' + path(MAP, y2, 0, cut) + '" class="mp"/>'; if (cut < end) s += '<path d="' + path(HR, y1, cut, end) + '" class="hr if"/><path d="' + path(MAP, y2, cut, end) + '" class="mp if"/><text x="' + (X(cut) + 8) + '" y="' + (top + ph + 24) + '" class="ax">If nobody had gone</text>';
+    res.ev.forEach(function (e) { if (e.m <= cut) s += '<line x1="' + X(e.m) + '" x2="' + X(e.m) + '" y1="' + (H - 47) + '" y2="' + (H - 25) + '" class="' + (o.debrief ? (e.real ? 'tr' : 'tn') : 'tn') + '"/>'; });
+    if (res.go != null) s += '<line x1="' + X(res.go) + '" x2="' + X(res.go) + '" y1="' + top + '" y2="' + (H - 20) + '" class="go"/><text x="' + (X(res.go) - 5) + '" y="' + (top + 12) + '" class="gl" text-anchor="end">You went · ' + clock(res.go) + '</text>';
+    return s + '</svg>';
+  }
+  return { N: N, ONSET: ONSET, LOST: lost, HR: HR, MAP: MAP, clock: clock, out: out, run: run, timeline: timeline };
+  }
+  /* ---------- sound ---------- */
+  var ac = null, mute = false;
+  function tone(f, t, d) { var o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .02); g.gain.setValueAtTime(.32, t + d - .04); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d); }
+  function wake() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } }
+  function beep(two) { if (mute || !ac) return; var t = ac.currentTime + .01; tone(880, t, .17); tone(660, t + .2, .17); if (two) { tone(880, t + .45, .17); tone(660, t + .65, .17); } }
+  /* ---------- waveforms: AF ECG, arterial line, pleth ---------- */
+  function g(x, m, s) { return Math.exp(-((x - m) * (x - m)) / (2 * s * s)); }
+  function screen(cv, get, af) {
+    var c = cv.getContext('2d'), W = 0, H = 0, raf = 0, last = null, t = 0, px = 0, py = [], beats = [-.6, .001], dead = false, WIN = 6, r = rng(5);
+    function size() { var d = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); py = []; px = t % WIN / WIN * W; }
+    function val(ch) {
+      var b = beats[beats.length - 1], p = beats[beats.length - 2] || b - .5, s = t - b, pr = t - p;
+      if (ch === 0) return (af ? .045 * Math.sin(t * 38) + .035 * Math.sin(t * 51 + 1) : .13 * g(step.nx - t, .13, .024)) + g(s, .05, .011) - .22 * g(s, .078, .012) + .2 * g(s, .27, .04);
+      var a = ch === 1 ? .14 : .2, f = function (x) { x -= a; if (x < 0) return 0; return x < .09 ? Math.sin(Math.PI / 2 * x / .09) : Math.exp(-(x - .09) / .24) + (ch === 1 ? .13 : .07) * g(x, .27, .03); };
+      return Math.max(f(s), f(pr) * (s < a ? 1 : Math.exp(-(s - a) / .04)));
+    }
+    function step(dt) {
+      t += dt; var v = get();
+      if (t >= (step.nx || 0)) { beats.push(t); if (beats.length > 4) beats.shift(); step.nx = t + 60 / v.hr * (af ? .72 + r() * .56 : .985 + r() * .03); }
+      var x = t % WIN / WIN * W;
+      if (x < px) { px = 0; py = []; }
+      c.fillStyle = '#000'; c.fillRect(x, 0, 18, H);
+      var amp = Math.max(.35, Math.min(1, (v.map - 20) / 55)), B = [H * .27, H * .66, H * .97], A = [H * .22, H * .27 * amp, H * .2], C = ['#3BE03B', '#FF4B4B', '#4FD8E8'];
+      for (var k = 0; k < 3; k++) { var y = B[k] - val(k) * A[k]; if (py[k] != null) { c.strokeStyle = C[k]; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py[k]); c.lineTo(x, y); c.stroke(); } py[k] = y; }
+      px = x;
+    }
+    function loop(ts) { if (dead) return; if (last == null) last = ts; var d = Math.min(.05, (ts - last) / 1000); last = ts; if (W !== cv.clientWidth) size(); for (var i = 0; i < 6; i++) step(d / 6); raf = requestAnimationFrame(loop); }
+    step.nx = .7; size(); raf = requestAnimationFrame(loop);
+    return function () { dead = true; cancelAnimationFrame(raf); };
+  }
+  /* Unit view tones, one per device type. Generic. */
+  function dev(k) { if (mute || !ac) return; var t = ac.currentTime + .01; ({ pump: [[520, 0], [520, .22]], bed: [[700, 0], [930, .16], [700, .32]], vent: [[390, 0], [390, .16], [390, .32], [520, .5]], red: [[1050, 0], [1050, .13], [1050, .26], [1050, .39]] })[k].forEach(function (n) { tone(n[0], t + n[1], .12); }); }
+  var P = {
+    1: make({ start: 480, onset: 120, seed: 77, jh: 1, jm: 1, yh: [80, 155], ym: [45, 80], hr: [[0, 110], [120, 110], [150, 122], [165, 131], [195, 143], [240, 145]], map: [[0, 73], [120, 73], [150, 70], [170, 66], [182, 62], [200, 58], [215, 55], [240, 54]] }),
+    3: make({ start: 1140, onset: 120, seed: 21, jh: .5, jm: 2.6, yh: [55, 125], ym: [50, 92], hr: [[0, 80], [120, 80], [150, 90], [170, 99], [200, 112], [240, 118]], map: [[0, 82], [120, 82], [150, 77], [170, 71], [185, 65], [205, 61], [240, 59]] })
+  };
+  return { P: P, wake: wake, beep: beep, dev: dev, screen: screen, mute: function (v) { if (v != null) mute = v; return mute; } };
+})();
+</script><script>window.DECK={"id": "alarm", "kick": "Your limits, your shift", "acc": "#FFCC00", "teams": false, "room": "alarm", "slides": [{"k": "t0", "t": "title", "sec": "Open", "l": "Keck new-hire onboarding · ICU + PCO", "h": "Your limits, your shift.", "s": "You set the alarms. Then you live with them.<br><b>This is practice, not your skill validation.</b>"}, {"k": "rules", "t": "list", "sec": "Open", "h": "How this works", "rows": [["<b>Vote</b> on your phone. Your own answer first, no table talk.", ""], ["<b>Huddle.</b> The room locks in one set of limits.", ""], ["<b>Live with it.</b> Four hours run in a minute on the limits you chose.", ""], ["<b>Debrief.</b> Round 1 is built to be hard. Better here than bed 12.", ""]], "fn": "Only an RN with a current AHA ACLS card sets or adjusts alarm limits. No card? Get someone who has one. · NA 10-129A, Policy 16"}, {"k": "story", "t": "prompt", "sec": "Patient 1", "pt": 1, "l": "0800 · your patient", "q": "T.B., 71. Chronic AF on apixaban. Direct admit from clinic after three days of black stools. Awake, talking, a little pale. HR 110, BP 104/58, MAP 73.", "z": "Order: keep MAP ≥ 65. Arterial line is in. The alarm limits are still whatever the last patient needed.", "m": "Meet the patient"}, {"k": "p1hh", "t": "trivia", "sec": "Patient 1", "pt": 1, "hold": true, "lim": "hh", "q": "HR is 110 in AF. Where do you set the high HR limit?", "o": [["A", "120"], ["B", "130"], ["C", "150"]], "a": 1, "r": "", "fn": "Round 1 score · answers come in the debrief", "m": "Vote: HR high"}, {"k": "p1hl", "t": "trivia", "sec": "Patient 1", "pt": 1, "hold": true, "lim": "hl", "q": "And the low HR limit?", "o": [["A", "50"], ["B", "90"], ["C", "105"]], "a": 1, "r": "", "fn": "Round 1 score · answers come in the debrief", "m": "Vote: HR low"}, {"k": "p1ml", "t": "trivia", "sec": "Patient 1", "pt": 1, "hold": true, "lim": "ml", "q": "MAP is 73. The order says keep it at 65 or higher. Low MAP limit?", "o": [["A", "50"], ["B", "60"], ["C", "65"]], "a": 2, "r": "", "fn": "Round 1 score · answers come in the debrief", "m": "Vote: MAP low"}, {"k": "p1re", "t": "trivia", "sec": "Patient 1", "pt": 1, "hold": true, "q": "An hour in, a limit you set keeps alarming. What happens to the limit?", "o": [["A", "Leave it. Limits get checked once a shift."], ["B", "Widen it to fit the new number so it stops."], ["C", "See the patient first. Then decide if it moves."], ["D", "Silence it and let the next shift sort it out."]], "a": 2, "r": "", "fn": "Round 1 score · answers come in the debrief", "m": "Vote: it keeps alarming"}, {"k": "hud", "t": "huddle", "sec": "Patient 1", "pt": 1, "h": "Huddle: lock in the room's limits", "fn": "Starts on the vote. Click to change it if the room talks itself into something else.", "m": "Huddle"}, {"k": "play", "t": "play", "sec": "Patient 1", "pt": 1, "m": "Play the shift"}, {"k": "db", "t": "debrief", "sec": "Debrief", "pt": 1, "m": "What your limits did"}, {"k": "cmp", "t": "compare", "sec": "Debrief", "pt": 1, "h": "Same patient, same morning, different limits", "full": true, "m": "Same morning, other limits"}, {"k": "why", "t": "answers", "sec": "Debrief", "pt": 1, "h": "What each limit bought you", "fn": "This is AF, so AF and irregular-HR alerts can also be individualized on or off. · NA 10-129A, Settings for Alarms 6"}, {"k": "rul", "t": "ruler", "sec": "Debrief", "pt": 1, "h": "20% is the fence, not the answer", "z": "The math can pass and still leave him under goal. Check the limit against the order, not just the number."}, {"k": "rev", "t": "trivia", "sec": "Debrief", "pt": 1, "l": "Back to this one", "q": "An hour in, a limit you set keeps alarming. What happens to the limit?", "o": [["A", "Leave it. Limits get checked once a shift.", "It's every shift <b>and</b> whenever the patient changes or a limit is passed."], ["B", "Widen it to fit the new number so it stops.", "The limit just followed him downhill. Now it's quiet and he's bleeding."], ["C", "See the patient first. Then decide if it moves.", "If it's his new normal, reset it. If it isn't, the alarm did its job."], ["D", "Silence it and let the next shift sort it out.", "The next shift inherits a sicker patient and a quieter monitor."]], "a": 2, "r": "Move the patient first, then the limit. The reference value is whatever the monitor shows when you set it, so a limit can creep along with a crashing patient.", "fn": "NA 10-129A, Definitions and Settings for Alarms 4–5", "m": "Answer: it keeps alarming"}, {"k": "p2s", "t": "prompt", "sec": "Patient 2", "l": "1410 · you're covering", "q": "Your neighbor is at lunch. You have four rooms, and you're at the desk when it starts.", "z": "A resource nurse, a PCT and RT are on the unit. All of them can hear you.", "full": true, "m": "You're covering"}, {"k": "p2u", "t": "unit", "mode": "start", "sec": "Patient 2", "h": "Four rooms, one of you", "full": true, "m": "Start the alarms"}, {"k": "p2v", "t": "trivia", "hold": true, "sec": "Patient 2", "q": "Which room do you walk into first?", "o": [["A", "Room 1. IV pump, infusion complete"], ["B", "Room 2. Vent, high pressure"], ["C", "Room 3. Bed exit"], ["D", "Room 4. Monitor says VT"]], "a": 3, "r": "", "fn": "Not scored", "full": true, "m": "Vote: who first"}, {"k": "p2o", "t": "unit", "mode": "order", "sec": "Patient 2", "h": "Put them in order", "full": true}, {"k": "p2m", "t": "trivia", "sec": "Patient 2", "q": "You reach Room 4. The screen still says VT. First move?", "o": [["A", "Silence it so you can think.", "Quiet monitor, same patient. You still don't know if he has a pulse."], ["B", "Check the leads and the cable.", "Good second move. If he's pulseless, it cost you time."], ["C", "Look at him. Is he awake? Pulse?", "The patient tells you if the monitor is right."], ["D", "Go back and print the strip.", "The strip will wait. He might not."]], "a": 2, "r": "Patient first, then leads, then the monitor. A bad electrode and real VT can look alike from the door.", "fn": "VT is a Level 1 red alarm · NA 10-129A, Telemetry Alarms 1", "full": true, "m": "Room 4, first move"}, {"k": "p2w", "t": "trivia", "sec": "Patient 2", "q": "You're going into Room 4. What about the other three?", "o": [["A", "They wait until you're done.", "A patient fighting the vent and one climbing out of bed can't wait."], ["B", "Silence them at the desk.", "Not unless that's your trained, assigned job. And nobody has looked."], ["C", "Call it out. RT to 2, PCT to 3, resource to 1.", "Names, rooms, out loud. Four alarms, four people."], ["D", "Assume someone else heard them.", "So did everyone else. That's how nobody goes."]], "a": 2, "r": "Respond, or alert the person responsible. Saying it out loud is part of the response.", "fn": "CP 3-104, 2d and 2e", "full": true, "m": "The other three"}, {"k": "p2x", "t": "trivia", "sec": "Patient 2", "l": "Plot twist", "q": "Same beep from Room 1. This time the bag is norepinephrine. What changes?", "o": [["A", "Nothing. A pump is a pump.", "Same sound, very different patient in ten minutes."], ["B", "It jumps the line. Someone goes now.", "Pressure can drop fast when a pressor stops."], ["C", "Wait and see if the MAP alarm goes off.", "Then you're treating the drop, not preventing it."], ["D", "Call pharmacy for a new bag first.", "You'll need one. Look at the pump and the patient first."]], "a": 1, "r": "The beep doesn't tell you how much it matters. Know what's running in every room you cover.", "fn": "CP 3-104, 2f: watch pumps that only sound at the bedside, especially behind closed doors", "full": true, "m": "Plot twist: norepi"}, {"k": "p3s", "t": "prompt", "sec": "Patient 3", "pt": 3, "l": "1900 · handoff", "q": "S.K., 58. Direct admit yesterday, septic from pyelonephritis. Off norepi since noon. HR 80 sinus, BP 118/64, MAP 82. Order: keep MAP ≥ 65.", "z": "The limits on the monitor are HR 95–140 and MAP low 55. They were set yesterday, when her HR was 118 and her MAP was 66.", "m": "Handoff"}, {"k": "p3hh", "t": "trivia", "sec": "Patient 3", "pt": 3, "hold": true, "lim": "hh", "q": "HR is 80 now. High HR limit?", "o": [["A", "95"], ["B", "120"], ["C", "140"]], "a": 0, "r": "", "fn": "Round 2 score · answers come in the debrief", "m": "Vote: HR high"}, {"k": "p3hl", "t": "trivia", "sec": "Patient 3", "pt": 3, "hold": true, "lim": "hl", "q": "Low HR limit?", "o": [["A", "65"], ["B", "76"], ["C", "95"]], "a": 0, "r": "", "fn": "Round 2 score · answers come in the debrief", "m": "Vote: HR low"}, {"k": "p3ml", "t": "trivia", "sec": "Patient 3", "pt": 3, "hold": true, "lim": "ml", "q": "MAP is 82, goal 65 or higher. Low MAP limit?", "o": [["A", "55"], ["B", "70"], ["C", "78"]], "a": 1, "r": "", "fn": "Round 2 score · answers come in the debrief", "m": "Vote: MAP low"}, {"k": "p3re", "t": "trivia", "sec": "Patient 3", "pt": 3, "hold": true, "q": "You walk in and the limits are clearly from yesterday. What do you do?", "o": [["A", "Leave them. Last shift had a reason."], ["B", "Shut off the one that keeps going off."], ["C", "Wait for a real alarm, then adjust."], ["D", "Look at her, check the order, then reset."]], "a": 3, "r": "", "fn": "Round 2 score · answers come in the debrief", "m": "Vote: yesterday's limits"}, {"k": "hud3", "t": "huddle", "sec": "Patient 3", "pt": 3, "h": "Huddle: lock in her limits", "fn": "Starts on the vote. Click to change it.", "full": true, "m": "Huddle"}, {"k": "play3", "t": "play", "sec": "Patient 3", "pt": 3, "m": "Play the night", "full": true}, {"k": "db3", "t": "debrief", "sec": "Patient 3", "pt": 3, "m": "What your limits did overnight", "full": true}, {"k": "why3", "t": "answers", "sec": "Patient 3", "pt": 3, "h": "She got better. Her limits didn't.", "z": "Look at her, check the order, then reset. Every shift starts there, even when last shift was good."}, {"k": "res", "t": "tally", "sec": "Close", "h": "Round 1 vs Round 2"}, {"k": "pol", "t": "list", "sec": "Close", "h": "Take this to the bedside", "rows": [["Set limits on admission. Check them every shift and when something changes.", "NA 10-129A"], ["Stay within 20% of the reference: HR, BP and MAP, PVC, QT. <b>ST is different:</b> 1 mm in critical care, 2 mm on tele.", "NA 10-129A"], ["Audible means audible. Don't bypass an alarm or turn it down out of earshot.", "CP 3-104"], ["Hear one that isn't yours? Respond, or get the person who owns it.", "CP 3-104"], ["Don't silence at the central station unless that's your assigned job.", "CP 3-104"], ["Pause alarms only at the bedside, watching the patient, while you're setting them off.", "NA 10-129A"]], "z": "What limit would you check first on your next shift?"}], "pts": {"1": {"name": "T.B., 71", "sub": "Chronic AF on apixaban · black stools ×3 days · mock", "t0": "0800", "hr0": "110 AF", "map0": "73", "af": true, "old": {"hh": 150, "hl": 50, "ml": 50}, "best": {"hh": 130, "hl": 90, "ml": 65}, "tight": "120,105,65", "wide": "150,50,50", "wideN": "Too wide", "found": "<b>1200 rounds.</b> Found gray and lightheaded, MAP {map}. The team is at the bedside and he makes it. Nobody had been in.", "go": "Clammy, another black stool", "fine": "Awake, warm, talking. AF, same as before.", "silent": "You heard nothing. He was bleeding.", "course": "He starts bleeding again at 1000 and drops under goal at", "opts": {"hh": {"n": "HR high", "ref": "Reference 110 · +20% = 132", "o": [[120, "Inside 20%, but his AF swings past it all morning."], [130, "Inside 20%. Quiet in his AF, speaks up when he climbs."], [150, "36% over. He reaches the 140s and you hear nothing."]]}, "hl": {"n": "HR low", "ref": "Reference 110 · −20% = 88", "o": [[50, "55% under. He could lose half his rate in silence."], [90, "Inside 20%, and below his usual swings."], [105, "Inside 20%, but it fires every time AF dips."]]}, "ml": {"n": "MAP low", "ref": "Reference 73 · −20% = 58 · goal ≥ 65", "o": [[50, "32% under. Past the policy limit and past the goal."], [60, "Inside 20%, but he's already five under goal."], [65, "Inside 20%, and it speaks when the goal is lost."]]}}}, "3": {"name": "S.K., 58", "sub": "Sepsis, pyelonephritis · off norepi since noon · mock", "t0": "1900", "hr0": "80", "map0": "82", "af": false, "old": {"hh": 140, "hl": 95, "ml": 55}, "best": {"hh": 95, "hl": 65, "ml": 70}, "tight": "95,76,78", "wide": "140,95,55", "wideN": "Yesterday's", "found": "<b>2300.</b> Found shaking and confused, MAP {map}. The team is at the bedside and she makes it. Nobody had been in.", "go": "Shaking chills, hot to touch", "fine": "Asleep, wakes easily, skin warm and dry.", "silent": "You heard nothing. She was septic again.", "course": "She starts to turn at 2100 and drops under goal at", "opts": {"hh": {"n": "HR high", "ref": "Reference 80 · +20% = 96", "o": [[95, "Inside 20%. Quiet at rest, speaks up when she climbs."], [120, "50% over. She'd be septic again and still silent."], [140, "Yesterday's limit. It fit her at 118, not at 80."]]}, "hl": {"n": "HR low", "ref": "Reference 80 · −20% = 64", "o": [[65, "Inside 20%, and below her resting rate."], [76, "Inside 20%, but it fires every time she dozes."], [95, "Yesterday's. Alarms while she's well, goes quiet as she gets sick."]]}, "ml": {"n": "MAP low", "ref": "Reference 82 · −20% = 66 · goal ≥ 65", "o": [[55, "Yesterday's limit. Ten under the goal."], [70, "Inside 20%, and it warns before the goal is lost."], [78, "Inside 20%, but it fires on her normal swings."]]}}}}, "unit": [{"n": "Room 1", "c": "y", "s": "pump", "a": "IV pump: infusion complete", "d": "Isolation. Door closed.", "rank": 4, "f": "An antibiotic finished. It needs you, but not first. Always ask what's in the bag."}, {"n": "Room 2", "c": "r", "s": "vent", "a": "Vent: high pressure", "d": "Intubated, sedated.", "rank": 2, "f": "Airway. Patient before machine. Get RT moving while you walk."}, {"n": "Room 3", "c": "y", "s": "bed", "a": "Bed exit", "d": "High fall risk.", "rank": 3, "f": "Third for you, but send the closest person now. Seconds count and anyone can go."}, {"n": "Room 4", "c": "r", "s": "red", "a": "Monitor: VT", "d": "Admitted with syncope.", "rank": 1, "f": "Could be lethal. Look at the patient before you trust or doubt the screen."}], "seq": [0, 2, 1, 3], "pairs": [["HR high", "p1hh", "p3hh"], ["HR low", "p1hl", "p3hl"], ["MAP low", "p1ml", "p3ml"], ["When the limit doesn't fit", "p1re", "p3re"]]};if(/len=short|#short/.test(location.search+location.hash))DECK.slides=DECK.slides.filter(function(x){return !x.full}).map(function(x){if(x.sec==='Patient 3')x.sec='Patient 2';return x});</script><script>
+(function(){
+  var D=window.DECK,ALL=D.slides,i=0,st=0,seen={};
+  var PART=(location.hash||'').replace('#','').toLowerCase();
+  var HASPARTS=ALL.some(function(s){return s.part});
+  if(HASPARTS&&!PART)PART=ALL[0].part;
+  var S=(!HASPARTS||PART==='all')?ALL:ALL.filter(function(s){return s.part===PART});
+  if(!S.length){S=ALL;PART='all'}
+  D.part=PART;
+  var $=function(s){return document.querySelector(s)};
+  var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid');
+  /* ===== Alarm game controller (replaces the shell's max/build/apply; go/next/back/menu/keys unchanged) ===== */
+  var stage=$('.stage'),pstrip=$('.pstrip'),KILL=null,SIM=window.ALSIM,KEYS=['hh','hl','ml'];
+  /* Per-patient state. use(s) points A (engine), O (options), PT (case), L (limits) at the slide's patient. */
+  var LS={1:{hh:null,hl:null,ml:null},3:{hh:null,hl:null,ml:null}},RS={},PICK={},A,O,PT,L,N0=1;
+  function use(s){N0=s.pt===3?3:1;A=SIM.P[N0];PT=D.pts[N0];O=PT.opts;L=LS[N0]}
+  use({pt:1});
+  var SECS=[];ALL.forEach(function(s){if(s.sec&&SECS.indexOf(s.sec)<0)SECS.push(s.sec)});
+  function max(s){
+    if(s.t==='prompt')return s.z?1:0;
+    if(s.t==='unit'||s.t==='tally')return 0;
+    if(s.hold)return 0;
+    if(s.t==='trivia'||s.t==='ruler')return 1;
+    if(s.t==='list')return s.rows.length+(s.z?1:0);
+    return 0;
+  }
+  window.DECKAPI={get:function(){return {i:i,st:st,s:S[i]}}};
+  function label(s){return s.m||(s.q||s.h||'').replace(/<[^>]+>/g,'')}
+  /* Limits the shift runs on. Anything not voted yet uses the widest choice, like leftovers from the last patient. */
+  function lim(){return {hh:L.hh||PT.old.hh,hl:L.hl||PT.old.hl,ml:L.ml||PT.old.ml}}
+  function setL(k,v){if(L[k]!==v){L[k]=v;RS[N0]=null}}
+  function result(){return RS[N0]||(RS[N0]=A.run(lim()))}
+  function furniture(s){
+    var k=SECS.indexOf(s.sec);
+    $('.rail .eb').textContent=s.sec||'';
+    $('.rail .ix').textContent=k<0?'':('0'+k).slice(-2);
+    var tp=$('.tpill');tp.textContent=s.pill||'CORE';tp.className='pill tpill'+(s.pill?' alt':'');
+    stage.classList.toggle('armed',s.t==='play'||s.t==='huddle'||s.t==='unit');
+  }
+  function strip(s){
+    var on=s.pt===1||s.pt===3;stage.classList.toggle('haspt',on);
+    if(!on){pstrip.innerHTML='';return}
+    var c=function(l,v,cls){return '<div class="sc '+(cls||'')+'"><small>'+l+'</small><b>'+v+'</b></div>'},q=function(k){return L[k]==null?'—':L[k]};
+    pstrip.innerHTML='<div class="sid"><b>'+PT.name+'</b><span>'+PT.sub+'</span></div>'+c(PT.t0+' HR',PT.hr0)+c(PT.t0+' MAP',PT.map0)+c('MAP goal','≥ 65')+
+      c('Your HR limits',q('hl')+' – '+q('hh'),'lm')+c('Your MAP low',q('ml'),'lm');
+  }
+  /* ---- live room: start the huddle on the phone vote if there is one ---- */
+  function fromVotes(done){
+    if(!window.CWLIVE||!CWLIVE.counts||!CWLIVE.hasRoom||!CWLIVE.hasRoom())return;
+    Promise.all(S.filter(function(x){return x.lim&&x.pt===N0}).map(function(x){return CWLIVE.counts(D.id+':'+x.k).then(function(r){
+      var b=-1,bv=0;if(r&&r.counts)Object.keys(r.counts).forEach(function(c){if(r.counts[c]>bv){bv=r.counts[c];b=+c}});
+      if(b>=0&&!PICK[N0+x.lim])setL(x.lim,O[x.lim].o[b][0]);},function(){})})).then(done);
+  }
+  function huddle(s){
+    var box=card.querySelector('.hud');
+    function paint(){
+      box.innerHTML=KEYS.map(function(k){return '<div class="hc"><h3>'+O[k].n+'</h3><p>'+(k==='ml'?'Now '+PT.map0:'Now '+PT.hr0)+'</p>'+O[k].o.map(function(o){return '<button class="ho'+(L[k]===o[0]?' on':'')+'" aria-pressed="'+(L[k]===o[0])+'" data-k="'+k+'" data-v="'+o[0]+'">'+o[0]+'</button>'}).join('')+'</div>'}).join('');
+      box.querySelectorAll('.ho').forEach(function(b){b.onclick=function(){PICK[N0+b.dataset.k]=1;setL(b.dataset.k,+b.dataset.v);paint();strip(s)}});
+      strip(s);
+    }
+    card.querySelectorAll('.pre .btn').forEach(function(b){b.onclick=function(){b.dataset.p.split(',').forEach(function(v,n){PICK[N0+KEYS[n]]=1;setL(KEYS[n],+v)});paint();b.blur()}});
+    paint();fromVotes(paint);
+  }
+  /* ---- the shift: 240 minutes in 60 seconds ---- */
+  function play(s){
+    var m=0,ME=N0,LM=lim(),ev=A.run(LM).ev,run=false,sp=4,go=null,over=false,quiet={},checks=[],tm=0,acc=0,last=0,beepAt=0,rec=0;
+    RS[ME]=null;
+    var q=function(x){return card.querySelector(x)},msg=q('.pm');
+    function vit(){var h=A.HR[m],p=A.MAP[m];return {hr:h,map:p}}
+    var stop=SIM.screen(q('canvas'),vit,PT.af);
+    function finish(t){over=true;run=false;var R=A.run(LM,go==null?null:go);R.go=go;R.checks=checks.length;RS[ME]=R;msg.innerHTML=t;paint()}
+    function paint(){
+      var v=vit(),o=over&&go!=null?[]:A.out(LM,m),live=o.filter(function(k){return !quiet[k]});
+      KEYS.forEach(function(k){if(o.indexOf(k)<0)quiet[k]=0});
+      q('.h b').textContent=v.hr;q('.m b').textContent=v.map;q('.mc').textContent=A.clock(m);
+      q('.h').classList.toggle('al',live.some(function(k){return k!=='ml'}));q('.m').classList.toggle('al',live.indexOf('ml')>=0);
+      var t={hh:'HR '+v.hr+' > '+LM.hh,hl:'HR '+v.hr+' < '+LM.hl,ml:'MAP '+v.map+' < '+LM.ml},ab=q('.ab');
+      ab.className='ab'+(o.length?' on':'')+(live.length?'':' q');ab.textContent=o.map(function(k){return t[k]}).join('   ·   ')+(o.length&&!live.length?'  (silenced)':'');
+      q('.tw').innerHTML=A.timeline(LM,{ev:ev,go:null},{now:m,h:150});
+      q('[data-a=run]').textContent=over?'Shift over':run?'Pause':m?'Resume':'Start the shift';
+      q('[data-a=run]').disabled=over;q('[data-a=go]').disabled=over||!m;q('[data-a=sil]').disabled=over||!live.length;q('[data-a=end]').disabled=over;
+      q('[data-a=mute]').textContent=SIM.mute()?'Sound off':'Sound on';
+      return live;
+    }
+    function tick(ts){
+      if(!card.contains(q('canvas')||null))return;
+      tm=requestAnimationFrame(tick);
+      if(!last)last=ts;var d=Math.min(.2,(ts-last)/1000);last=ts;
+      if(!run)return;
+      acc+=d*sp;var ch=false;while(acc>=1&&m<A.N-1){acc--;m++;ch=true}
+      if(ch){var lv=paint();if(lv.length&&ts>beepAt){SIM.beep(lv.length>1);beepAt=ts+1100}}
+      if(m>=A.N-1)finish(PT.found.replace('{map}',A.MAP[m]));
+    }
+    function act(a){
+      if(a==='run'&&!over){SIM.wake();run=!run;last=0;if(run)msg.innerHTML='Hear one? Decide: see the patient, or silence it.'}
+      if(a==='go'&&!over&&m){
+        if(m>=A.ONSET){go=m;finish('<b>'+A.clock(m)+'.</b> '+PT.go+', HR '+A.HR[m]+', MAP '+A.MAP[m]+'. Provider called. '+(m<A.LOST?'You got there before MAP fell under goal.':'Under goal for '+(m-A.LOST)+' min already.'));return}
+        checks.push(m);A.out(LM,m).forEach(function(k){quiet[k]=1});msg.innerHTML='<b>'+A.clock(m)+'.</b> '+PT.fine+' Nothing to fix. <b>Trips so far: '+checks.length+'</b>';
+      }
+      if(a==='sil'&&!over){A.out(LM,m).forEach(function(k){quiet[k]=1});msg.innerHTML='<b>'+A.clock(m)+'.</b> Silenced. Nobody looked.'}
+      if(a==='end'&&!over){m=A.N-1;finish('<b>Skipped to '+A.clock(A.N-1)+'.</b> Nobody went in. MAP '+A.MAP[m]+'.');return}
+      if(a==='mute')SIM.mute(!SIM.mute());
+      if(a==='x2')sp=sp===4?8:4,q('[data-a=x2]').textContent=sp===4?'1× speed':'2× speed';
+      paint();
+    }
+    card.querySelectorAll('.pbt').forEach(function(b){b.onclick=function(){act(b.dataset.a);b.blur()}});
+    function key(e){var k={g:'go',z:'sil',v:'mute',r:'run'}[e.key.toLowerCase()];if(k&&!menu.classList.contains('on')&&!e.metaKey&&!e.ctrlKey)act(k)}
+    document.addEventListener('keydown',key);
+    paint();tm=requestAnimationFrame(tick);
+    KILL=function(){stop();cancelAnimationFrame(tm);document.removeEventListener('keydown',key)};
+  }
+  function kstat(v,t,bad){return '<div class="'+(bad?'bad':'')+'"><b>'+v+'</b><span>'+t+'</span></div>'}
+  function debrief(){
+    var r=result(),full=A.run(lim()),go=r.go,f=full.first,un=go==null?A.N-1-A.LOST:Math.max(0,go-A.LOST);
+    var h=r.total===0?PT.silent:r.noise>=4?'You heard plenty. Most of it was noise.':!f?'It alarmed. Never about the thing that mattered.':f.m<A.LOST?(r.noise?'Some noise, then it earned its keep.':'Quiet until it mattered.'):'It spoke up, but late.';
+    return '<div class="lh">'+h+'</div><div class="ks">'+
+      kstat(r.total,'alarms'+(go!=null?' before you went in':' in four hours'))+
+      kstat(r.noise,'noise: nothing new was wrong',r.noise>=4)+
+      kstat(f?A.clock(f.m):'Never',f?'first alarm that mattered'+(full.nth>1?' (alarm number '+full.nth+')':''):'an alarm that mattered',!f||f.m>=A.LOST)+
+      kstat(un+' min','under MAP goal',un>0)+'</div>'+
+      A.timeline(lim(),{ev:full.ev,go:go},{debrief:1,h:300})+
+      '<div class="key"><span><i style="background:#C79A00"></i>Noise</span><span><i style="background:#00695C"></i>Alarm that mattered</span><span>Dashed lines: your limits</span><span>'+PT.course+' '+A.clock(A.LOST)+'</span></div>';
+  }
+  function compare(s){
+    var B=PT.best,you=lim(),R=[['Your room',you,1],['Too tight',{hh:120,hl:105,ml:65}],['Too wide',{hh:150,hl:50,ml:50}],['Individualized',B]];
+    return '<div class="lh">'+s.h+'</div><table class="ct"><thead><tr><th>Limits</th><th>HR</th><th>MAP low</th><th>Noise alarms</th><th>First one that mattered</th><th>Compared with losing MAP goal</th></tr></thead><tbody>'+R.map(function(x){
+      var r=A.run(x[1]),f=r.first;return '<tr class="'+(x[2]?'you':'')+'"><td>'+x[0]+'</td><td>'+x[1].hl+' – '+x[1].hh+'</td><td>'+x[1].ml+'</td><td>'+r.noise+'</td><td>'+(f?A.clock(f.m)+(r.nth>1?' · alarm number '+r.nth:''):'Never')+'</td><td>'+(!f?'No warning':r.late<0?-r.late+' min before':r.late===0?'Right as it happens':r.late+' min after')+'</td></tr>'}).join('')+
+      '</tbody></table><div class="zing"><b class="ml">So what</b>Tight limits do catch him early. The catch is whether anyone still believes the monitor by then.</div>';
+  }
+  function answers(s){
+    return '<div class="lh">'+s.h+'</div><div class="hud">'+KEYS.map(function(k){return '<div class="hc"><h3>'+O[k].n+'</h3><p>'+O[k].ref+'</p>'+O[k].o.map(function(o){return '<div class="ho'+(PT.best[k]===o[0]?' good':'')+'">'+(L[k]===o[0]?'<em class="yr" style="font-style:normal">Your room</em>':'')+o[0]+'<span>'+o[1]+'</span></div>'}).join('')+'</div>'}).join('')+'</div>'+(s.z?'<div class="zing"><b class="ml">And the fourth question</b>'+s.z+'</div>':'')+(s.fn?'<div class="fn">'+s.fn+'</div>':'');
+  }
+  function ruler(s){
+    function row(n,sub,lo,hi,ref,a,b,marks){
+      var X=function(v){return 10+830*(v-lo)/(hi-lo)},t='<svg viewBox="0 0 850 96"><rect x="10" y="40" width="830" height="16" fill="#F7E4E4"/><rect x="'+X(a)+'" y="40" width="'+(X(b)-X(a))+'" height="16" fill="#DFF1F1"/>';
+      t+='<line x1="'+X(ref)+'" x2="'+X(ref)+'" y1="32" y2="64" stroke="#000" stroke-width="3"/><text x="'+X(ref)+'" y="24" text-anchor="middle" font-weight="700">'+ref+' now</text>';
+      t+='<text x="'+X(a)+'" y="24" text-anchor="middle" fill="#00695C" font-weight="700">'+a+' (−20%)</text><text x="'+X(b)+'" y="24" text-anchor="middle" fill="#00695C" font-weight="700">'+b+' (+20%)</text>';
+      marks.forEach(function(q){t+='<g data-st="1"><path d="M'+X(q[0])+' 58 l-7 12 h14z" fill="'+(q[2]?'#990000':'#000')+'"/><text x="'+X(q[0])+'" y="88" text-anchor="'+(q[2]?'end':'middle')+'" dx="'+(q[2]?12:0)+'" font-weight="700" fill="'+(q[2]?'#990000':'#000')+'">'+q[1]+'</text></g>'});
+      return '<div class="rl"><div><h3>'+n+'</h3><p>'+sub+'</p></div>'+t+'</svg></div>';
+    }
+    return '<div class="lh">'+s.h+'</div><div class="rul">'+row('Heart rate','AF swings 95–126',70,150,110,88,132,[[90,'90'],[130,'130']])+row('MAP','Ordered goal ≥ 65',50,96,73,58,88,[[60,'60 passes the math',1],[65,'65 = goal']])+'</div><div class="zing" data-st="1"><b class="ml">So what</b>'+s.z+'</div>';
+  }
+  /* ---- Patient 2: four rooms. mode start = alarms come up one by one; mode order = click rooms in the order the room calls ---- */
+  var ORD=[],UON=false;
+  function unitH(s){
+    return '<div class="lh">'+s.h+'</div><div class="ug">'+D.unit.map(function(r,k){return '<button class="ur '+r.c+'" data-r="'+k+'"><span class="uh"><b>'+r.n+'</b><em></em></span><span class="ua">'+r.a+'</span><span class="ud">'+r.d+'</span><span class="uf"></span></button>'}).join('')+'</div><div class="pc">'+
+      (s.mode==='start'?'<button class="pbt k" data-u="go">Start the alarms</button>':'<button class="pbt k" data-u="show">Show the reasoning</button><button class="pbt" data-u="clr">Start over</button>')+'<div class="pm"></div><button class="pbt" data-u="mute">'+(SIM.mute()?'Sound off':'Sound on')+'</button></div>';
+  }
+  function unit(s){
+    var cs=[].slice.call(card.querySelectorAll('.ur')),msg=card.querySelector('.pm'),tm=[],n=0,shown=false;
+    function light(k){cs[k].classList.add('lit')}
+    function paint(){
+      cs.forEach(function(c,k){var p=ORD.indexOf(k);c.querySelector('em').textContent=p<0?'':p+1;c.classList.toggle('sel',p>=0);
+        c.querySelector('.uf').innerHTML=shown?'<b>'+D.unit[k].rank+'.</b> '+D.unit[k].f:'';c.classList.toggle('ok',shown&&D.unit[k].rank===p+1)});
+      card.querySelector('.ug').classList.toggle('shown',shown);
+      if(s.mode==='order')msg.innerHTML=shown?(ORD.length===4?'<b>'+ORD.filter(function(k,p){return D.unit[k].rank===p+1}).length+' of 4</b> in the suggested order. ':'')+'You are one person. Order is where you go. Everyone else gets sent.':ORD.length<4?'Click the rooms in the order you would go.':'Locked. Now defend it.';
+    }
+    function sound(){tm.push(setInterval(function(){var lit=cs.map(function(c,k){return k}).filter(function(k){return cs[k].classList.contains('lit')});if(lit.length&&!menu.classList.contains('on'))SIM.dev(D.unit[lit[n++%lit.length]].s)},750))}
+    if(s.mode==='start'){
+      cs.forEach(function(c){c.disabled=true});msg.textContent='You are at the desk. Listen, then decide.';
+      if(UON){cs.forEach(function(c,k){light(k)});card.querySelector('[data-u=go]').disabled=true}
+      card.querySelector('[data-u=go]').onclick=function(){this.disabled=true;SIM.wake();UON=true;D.seq.forEach(function(k,p){tm.push(setTimeout(function(){light(k);SIM.dev(D.unit[k].s);if(p===3)msg.innerHTML='<b>Four alarms, one of you.</b> Next slide: vote.'},p*2500))});sound()};
+    }else{
+      cs.forEach(function(c,k){light(k);c.onclick=function(){if(shown)return;var p=ORD.indexOf(k);if(p>=0)ORD.splice(p,1);else ORD.push(k);paint();c.blur()}});
+      card.querySelector('[data-u=show]').onclick=function(){shown=true;paint();this.blur()};
+      card.querySelector('[data-u=clr]').onclick=function(){shown=false;ORD=[];paint();this.blur()};
+    }
+    card.querySelector('[data-u=mute]').onclick=function(){SIM.mute(!SIM.mute());this.textContent=SIM.mute()?'Sound off':'Sound on';this.blur()};
+    paint();
+    KILL=function(){tm.forEach(function(t){clearTimeout(t);clearInterval(t)})};
+  }
+  /* ---- Round 1 vs Round 2, percent correct per decision. Anonymous counts only. ---- */
+  function tally(s){
+    var box=card.querySelector('.tbox'),live=window.CWLIVE&&CWLIVE.counts&&CWLIVE.hasRoom&&CWLIVE.hasRoom(),keys=[];
+    D.pairs.forEach(function(p){keys.push(p[1],p[2])});
+    var by=function(k){return ALL.filter(function(x){return x.k===k})[0]};
+    function one(k){var x=by(k);
+      if(!live)return Promise.resolve(PICK[k]==null?null:{c:PICK[k]===x.a?1:0,t:1});
+      return CWLIVE.counts(D.id+':'+k).then(function(r){var c=0,t=0;if(r&&r.counts)Object.keys(r.counts).forEach(function(q){t+=r.counts[q];if(+q===x.a)c+=r.counts[q]});return t?{c:c,t:t}:null},function(){return null})}
+    box.innerHTML='<div class="bnote">Counting…</div>';
+    Promise.all(keys.map(one)).then(function(v){
+      var sum=function(o){var c=0,t=0;v.forEach(function(r,n){if(r&&n%2===o){c+=r.c;t+=r.t}});return t?Math.round(c/t*100):null},pc=function(r){return r?Math.round(r.c/r.t*100):null},f=function(x){return x==null?'—':x+'%'};
+      var bar=function(x,n){return '<div class="tb2 r'+n+'"><span>Round '+n+'</span><i><u style="width:'+(x||0)+'%"></u></i><b>'+f(x)+'</b></div>'};
+      box.innerHTML='<div class="tw2"><div class="tn2"><b>'+f(sum(0))+'<span>→</span>'+f(sum(1))+'</b><p>correct, Round 1 to Round 2</p><p class="sm">'+(live?'Room level. No names.':'No live room. This is only what was clicked on this screen, not a room score.')+'</p></div><div class="tr2">'+D.pairs.map(function(p,n){return '<div class="tq"><h3>'+p[0]+'</h3>'+bar(pc(v[n*2]),1)+bar(pc(v[n*2+1]),2)+'</div>'}).join('')+'</div></div>';
+    });
+  }
+  function build(s){
+    if(KILL){KILL();KILL=null}
+    use(s);
+    var h='';
+    if(s.t==='title')h='<div class="tt"><div class="hl">'+(s.l||'')+'</div><div class="th">'+s.h+'</div><div class="ts">'+(s.s||'')+'</div></div>';
+    else if(s.t==='prompt')h='<div class="pr"><div class="hl">'+(s.l||'Discuss')+'</div><div class="pq">'+s.q+'</div>'+(s.z?'<div class="zing" data-st="1"><b class="ml">What you have</b>'+s.z+'</div>':'')+'</div>';
+    else if(s.t==='trivia'){
+      h='<div class="qrow"><div><div class="hl">'+(s.l||'Vote on your phone')+'</div><div class="q">'+s.q+'</div></div></div><div class="tiles'+(s.o.length===4?' two':s.lim?' big':'')+'">';
+      s.o.forEach(function(o,k){h+='<div class="tile'+(o[2]?' fbk':'')+'"'+(s.hold?' data-c="'+k+'" role="button" tabindex="0"':'')+'><span class="e">'+o[0]+'</span><span>'+o[1]+(o[2]?'<span class="fb" data-st="1">'+o[2]+'</span>':'')+'</span></div>'});
+      h+='</div>'+(s.hold?'':'<div class="ans" data-st="1"><b class="ml">So what</b>'+s.r+'</div>')+(s.fn?'<div class="fn">'+s.fn+'</div>':'');
+    }else if(s.t==='list'){
+      h='<div class="lh">'+s.h+'</div><div class="rows">';s.rows.forEach(function(r,k){h+='<div class="row" data-st="'+(k+1)+'"><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
+      h+='</div>'+(s.z?'<div class="zing" data-st="'+(s.rows.length+1)+'"><b class="ml">Your move</b>'+s.z+'</div>':'')+(s.fn?'<div class="zing"><b class="ml">Who can do this</b>'+s.fn+'</div>':'');
+    }else if(s.t==='huddle')h='<div class="lh">'+s.h+'</div><div class="fn">'+s.fn+'</div><div class="hud"></div><div class="pre">Facilitator shortcuts <button class="btn" data-p="'+PT.tight+'">Too tight</button><button class="btn" data-p="'+PT.wide+'">'+PT.wideN+'</button><button class="btn" data-p="'+KEYS.map(function(k){return PT.best[k]}).join()+'">Individualized</button></div>';
+    else if(s.t==='play'){var q=lim();h='<div class="play"><div class="ms"><div class="ab" role="status"></div><div class="mc"></div><canvas></canvas><div class="mn"><div class="h"><span><small>HR</small><b></b></span><i>'+q.hh+'<br>'+q.hl+'</i></div><div class="m"><span><small>ART mean</small><b></b></span><i>low<br>'+q.ml+'</i></div><div class="s"><span><small>SpO₂</small><b>97</b></span><i>low<br>90</i></div></div></div><div class="tw"></div><div class="pc"><button class="pbt k" data-a="run"></button><button class="pbt" data-a="go">See the patient</button><button class="pbt" data-a="sil">Silence</button><div class="pm">Four hours in one minute. Alarms fire on the limits above.</div><button class="pbt" data-a="x2">1× speed</button><button class="pbt" data-a="mute"></button><button class="pbt" data-a="end">Skip to '+A.clock(A.N-1)+'</button></div></div>';}
+    else if(s.t==='debrief')h=debrief();
+    else if(s.t==='compare')h=compare(s);
+    else if(s.t==='answers')h=answers(s);
+    else if(s.t==='ruler')h=ruler(s);
+    else if(s.t==='unit')h=unitH(s);
+    else if(s.t==='tally')h='<div class="lh">'+s.h+'</div><div class="tbox"></div>';
+    card.innerHTML=h;furniture(s);strip(s);
+    if(s.t==='huddle')huddle(s);
+    if(s.t==='play')play(s);
+    if(s.t==='unit')unit(s);
+    if(s.t==='tally')tally(s);
+    if(s.hold)card.querySelectorAll('[data-c]').forEach(function(t){
+      var pick=function(){var k=+t.dataset.c;PICK[s.k]=k;if(s.lim){setL(s.lim,O[s.lim].o[k][0]);strip(s)}card.querySelectorAll('.tile').forEach(function(x,n){x.classList.toggle('pick',n===k)})};
+      t.onclick=pick;t.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pick()}};
+      if(PICK[s.k]===+t.dataset.c)t.classList.add('pick')});
+    card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+  }
+  function apply(){
+    var s=S[i];
+    card.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('off',st<+e.getAttribute('data-st'))});
+    if(s.t==='trivia'&&!s.hold)card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=1&&k===s.a);t.classList.toggle('wrong',st>=1&&k!==s.a)});
+    var m=max(s);
+    $('.next').textContent=s.hold?'Lock and move on ▶':st<m?(s.t==='trivia'?'Reveal answer':'Reveal ▶'):(i<S.length-1?'Next ▶':'☰ Menu');
+    $('.all').style.visibility=st<m?'visible':'hidden';
+    $('.back').style.visibility=(i||st)?'visible':'hidden';
+    $('.count').textContent=(i+1)+' / '+S.length;
+    $('.sec').textContent=s.sec||'';$('.sec').style.display='none';
+    if(window.CWLIVE)CWLIVE.sync();
+  }
+  function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
+  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else if(!HASPARTS||PART==='all')openMenu()}
+  function back(){if(st>0){st--;apply()}else if(i>0)go(i-1,true)}
+  function all(){st=max(S[i]);apply()}
+  function openMenu(){
+    mgrid.innerHTML='';
+    S.forEach(function(s,k){
+      var b=document.createElement('button');
+      b.className='mi'+(seen[k]?' seen':'')+(k===i?' cur':'');
+      b.innerHTML='<span class="n">'+(k+1)+' · '+(s.sec||'')+'</span><span class="l">'+label(s)+'</span>';
+      b.onclick=function(){go(k)};
+      mgrid.appendChild(b);
+    });
+    menu.classList.add('on');
+  }
+  function closeMenu(){menu.classList.remove('on')}
+  $('.next').onclick=next;$('.back').onclick=back;$('.all').onclick=all;
+  $('.mbtn').onclick=function(){menu.classList.contains('on')?closeMenu():openMenu()};
+  $('.mclose').onclick=closeMenu;
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();if(!menu.classList.contains('on'))next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();if(!menu.classList.contains('on'))back()}
+    else if(k==='m'||k==='M'){menu.classList.contains('on')?closeMenu():openMenu()}
+    else if(k==='Escape'){closeMenu()}
+    else if(k==='a'||k==='A'){all()}
+    else if((k==='s'||k==='S')&&window.CWLIVE){CWLIVE.board()}
+    else if((k==='p'||k==='P')&&window.CWLIVE){CWLIVE.toggle()}
+  });
+  go(0);
+})();
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script><script>window.CW_JOIN='https://scottbrickner.github.io/crowd-work/join.html';</script><script src="https://scottbrickner.github.io/crowd-work/vendor/qrcode.js"></script><script src="https://scottbrickner.github.io/crowd-work/live.js?v=4"></script></body></html>

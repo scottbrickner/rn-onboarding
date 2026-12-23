@@ -1,0 +1,828 @@
+{
+ "id": "alarm",
+ "kick": "Your limits, your shift",
+ "acc": "#FFCC00",
+ "teams": false,
+ "room": "alarm",
+ "slides": [
+  {
+   "k": "t0",
+   "t": "title",
+   "sec": "Open",
+   "l": "Keck new-hire onboarding · ICU + PCO",
+   "h": "Your limits, your shift.",
+   "s": "You set the alarms. Then you live with them.<br><b>This is practice, not your skill validation.</b>"
+  },
+  {
+   "k": "rules",
+   "t": "list",
+   "sec": "Open",
+   "h": "How this works",
+   "rows": [
+    [
+     "<b>Vote</b> on your phone. Your own answer first, no table talk.",
+     ""
+    ],
+    [
+     "<b>Huddle.</b> The room locks in one set of limits.",
+     ""
+    ],
+    [
+     "<b>Live with it.</b> Four hours run in a minute on the limits you chose.",
+     ""
+    ],
+    [
+     "<b>Debrief.</b> Round 1 is built to be hard. Better here than bed 12.",
+     ""
+    ]
+   ],
+   "fn": "Only an RN with a current AHA ACLS card sets or adjusts alarm limits. No card? Get someone who has one. · NA 10-129A, Policy 16"
+  },
+  {
+   "k": "story",
+   "t": "prompt",
+   "sec": "Patient 1",
+   "pt": 1,
+   "l": "0800 · your patient",
+   "q": "T.B., 71. Chronic AF on apixaban. Direct admit from clinic after three days of black stools. Awake, talking, a little pale. HR 110, BP 104/58, MAP 73.",
+   "z": "Order: keep MAP ≥ 65. Arterial line is in. The alarm limits are still whatever the last patient needed.",
+   "m": "Meet the patient"
+  },
+  {
+   "k": "p1hh",
+   "t": "trivia",
+   "sec": "Patient 1",
+   "pt": 1,
+   "hold": true,
+   "lim": "hh",
+   "q": "HR is 110 in AF. Where do you set the high HR limit?",
+   "o": [
+    [
+     "A",
+     "120"
+    ],
+    [
+     "B",
+     "130"
+    ],
+    [
+     "C",
+     "150"
+    ]
+   ],
+   "a": 1,
+   "r": "",
+   "fn": "Round 1 score · answers come in the debrief",
+   "m": "Vote: HR high"
+  },
+  {
+   "k": "p1hl",
+   "t": "trivia",
+   "sec": "Patient 1",
+   "pt": 1,
+   "hold": true,
+   "lim": "hl",
+   "q": "And the low HR limit?",
+   "o": [
+    [
+     "A",
+     "50"
+    ],
+    [
+     "B",
+     "90"
+    ],
+    [
+     "C",
+     "105"
+    ]
+   ],
+   "a": 1,
+   "r": "",
+   "fn": "Round 1 score · answers come in the debrief",
+   "m": "Vote: HR low"
+  },
+  {
+   "k": "p1ml",
+   "t": "trivia",
+   "sec": "Patient 1",
+   "pt": 1,
+   "hold": true,
+   "lim": "ml",
+   "q": "MAP is 73. The order says keep it at 65 or higher. Low MAP limit?",
+   "o": [
+    [
+     "A",
+     "50"
+    ],
+    [
+     "B",
+     "60"
+    ],
+    [
+     "C",
+     "65"
+    ]
+   ],
+   "a": 2,
+   "r": "",
+   "fn": "Round 1 score · answers come in the debrief",
+   "m": "Vote: MAP low"
+  },
+  {
+   "k": "p1re",
+   "t": "trivia",
+   "sec": "Patient 1",
+   "pt": 1,
+   "hold": true,
+   "q": "An hour in, a limit you set keeps alarming. What happens to the limit?",
+   "o": [
+    [
+     "A",
+     "Leave it. Limits get checked once a shift."
+    ],
+    [
+     "B",
+     "Widen it to fit the new number so it stops."
+    ],
+    [
+     "C",
+     "See the patient first. Then decide if it moves."
+    ],
+    [
+     "D",
+     "Silence it and let the next shift sort it out."
+    ]
+   ],
+   "a": 2,
+   "r": "",
+   "fn": "Round 1 score · answers come in the debrief",
+   "m": "Vote: it keeps alarming"
+  },
+  {
+   "k": "hud",
+   "t": "huddle",
+   "sec": "Patient 1",
+   "pt": 1,
+   "h": "Huddle: lock in the room's limits",
+   "fn": "Starts on the vote. Click to change it if the room talks itself into something else.",
+   "m": "Huddle"
+  },
+  {
+   "k": "play",
+   "t": "play",
+   "sec": "Patient 1",
+   "pt": 1,
+   "m": "Play the shift"
+  },
+  {
+   "k": "db",
+   "t": "debrief",
+   "sec": "Debrief",
+   "pt": 1,
+   "m": "What your limits did"
+  },
+  {
+   "k": "cmp",
+   "t": "compare",
+   "sec": "Debrief",
+   "pt": 1,
+   "h": "Same patient, same morning, different limits",
+   "full": true,
+   "m": "Same morning, other limits"
+  },
+  {
+   "k": "why",
+   "t": "answers",
+   "sec": "Debrief",
+   "pt": 1,
+   "h": "What each limit bought you",
+   "fn": "This is AF, so AF and irregular-HR alerts can also be individualized on or off. · NA 10-129A, Settings for Alarms 6"
+  },
+  {
+   "k": "rul",
+   "t": "ruler",
+   "sec": "Debrief",
+   "pt": 1,
+   "h": "20% is the fence, not the answer",
+   "z": "The math can pass and still leave him under goal. Check the limit against the order, not just the number."
+  },
+  {
+   "k": "rev",
+   "t": "trivia",
+   "sec": "Debrief",
+   "pt": 1,
+   "l": "Back to this one",
+   "q": "An hour in, a limit you set keeps alarming. What happens to the limit?",
+   "o": [
+    [
+     "A",
+     "Leave it. Limits get checked once a shift.",
+     "It's every shift <b>and</b> whenever the patient changes or a limit is passed."
+    ],
+    [
+     "B",
+     "Widen it to fit the new number so it stops.",
+     "The limit just followed him downhill. Now it's quiet and he's bleeding."
+    ],
+    [
+     "C",
+     "See the patient first. Then decide if it moves.",
+     "If it's his new normal, reset it. If it isn't, the alarm did its job."
+    ],
+    [
+     "D",
+     "Silence it and let the next shift sort it out.",
+     "The next shift inherits a sicker patient and a quieter monitor."
+    ]
+   ],
+   "a": 2,
+   "r": "Move the patient first, then the limit. The reference value is whatever the monitor shows when you set it, so a limit can creep along with a crashing patient.",
+   "fn": "NA 10-129A, Definitions and Settings for Alarms 4–5",
+   "m": "Answer: it keeps alarming"
+  },
+  {
+   "k": "p2s",
+   "t": "prompt",
+   "sec": "Patient 2",
+   "l": "1410 · you're covering",
+   "q": "Your neighbor is at lunch. You have four rooms, and you're at the desk when it starts.",
+   "z": "A resource nurse, a PCT and RT are on the unit. All of them can hear you.",
+   "full": true,
+   "m": "You're covering"
+  },
+  {
+   "k": "p2u",
+   "t": "unit",
+   "mode": "start",
+   "sec": "Patient 2",
+   "h": "Four rooms, one of you",
+   "full": true,
+   "m": "Start the alarms"
+  },
+  {
+   "k": "p2v",
+   "t": "trivia",
+   "hold": true,
+   "sec": "Patient 2",
+   "q": "Which room do you walk into first?",
+   "o": [
+    [
+     "A",
+     "Room 1. IV pump, infusion complete"
+    ],
+    [
+     "B",
+     "Room 2. Vent, high pressure"
+    ],
+    [
+     "C",
+     "Room 3. Bed exit"
+    ],
+    [
+     "D",
+     "Room 4. Monitor says VT"
+    ]
+   ],
+   "a": 3,
+   "r": "",
+   "fn": "Not scored",
+   "full": true,
+   "m": "Vote: who first"
+  },
+  {
+   "k": "p2o",
+   "t": "unit",
+   "mode": "order",
+   "sec": "Patient 2",
+   "h": "Put them in order",
+   "full": true
+  },
+  {
+   "k": "p2m",
+   "t": "trivia",
+   "sec": "Patient 2",
+   "q": "You reach Room 4. The screen still says VT. First move?",
+   "o": [
+    [
+     "A",
+     "Silence it so you can think.",
+     "Quiet monitor, same patient. You still don't know if he has a pulse."
+    ],
+    [
+     "B",
+     "Check the leads and the cable.",
+     "Good second move. If he's pulseless, it cost you time."
+    ],
+    [
+     "C",
+     "Look at him. Is he awake? Pulse?",
+     "The patient tells you if the monitor is right."
+    ],
+    [
+     "D",
+     "Go back and print the strip.",
+     "The strip will wait. He might not."
+    ]
+   ],
+   "a": 2,
+   "r": "Patient first, then leads, then the monitor. A bad electrode and real VT can look alike from the door.",
+   "fn": "VT is a Level 1 red alarm · NA 10-129A, Telemetry Alarms 1",
+   "full": true,
+   "m": "Room 4, first move"
+  },
+  {
+   "k": "p2w",
+   "t": "trivia",
+   "sec": "Patient 2",
+   "q": "You're going into Room 4. What about the other three?",
+   "o": [
+    [
+     "A",
+     "They wait until you're done.",
+     "A patient fighting the vent and one climbing out of bed can't wait."
+    ],
+    [
+     "B",
+     "Silence them at the desk.",
+     "Not unless that's your trained, assigned job. And nobody has looked."
+    ],
+    [
+     "C",
+     "Call it out. RT to 2, PCT to 3, resource to 1.",
+     "Names, rooms, out loud. Four alarms, four people."
+    ],
+    [
+     "D",
+     "Assume someone else heard them.",
+     "So did everyone else. That's how nobody goes."
+    ]
+   ],
+   "a": 2,
+   "r": "Respond, or alert the person responsible. Saying it out loud is part of the response.",
+   "fn": "CP 3-104, 2d and 2e",
+   "full": true,
+   "m": "The other three"
+  },
+  {
+   "k": "p2x",
+   "t": "trivia",
+   "sec": "Patient 2",
+   "l": "Plot twist",
+   "q": "Same beep from Room 1. This time the bag is norepinephrine. What changes?",
+   "o": [
+    [
+     "A",
+     "Nothing. A pump is a pump.",
+     "Same sound, very different patient in ten minutes."
+    ],
+    [
+     "B",
+     "It jumps the line. Someone goes now.",
+     "Pressure can drop fast when a pressor stops."
+    ],
+    [
+     "C",
+     "Wait and see if the MAP alarm goes off.",
+     "Then you're treating the drop, not preventing it."
+    ],
+    [
+     "D",
+     "Call pharmacy for a new bag first.",
+     "You'll need one. Look at the pump and the patient first."
+    ]
+   ],
+   "a": 1,
+   "r": "The beep doesn't tell you how much it matters. Know what's running in every room you cover.",
+   "fn": "CP 3-104, 2f: watch pumps that only sound at the bedside, especially behind closed doors",
+   "full": true,
+   "m": "Plot twist: norepi"
+  },
+  {
+   "k": "p3s",
+   "t": "prompt",
+   "sec": "Patient 3",
+   "pt": 3,
+   "l": "1900 · handoff",
+   "q": "S.K., 58. Direct admit yesterday, septic from pyelonephritis. Off norepi since noon. HR 80 sinus, BP 118/64, MAP 82. Order: keep MAP ≥ 65.",
+   "z": "The limits on the monitor are HR 95–140 and MAP low 55. They were set yesterday, when her HR was 118 and her MAP was 66.",
+   "m": "Handoff"
+  },
+  {
+   "k": "p3hh",
+   "t": "trivia",
+   "sec": "Patient 3",
+   "pt": 3,
+   "hold": true,
+   "lim": "hh",
+   "q": "HR is 80 now. High HR limit?",
+   "o": [
+    [
+     "A",
+     "95"
+    ],
+    [
+     "B",
+     "120"
+    ],
+    [
+     "C",
+     "140"
+    ]
+   ],
+   "a": 0,
+   "r": "",
+   "fn": "Round 2 score · answers come in the debrief",
+   "m": "Vote: HR high"
+  },
+  {
+   "k": "p3hl",
+   "t": "trivia",
+   "sec": "Patient 3",
+   "pt": 3,
+   "hold": true,
+   "lim": "hl",
+   "q": "Low HR limit?",
+   "o": [
+    [
+     "A",
+     "65"
+    ],
+    [
+     "B",
+     "76"
+    ],
+    [
+     "C",
+     "95"
+    ]
+   ],
+   "a": 0,
+   "r": "",
+   "fn": "Round 2 score · answers come in the debrief",
+   "m": "Vote: HR low"
+  },
+  {
+   "k": "p3ml",
+   "t": "trivia",
+   "sec": "Patient 3",
+   "pt": 3,
+   "hold": true,
+   "lim": "ml",
+   "q": "MAP is 82, goal 65 or higher. Low MAP limit?",
+   "o": [
+    [
+     "A",
+     "55"
+    ],
+    [
+     "B",
+     "70"
+    ],
+    [
+     "C",
+     "78"
+    ]
+   ],
+   "a": 1,
+   "r": "",
+   "fn": "Round 2 score · answers come in the debrief",
+   "m": "Vote: MAP low"
+  },
+  {
+   "k": "p3re",
+   "t": "trivia",
+   "sec": "Patient 3",
+   "pt": 3,
+   "hold": true,
+   "q": "You walk in and the limits are clearly from yesterday. What do you do?",
+   "o": [
+    [
+     "A",
+     "Leave them. Last shift had a reason."
+    ],
+    [
+     "B",
+     "Shut off the one that keeps going off."
+    ],
+    [
+     "C",
+     "Wait for a real alarm, then adjust."
+    ],
+    [
+     "D",
+     "Look at her, check the order, then reset."
+    ]
+   ],
+   "a": 3,
+   "r": "",
+   "fn": "Round 2 score · answers come in the debrief",
+   "m": "Vote: yesterday's limits"
+  },
+  {
+   "k": "hud3",
+   "t": "huddle",
+   "sec": "Patient 3",
+   "pt": 3,
+   "h": "Huddle: lock in her limits",
+   "fn": "Starts on the vote. Click to change it.",
+   "full": true,
+   "m": "Huddle"
+  },
+  {
+   "k": "play3",
+   "t": "play",
+   "sec": "Patient 3",
+   "pt": 3,
+   "m": "Play the night",
+   "full": true
+  },
+  {
+   "k": "db3",
+   "t": "debrief",
+   "sec": "Patient 3",
+   "pt": 3,
+   "m": "What your limits did overnight",
+   "full": true
+  },
+  {
+   "k": "why3",
+   "t": "answers",
+   "sec": "Patient 3",
+   "pt": 3,
+   "h": "She got better. Her limits didn't.",
+   "z": "Look at her, check the order, then reset. Every shift starts there, even when last shift was good."
+  },
+  {
+   "k": "res",
+   "t": "tally",
+   "sec": "Close",
+   "h": "Round 1 vs Round 2"
+  },
+  {
+   "k": "pol",
+   "t": "list",
+   "sec": "Close",
+   "h": "Take this to the bedside",
+   "rows": [
+    [
+     "Set limits on admission. Check them every shift and when something changes.",
+     "NA 10-129A"
+    ],
+    [
+     "Stay within 20% of the reference: HR, BP and MAP, PVC, QT. <b>ST is different:</b> 1 mm in critical care, 2 mm on tele.",
+     "NA 10-129A"
+    ],
+    [
+     "Audible means audible. Don't bypass an alarm or turn it down out of earshot.",
+     "CP 3-104"
+    ],
+    [
+     "Hear one that isn't yours? Respond, or get the person who owns it.",
+     "CP 3-104"
+    ],
+    [
+     "Don't silence at the central station unless that's your assigned job.",
+     "CP 3-104"
+    ],
+    [
+     "Pause alarms only at the bedside, watching the patient, while you're setting them off.",
+     "NA 10-129A"
+    ]
+   ],
+   "z": "What limit would you check first on your next shift?"
+  }
+ ],
+ "pts": {
+  "1": {
+   "name": "T.B., 71",
+   "sub": "Chronic AF on apixaban · black stools ×3 days · mock",
+   "t0": "0800",
+   "hr0": "110 AF",
+   "map0": "73",
+   "af": true,
+   "old": {
+    "hh": 150,
+    "hl": 50,
+    "ml": 50
+   },
+   "best": {
+    "hh": 130,
+    "hl": 90,
+    "ml": 65
+   },
+   "tight": "120,105,65",
+   "wide": "150,50,50",
+   "wideN": "Too wide",
+   "found": "<b>1200 rounds.</b> Found gray and lightheaded, MAP {map}. The team is at the bedside and he makes it. Nobody had been in.",
+   "go": "Clammy, another black stool",
+   "fine": "Awake, warm, talking. AF, same as before.",
+   "silent": "You heard nothing. He was bleeding.",
+   "course": "He starts bleeding again at 1000 and drops under goal at",
+   "opts": {
+    "hh": {
+     "n": "HR high",
+     "ref": "Reference 110 · +20% = 132",
+     "o": [
+      [
+       120,
+       "Inside 20%, but his AF swings past it all morning."
+      ],
+      [
+       130,
+       "Inside 20%. Quiet in his AF, speaks up when he climbs."
+      ],
+      [
+       150,
+       "36% over. He reaches the 140s and you hear nothing."
+      ]
+     ]
+    },
+    "hl": {
+     "n": "HR low",
+     "ref": "Reference 110 · −20% = 88",
+     "o": [
+      [
+       50,
+       "55% under. He could lose half his rate in silence."
+      ],
+      [
+       90,
+       "Inside 20%, and below his usual swings."
+      ],
+      [
+       105,
+       "Inside 20%, but it fires every time AF dips."
+      ]
+     ]
+    },
+    "ml": {
+     "n": "MAP low",
+     "ref": "Reference 73 · −20% = 58 · goal ≥ 65",
+     "o": [
+      [
+       50,
+       "32% under. Past the policy limit and past the goal."
+      ],
+      [
+       60,
+       "Inside 20%, but he's already five under goal."
+      ],
+      [
+       65,
+       "Inside 20%, and it speaks when the goal is lost."
+      ]
+     ]
+    }
+   }
+  },
+  "3": {
+   "name": "S.K., 58",
+   "sub": "Sepsis, pyelonephritis · off norepi since noon · mock",
+   "t0": "1900",
+   "hr0": "80",
+   "map0": "82",
+   "af": false,
+   "old": {
+    "hh": 140,
+    "hl": 95,
+    "ml": 55
+   },
+   "best": {
+    "hh": 95,
+    "hl": 65,
+    "ml": 70
+   },
+   "tight": "95,76,78",
+   "wide": "140,95,55",
+   "wideN": "Yesterday's",
+   "found": "<b>2300.</b> Found shaking and confused, MAP {map}. The team is at the bedside and she makes it. Nobody had been in.",
+   "go": "Shaking chills, hot to touch",
+   "fine": "Asleep, wakes easily, skin warm and dry.",
+   "silent": "You heard nothing. She was septic again.",
+   "course": "She starts to turn at 2100 and drops under goal at",
+   "opts": {
+    "hh": {
+     "n": "HR high",
+     "ref": "Reference 80 · +20% = 96",
+     "o": [
+      [
+       95,
+       "Inside 20%. Quiet at rest, speaks up when she climbs."
+      ],
+      [
+       120,
+       "50% over. She'd be septic again and still silent."
+      ],
+      [
+       140,
+       "Yesterday's limit. It fit her at 118, not at 80."
+      ]
+     ]
+    },
+    "hl": {
+     "n": "HR low",
+     "ref": "Reference 80 · −20% = 64",
+     "o": [
+      [
+       65,
+       "Inside 20%, and below her resting rate."
+      ],
+      [
+       76,
+       "Inside 20%, but it fires every time she dozes."
+      ],
+      [
+       95,
+       "Yesterday's. Alarms while she's well, goes quiet as she gets sick."
+      ]
+     ]
+    },
+    "ml": {
+     "n": "MAP low",
+     "ref": "Reference 82 · −20% = 66 · goal ≥ 65",
+     "o": [
+      [
+       55,
+       "Yesterday's limit. Ten under the goal."
+      ],
+      [
+       70,
+       "Inside 20%, and it warns before the goal is lost."
+      ],
+      [
+       78,
+       "Inside 20%, but it fires on her normal swings."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "unit": [
+  {
+   "n": "Room 1",
+   "c": "y",
+   "s": "pump",
+   "a": "IV pump: infusion complete",
+   "d": "Isolation. Door closed.",
+   "rank": 4,
+   "f": "An antibiotic finished. It needs you, but not first. Always ask what's in the bag."
+  },
+  {
+   "n": "Room 2",
+   "c": "r",
+   "s": "vent",
+   "a": "Vent: high pressure",
+   "d": "Intubated, sedated.",
+   "rank": 2,
+   "f": "Airway. Patient before machine. Get RT moving while you walk."
+  },
+  {
+   "n": "Room 3",
+   "c": "y",
+   "s": "bed",
+   "a": "Bed exit",
+   "d": "High fall risk.",
+   "rank": 3,
+   "f": "Third for you, but send the closest person now. Seconds count and anyone can go."
+  },
+  {
+   "n": "Room 4",
+   "c": "r",
+   "s": "red",
+   "a": "Monitor: VT",
+   "d": "Admitted with syncope.",
+   "rank": 1,
+   "f": "Could be lethal. Look at the patient before you trust or doubt the screen."
+  }
+ ],
+ "seq": [
+  0,
+  2,
+  1,
+  3
+ ],
+ "pairs": [
+  [
+   "HR high",
+   "p1hh",
+   "p3hh"
+  ],
+  [
+   "HR low",
+   "p1hl",
+   "p3hl"
+  ],
+  [
+   "MAP low",
+   "p1ml",
+   "p3ml"
+  ],
+  [
+   "When the limit doesn't fit",
+   "p1re",
+   "p3re"
+  ]
+ ]
+}
